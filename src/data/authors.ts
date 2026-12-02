@@ -65,12 +65,12 @@ export const authors: Record<string, Author> = {
     name: 'Dina Fazlizhanova',
     bio: 'es doctora en ciencias por la Skoltech y física graduada con honores de la Universidad Estatal de Moscú (MSU). Ha publicado en Scientific Reports y colaborado con institutos de investigación internacionales. Aporta una perspectiva única respecto a las cadenas de suministro global, recursos estratégicos y dependencias tecnológicas.',
   },
+  'tamara-gonzalez': {
+    name: 'Tamara González',
+    bio: 'es licenciada en Relaciones Internacionales y estudiante de Derecho en la UNAM (Ciudad de México), con experiencia en Corporate Affairs y análisis político.',
+  },
   'micaela-rios': {
     name: 'Micaela Ríos',
     bio: 'es estudiante de Relaciones Internacionales en la Universidad Empresarial Siglo 21 (Córdoba, Argentina).',
-  },
-  'tamara-gonzalez': {
-    name: 'Tamara González',
-    bio: 'es internacionalista y estudiante de Derecho en la UNAM (Ciudad de México), con experiencia en Corporate Affairs y análisis político.',
   },
 };
