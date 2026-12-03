@@ -71,7 +71,7 @@ export const authors: Record<string, Author> = {
   },
   'alvaro-recabal-cervantes': {
     name: 'Álvaro E. Recabal Cervantes',
-    bio: 'es investigador y analista en geopolítica, infraestructura logística y relaciones internacionales en Open Andes.',
+    bio: 'es Investigador Senior en Open Andes. Oficial de artillería en retiro del Ejército de Chile con más de dos décadas de experiencia en planificación estratégica, gestión operativa y misiones internacionales EUFOR, además de magíster en Ciencia Política por la Universidad de Chile y en Liderazgo y Gestión de Organizaciones por la Universidad de Tarapacá. Su trabajo aborda la geopolítica de los corredores logísticos, la estrategia militar y las dinámicas de poder.',
   },
   'micaela-rios': {
     name: 'Micaela Ríos',
