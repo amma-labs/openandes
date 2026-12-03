@@ -69,6 +69,10 @@ export const authors: Record<string, Author> = {
     name: 'Tamara González',
     bio: 'es licenciada en Relaciones Internacionales y estudiante de Derecho en la UNAM (Ciudad de México), con experiencia en Corporate Affairs y análisis político.',
   },
+  'alvaro-recabal-cervantes': {
+    name: 'Álvaro E. Recabal Cervantes',
+    bio: 'es investigador y analista en geopolítica, infraestructura logística y relaciones internacionales en Open Andes.',
+  },
   'micaela-rios': {
     name: 'Micaela Ríos',
     bio: 'es estudiante de Relaciones Internacionales en la Universidad Empresarial Siglo 21 (Córdoba, Argentina).',
