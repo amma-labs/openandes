@@ -120,3 +120,19 @@
 @utility font-montserrat {
   font-family: 'Montserrat', sans-serif;
 }
+
+@layer components {
+  .prose .post-caption,
+  .post-caption {
+    font-size: 0.75rem !important;
+    line-height: 1.35 !important;
+    font-style: italic;
+    color: #64748b;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .dark .prose .post-caption,
+  .dark .post-caption {
+    color: #94a3b8;
+  }
+}
