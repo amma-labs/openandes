@@ -30,18 +30,20 @@ const links = [
 ];
 
 const gridImages = (() => {
-  const posts = import.meta.glob('/src/data/post/es/*.mdx', { eager: true, import: 'default' });
-  const comentarios = import.meta.glob('/src/data/comentarios/es/*.mdx', { eager: true, import: 'default' });
+  const posts = import.meta.glob('/src/data/post/es/*.mdx', { eager: true });
+  const comentarios = import.meta.glob('/src/data/comentarios/es/*.mdx', { eager: true });
   const all = [];
   for (const path in posts) {
     const mod = posts[path];
+    const fm = mod.frontmatter || mod;
     const slug = path.split('/').pop().replace(/\.mdx$/, '');
-    if (mod.image) all.push({ image: mod.image, title: mod.title || '', link: `https://openandes.org/analisis/${slug}`, pubDate: mod.pubDate });
+    if (fm.image) all.push({ image: fm.image, title: fm.title || '', link: `https://openandes.org/analisis/${slug}`, pubDate: fm.pubDate });
   }
   for (const path in comentarios) {
     const mod = comentarios[path];
+    const fm = mod.frontmatter || mod;
     const slug = path.split('/').pop().replace(/\.mdx$/, '');
-    if (mod.image) all.push({ image: mod.image, title: mod.title || '', link: `https://openandes.org/comentarios/${slug}`, pubDate: mod.pubDate });
+    if (fm.image) all.push({ image: fm.image, title: fm.title || '', link: `https://openandes.org/comentarios/${slug}`, pubDate: fm.pubDate });
   }
   return all.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 })();
