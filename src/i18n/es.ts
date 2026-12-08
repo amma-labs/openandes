@@ -63,7 +63,7 @@ export const es = {
     missionStatement:
       'Si miramos el pasado y el futuro, caminaremos con confianza en el presente. Somos un nodo modular de análisis de riesgos, tendencias geoeconómicas, y escenarios prospectivos de toda América. Articulamos conocimiento crítico para anticipar el cambio y tomar decisiones con certidumbre.',
     copyright: '© 2026 OPEN ANDES. Todos los derechos reservados.',
-    labCredit: '2050 LAB · FunPolitik',
+    labCredit: '2050 LAB',
     privacy: 'Privacidad',
     terms: 'Términos',
     cookies: 'Cookies',
@@ -182,14 +182,13 @@ export const es = {
       tagline: 'Eventos & Encuentros',
       heroTitle: 'Diálogos, Prospectiva y Geopolítica en Acción',
       heroSubtitle:
-        'Consolidado de sesiones, mesas de trabajo y seminarios organizados por FunPolitik y 2050 Futures Lab a través de Luma.',
-      ctaAgendaFunPolitik: 'Agenda FunPolitik',
-      ctaAgenda2050Lab: 'Agenda 2050 Lab',
+        'Consolidado de sesiones, mesas de trabajo y seminarios organizados por 2050 Futures Lab a través de Luma.',
+            ctaAgenda2050Lab: 'Agenda 2050 Lab',
       statsTitle: 'Cifras del Histórico de Encuentros',
       statsSubtitle:
         'Resultados acumulados del ciclo de eventos 2025-2026. El historial de sesiones se articula en dos grandes vertientes analíticas para comprender el presente y anticipar el futuro.',
       statEvents: 'Eventos Realizados',
-      statLabs: 'Laboratorios (FunPolitik + 2050 Lab)',
+      statLabs: 'Laboratorios (2050 Lab)',
       statManagement: 'Gestión en Luma',
       contentGeopoliticsTitle: 'Geopolítica y Sistema Internacional',
       contentGeopoliticsDesc:
@@ -197,10 +196,7 @@ export const es = {
       contentTrainingTitle: 'Cultura, Formación y Capacidades',
       contentTrainingDesc:
         'Sesiones de formación continua, aprendizaje de Chino Mandarín, preparación para la carrera diplomática (MRE) y transferencia de capacidades.',
-      funPolitikTitle: 'FunPolitik',
-      funPolitikDesc:
-        'Enfoque en relaciones internacionales, geopolítica aplicada y análisis estratégico del sistema internacional.',
-      lab2050Title: '2050 Futures Lab',
+                  lab2050Title: '2050 Futures Lab',
       lab2050Desc:
         'Espacios de pensamiento prospectivo, diseño de escenarios y exploración de fronteras tecnológicas.',
       contentForesightTitle: 'Prospectiva y Diseños de Futuro',

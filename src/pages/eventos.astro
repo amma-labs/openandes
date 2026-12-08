@@ -10,7 +10,6 @@ import Button from '~/components/ui/Button.astro';
 
 // Importar imágenes locales con nombres limpios y sin espacios
 import heroImage from '~/assets/images/religiones-del-mundo.webp';
-import funPolitikImage from '~/assets/images/funpolitik-evento-30agosto.webp';
 import futureLabImage from '~/assets/images/default.webp';
 
 const lang = getLangFromUrl(Astro);
@@ -38,10 +37,7 @@ const metadata = {
     </Fragment>
 
     <div slot="actions" class="flex flex-col sm:flex-row max-w-md gap-4">
-      <Button variant="primary" href="https://luma.com/user/FunPolitik" target="_blank" icon="tabler:calendar">
-        Agenda FunPolitik
-      </Button>
-      <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
+            <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
         Agenda 2050 Lab
       </Button>
     </div>
@@ -72,16 +68,10 @@ const metadata = {
       },
     ]}
     image={{
-      src: funPolitikImage.src,
-      alt: 'Sesiones de FunPolitik',
+      src: futureLabImage.src,
+      alt: 'Encuentros OpenAndes',
     }}
   >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">{t.funPolitikTitle}</h3>
-      <p class="text-muted dark:text-slate-400 mb-4">
-        {t.funPolitikDesc}
-      </p>
-    </Fragment>
   </Content>
 
   <Content
@@ -134,10 +124,7 @@ const metadata = {
     subtitle={t.ctaSubtitle}
   >
     <div slot="actions" class="flex flex-col sm:flex-row max-w-md gap-4 justify-center">
-      <Button variant="primary" href="https://luma.com/user/FunPolitik" target="_blank" icon="tabler:calendar">
-        FunPolitik
-      </Button>
-      <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
+            <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
         2050 Lab
       </Button>
     </div>

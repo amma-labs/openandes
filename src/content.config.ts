@@ -39,21 +39,6 @@ const post = defineCollection({
   }),
 });
 
-const funPolitik = defineCollection({
-  loader: feedLoader({
-    url: 'https://funpolitik.substack.com/feed',
-  }),
-  schema: z.object({
-    title: z.string(),
-    pubDate: z.any().optional().transform(safeDate),
-    link: z.string().optional().default(''),
-    guid: z.string().optional().default(''),
-    description: z.string().optional().default(''),
-    content: z.string().optional().default(''),
-    categories: z.array(z.string()).default([]),
-  }),
-});
-
 const reports = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/reports' }),
   schema: z.object({
@@ -101,7 +86,6 @@ const instagram = defineCollection({
 
 export const collections = {
   post: post,
-  'fun-politik': funPolitik,
   reports: reports,
   instagram: instagram,
 };

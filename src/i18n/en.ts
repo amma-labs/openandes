@@ -62,7 +62,7 @@ export const en = {
     missionStatement:
       'By looking at the past and the future, we walk with confidence in the present. We are a modular node for risk analysis, geoeconomic trends, and foresight scenarios across the Americas. We articulate critical knowledge to anticipate change and enable confident decisions.',
     copyright: '© 2026 OPEN ANDES. All rights reserved.',
-    labCredit: '2050 LAB · FunPolitik',
+    labCredit: '2050 LAB',
     privacy: 'Privacy',
     terms: 'Terms',
     cookies: 'Cookies',
@@ -179,14 +179,13 @@ export const en = {
       tagline: 'Events & Encounters',
       heroTitle: 'Dialogues, Foresight and Geopolitics in Action',
       heroSubtitle:
-        'A consolidated record of sessions, working tables and seminars organized by FunPolitik and 2050 Futures Lab through Luma.',
-      ctaAgendaFunPolitik: 'FunPolitik Agenda',
-      ctaAgenda2050Lab: '2050 Lab Agenda',
+        'A consolidated record of sessions, working tables and seminars organized by 2050 Futures Lab through Luma.',
+            ctaAgenda2050Lab: '2050 Lab Agenda',
       statsTitle: 'Historic Figures of Encounters',
       statsSubtitle:
         'Cumulative results of the 2025-2026 event cycle. The session history is articulated across two major analytical branches to understand the present and anticipate the future.',
       statEvents: 'Events Held',
-      statLabs: 'Laboratories (FunPolitik + 2050 Lab)',
+      statLabs: 'Laboratories (2050 Lab)',
       statManagement: 'Luma Management',
       contentGeopoliticsTitle: 'Geopolitics and the International System',
       contentGeopoliticsDesc:
@@ -194,10 +193,7 @@ export const en = {
       contentTrainingTitle: 'Culture, Training and Capabilities',
       contentTrainingDesc:
         'Continuous training sessions, Mandarin Chinese learning, preparation for the diplomatic career (MFA), and capacity transfer.',
-      funPolitikTitle: 'FunPolitik',
-      funPolitikDesc:
-        'Focus on international relations, applied geopolitics, and strategic analysis of the international system.',
-      lab2050Title: '2050 Futures Lab',
+                  lab2050Title: '2050 Futures Lab',
       lab2050Desc:
         'Spaces for foresight thinking, scenario design, and exploration of technological frontiers.',
       contentForesightTitle: 'Foresight and Future Design',

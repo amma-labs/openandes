@@ -63,7 +63,7 @@ export const zh = {
     missionStatement:
       '回望过去，展望未来，我们以信心立足当下。我们是覆盖整个美洲的风险分析、地缘经济趋势与前瞻情景的模块化节点，致力于凝聚批判性知识，以预见变化、助力决策。',
     copyright: '© 2026 OPEN ANDES. 版权所有。',
-    labCredit: '2050 LAB · FunPolitik',
+    labCredit: '2050 LAB',
     privacy: '隐私政策',
     terms: '服务条款',
     cookies: 'Cookie 政策',
@@ -180,14 +180,13 @@ export const zh = {
       tagline: '活动与交流',
       heroTitle: '对话、前瞻与地缘政治实践',
       heroSubtitle:
-        'FunPolitik 与 2050 Futures Lab 通过 Luma 组织的会议、工作会议和研讨会的汇总记录。',
-      ctaAgendaFunPolitik: 'FunPolitik 日程',
-      ctaAgenda2050Lab: '2050 Lab 日程',
+        '2050 Futures Lab 通过 Luma 组织的会议、工作会议和研讨会的汇总记录。',
+            ctaAgenda2050Lab: '2050 Lab 日程',
       statsTitle: '历史活动数据',
       statsSubtitle:
         '2025-2026 年活动周期的累计成果。会议历史分为两大分析板块，以理解当下并展望未来。',
       statEvents: '已举办活动',
-      statLabs: '实验室（FunPolitik + 2050 Lab）',
+      statLabs: '实验室（2050 Lab）',
       statManagement: 'Luma 管理',
       contentGeopoliticsTitle: '地缘政治与国际体系',
       contentGeopoliticsDesc:
@@ -195,10 +194,7 @@ export const zh = {
       contentTrainingTitle: '文化、培训与能力建设',
       contentTrainingDesc:
         '持续培训课程、普通话学习、外交职业（外交部）备考以及能力转移。',
-      funPolitikTitle: 'FunPolitik',
-      funPolitikDesc:
-        '聚焦国际关系、应用地缘政治与国际体系的战略分析。',
-      lab2050Title: '2050 Futures Lab',
+                  lab2050Title: '2050 Futures Lab',
       lab2050Desc:
         '前瞻思维、情景设计与技术前沿探索的空间。',
       contentForesightTitle: '前瞻与未来设计',
