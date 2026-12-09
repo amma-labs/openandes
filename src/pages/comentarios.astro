@@ -72,16 +72,29 @@ const metadata = {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {sortedPosts.map((post: any) => {
           const image = post.frontmatter?.image || 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80';
+          const video = post.frontmatter?.video;
           return (
             <article class="group rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-[#e5e7eb] dark:border-[#2a2a2a] bg-white dark:bg-white/5">
               <a href={post.url} class="block">
                 <div class="relative h-48 overflow-hidden">
-                  <img
-                    src={image}
-                    alt={post.frontmatter?.title || t.articleFallback}
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
+                  {video ? (
+                    <video
+                      src={video}
+                      poster={post.frontmatter?.poster || image}
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <img
+                      src={image}
+                      alt={post.frontmatter?.title || t.articleFallback}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  )}
                   <span class="absolute top-3 left-3 text-[10px] font-mono-tech font-bold uppercase tracking-widest bg-[#1344e7] text-white px-2.5 py-1 rounded">
                     {post.frontmatter?.badge || t.miradasBadge}
                   </span>

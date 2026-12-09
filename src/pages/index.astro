@@ -225,11 +225,23 @@ const metadata = {
                 </p>
               </div>
               <div class="relative min-h-[280px] lg:min-h-[360px]">
-                <img
-                  src={featuredComentario.frontmatter?.image}
-                  alt={featuredComentario.frontmatter?.title}
-                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                />
+                {featuredComentario.frontmatter?.video ? (
+                  <video
+                    src={featuredComentario.frontmatter.video}
+                    poster={featuredComentario.frontmatter?.poster || featuredComentario.frontmatter?.image || "/images/tsmc-poster.webp"}
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                ) : (
+                  <img
+                    src={featuredComentario.frontmatter?.image}
+                    alt={featuredComentario.frontmatter?.title}
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                )}
               </div>
             </div>
           </article>

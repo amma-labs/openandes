@@ -80,6 +80,20 @@ const metadata = {
           )}
         </header>
 
+        {post.frontmatter?.video && (
+          <div class="mb-8 overflow-hidden rounded-xl shadow-lg">
+            <video
+              src={post.frontmatter.video}
+              poster={post.frontmatter?.poster || post.frontmatter?.image || "/images/tsmc-poster.webp"}
+              autoplay
+              loop
+              muted
+              playsinline
+              class="w-full h-auto object-cover"
+            />
+          </div>
+        )}
+
         <div class="prose prose-lg max-w-none font-fraunces
           text-[#111827] dark:text-[#f3f4f6]
           prose-headings:font-sans prose-headings:font-bold prose-headings:tracking-tight
