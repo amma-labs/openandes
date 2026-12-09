@@ -19,7 +19,7 @@ const content = {
       'Cómo leemos el presente y proyectamos escenarios: señales en terreno, cruce geopolítico y comercial, fuentes multipolares, geodata y prospectiva 2035+.',
     kicker: 'OPEN ANDES METHODOLOGY · PROTOCOLO ANALÍTICO',
     title: 'Del ruido diario a escenarios útiles para decidir.',
-    desc: 'No competimos con el despacho de noticias ni escribimos tratados aislados de la operación. Combinamos lectura de terreno, fuentes multipolares, geodata y prospectiva 2035+ para anticipar qué se está moviendo y qué viene después.',
+    desc: 'Inteligencia aplicada para decisiones de capital, regulación y cadena de suministro en América Latina y el Pacífico Sur.',
     ctaPrimary: 'Ver asesorías y consultorías',
     ctaSecondary: 'Hablar con Open Andes',
     heroCaption: 'Observación satelital, geointeligencia y modelado territorial del Pacífico Sur.',
@@ -30,51 +30,21 @@ const content = {
     ],
     stepsKicker: 'PROCESO DE INTELIGENCIA',
     stepsTitle: 'Cómo trabajamos cada lectura',
-    stepsDesc:
-      'Cuatro filtros sucesivos separan la coyuntura mediática de los cambios estructurales que alteran activos, regulaciones y cadenas de suministro.',
+    stepsDesc: 'Cuatro etapas desde la señal primaria hasta la recomendación ejecutiva.',
     steps: [
-      {
-        num: 'FASE 01',
-        title: 'Señales y terreno antes que el titular',
-        desc: 'Monitoreamos rutas marítimas, puertos, decisiones regulatorias, movimientos de capital, conflictividad territorial y foros donde se negocian reglas reales, más allá del comentario del día.',
-      },
-      {
-        num: 'FASE 02',
-        title: 'Cruce entre geopolítica, comercio y tecnología',
-        desc: 'Conectamos factores políticos y territoriales con cadenas de suministro, infraestructura energética, minerales críticos y cambios tecnológicos que alteran costos, plazos y viabilidad.',
-      },
-      {
-        num: 'FASE 03',
-        title: 'Prospectiva y escenarios (presente y 2035+)',
-        desc: 'Separamos lo que ya está cambiando de lo que puede escalar en el mediano y largo plazo, construyendo escenarios alternativos y supuestos explícitos en lugar de especulación.',
-      },
-      {
-        num: 'FASE 04',
-        title: 'Traducción directa a la mesa de decisión',
-        desc: 'Bajamos el análisis a implicancias concretas (riesgos operativos, ventanas de acción y puntos ciegos) para directorios, gerencias, equipos públicos o consultas reservadas.',
-      },
+      { num: '01', title: 'Monitoreo de terreno', desc: 'Puertos, concesiones, regulación y conflictividad local antes de que lleguen a prensa.' },
+      { num: '02', title: 'Cruce geopolítico y comercial', desc: 'Impacto directo en costos logísticos, energía, minerales críticos y aranceles.' },
+      { num: '03', title: 'Escenarios 2035+', desc: 'Modelado de trayectorias alternas con supuestos explícitos y probabilidad operativa.' },
+      { num: '04', title: 'Memo de decisión', desc: 'Riesgos críticos, ventanas de acción y puntos ciegos listos para directorio.' },
     ],
     rigorKicker: 'ARQUITECTURA DE EVIDENCIA',
     rigorTitle: 'Contraste multipolar y trazabilidad de datos.',
-    rigorDesc:
-      'Para evitar puntos ciegos regionales o sesgos de una sola geografía, cruzamos evidencia primaria, capas geoespaciales y centros de pensamiento de distintos polos del sistema internacional.',
+    rigorDesc: 'Cruzamos registros oficiales, capas geoespaciales y centros de investigación de América, Asia y Europa.',
     rigorImgAlt: 'Modelado cuantitativo y visualización de indicadores estratégicos',
     rigorPoints: [
-      {
-        tag: 'FUENTES PRIMARIAS',
-        title: 'Datos oficiales, concesiones y registros regulatorios',
-        detail: 'Revisamos normativa vigente, estadísticas aduaneras, licitaciones de infraestructura y reportes técnicos sectoriales antes de interpretar tendencias.',
-      },
-      {
-        tag: 'MIRADA MULTIPOLAR',
-        title: 'Lectura comparada América–Asia–Europa',
-        detail: 'Contrastamos literatura estratégica y económica de instituciones occidentales y asiáticas para entender cómo se percibe América Latina desde los centros que invierten y compran en la región.',
-      },
-      {
-        tag: 'CAPA TERRITORIAL',
-        title: 'Geointeligencia y riesgo socioambiental',
-        detail: 'Superponemos variables físicas, hídricas, logísticas y de gobernanza local para medir fricción real sobre proyectos y corredores.',
-      },
+      { tag: 'REGISTROS', title: 'Datos oficiales y regulatorios', detail: 'Aduanas, licitaciones, concesiones y normativa sectorial verificada.' },
+      { tag: 'MULTIPOLAR', title: 'Contraste América–Asia–Europa', detail: 'Lectura comparada desde las capitales que invierten y compran en la región.' },
+      { tag: 'GEODATA', title: 'Riesgo territorial e hídrico', detail: 'Superposición de infraestructura, presión hídrica y gobernanza local.' },
     ],
     principlesKicker: 'ESTÁNDARES OPERATIVOS',
     principlesTitle: 'Reglas de juego que sostienen el criterio',
@@ -423,31 +393,6 @@ const mailtoHref =
       </div>
     </section>
 
-    <!-- PRINCIPIOS DE CRITERIO -->
-    <section class="max-w-6xl mx-auto px-6 sm:px-10 py-20 sm:py-24 space-y-10">
-      <div class="space-y-2">
-        <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.18em] text-[#1344e7] dark:text-[#5b8def]">
-          {data.principlesKicker}
-        </p>
-        <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-tight text-[#111827] dark:text-[#f3f4f6]">
-          {data.principlesTitle}
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {
-          data.principles.map((pr) => (
-            <div class="rounded-2xl bg-[#ffffff] dark:bg-white/[0.03] p-6 sm:p-7 border border-[#e5e7eb] dark:border-white/10 space-y-3">
-              <span class="font-mono-tech text-xs font-bold tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-                {pr.num}
-              </span>
-              <h3 class="font-semibold font-sans text-xl text-[#111827] dark:text-[#f3f4f6]">{pr.title}</h3>
-              <p class="text-xs sm:text-sm text-[#4b5563] dark:text-slate-300 leading-relaxed">{pr.desc}</p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
 
     <!-- CIERRE EN AZUL MEDIANOCHE (#030620) -->
     <section class="bg-[#030620] text-white py-16 sm:py-20 border-t border-white/10">
