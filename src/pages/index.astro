@@ -49,18 +49,9 @@ const visiblePosts = sortedPosts.filter(p => !p.frontmatter?.draft).filter(p => 
   const d = new Date(p.frontmatter?.pubDate || "1970-01-01").toISOString().slice(0, 10);
   return d <= todayStr;
 });
-const mainPost = visiblePosts[0] || null;
-
-// Importar reportes para el hero
-const reports = (await getCollection('reports', ({ data }) => !data.draft && data.lang === locale))
-  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime());
-const mainReport = reports[0] || null;
-const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
-
 // Cargar miradas dinámicamente por locale
 const allMiradas = import.meta.glob('../data/comentarios/*/*.{md,mdx}');
 
-// Cargar todas las miradas del locale actual (con fallback a ES si no existe)
 const miradas = await Promise.all(
   Object.entries(allMiradas)
     .filter(([path]) => path.includes(`/comentarios/${locale}/`))
@@ -75,15 +66,26 @@ const miradas = await Promise.all(
     })
 );
 
-// Ordenar por fecha descendente
 miradas.sort((a: any, b: any) => {
   const dateA = new Date(a.frontmatter?.pubDate || '1970-01-01').getTime();
   const dateB = new Date(b.frontmatter?.pubDate || '1970-01-01').getTime();
   return dateB - dateA;
 });
 
-// Destacado principal: el más reciente
-const featuredComentario = miradas[0];
+// Excepción: TSMC ocupa el hero principal (mainPost)
+const tsmcHeroPost = miradas.find((m: any) => m.slug === 'tsmc-guerra-semiconductores') || null;
+const mainPost = tsmcHeroPost || visiblePosts[0] || null;
+
+// Destacado en sección Comentarios (excluyendo TSMC si ya está en mainPost)
+const featuredComentario = miradas.find((m: any) => m.slug !== 'tsmc-guerra-semiconductores') || miradas[0];
+
+// Importar reportes para el hero
+const reports = (await getCollection('reports', ({ data }) => !data.draft && data.lang === locale))
+  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime());
+const mainReport = reports[0] || null;
+const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
+
+
 
 // Siguientes 4 para el array briefs (excluyendo el destacado)
 const briefs = miradas.filter((m: any) => m.slug !== featuredComentario?.slug).slice(0, 4);
