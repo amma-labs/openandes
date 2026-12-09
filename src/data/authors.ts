@@ -77,4 +77,12 @@ export const authors: Record<string, Author> = {
     name: 'Micaela Ríos',
     bio: 'es estudiante de Relaciones Internacionales en la Universidad Empresarial Siglo 21 (Córdoba, Argentina).',
   },
+  'alessia-caruso': {
+    name: 'Alessia Caruso Clerico',
+    bio: 'es graduada en Relaciones Internacionales por la Universidad Europea (Madrid, España), con experiencia en gestión de alianzas institucionales y B2B, coordinación de proyectos y apoyo directivo. Analiza política exterior, geopolítica internacional y relaciones internacionales, con interés en Corporate Affairs y Public Affairs.',
+  },
+  'maria-jose-aguilar': {
+    name: 'María José Aguilar',
+    bio: 'es Licenciada en Relaciones Internacionales con especialización en Técnicas de Comercio Internacional por la Universidad de El Salvador y diplomado en Derecho Migratorio. Cuenta con experiencia en operaciones de importación y exportación, logística y gestión de proyectos en El Salvador.',
+  },
 };
