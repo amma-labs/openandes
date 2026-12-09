@@ -121,11 +121,23 @@ const metadata = {
           </div>
 
           <a href={mainPost?.url || '#'} class="group block overflow-hidden rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 lg:max-w-[700px] lg:mx-auto">
-            <img
-              src={mainPost?.frontmatter?.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'}
-              alt={mainPost?.frontmatter?.title || t.mainAnalysisAlt}
-              class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
-            />
+            {mainPost?.frontmatter?.video ? (
+              <video
+                src={mainPost.frontmatter.video}
+                poster={mainPost.frontmatter?.poster || mainPost.frontmatter?.image || "/images/tsmc-poster.webp"}
+                autoplay
+                loop
+                muted
+                playsinline
+                class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            ) : (
+              <img
+                src={mainPost?.frontmatter?.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'}
+                alt={mainPost?.frontmatter?.title || t.mainAnalysisAlt}
+                class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            )}
           </a>
 
           <a href={mainPost?.url || '#'} class="hover:underline">
