@@ -8,7 +8,6 @@ const lang = getLangFromUrl(Astro);
 const t = useTranslations(lang).home;
 const dict = useTranslations(lang);
 
-// Importar posts de Análisis (por locale)
 const locale = (Astro.currentLocale as 'es' | 'en' | 'zh' | undefined) ?? 'es';
 const allFiles = import.meta.glob('../data/post/*/*.{md,mdx}');
 const slugs = new Set<string>();
@@ -48,7 +47,6 @@ const visiblePosts = sortedPosts.filter(p => !p.frontmatter?.draft).filter(p => 
   return d <= todayStr;
 });
 
-// Cargar miradas dinámicamente por locale
 const allMiradas = import.meta.glob('../data/comentarios/*/*.{md,mdx}');
 const miradas = await Promise.all(
   Object.entries(allMiradas)
@@ -81,7 +79,7 @@ const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
 const briefs = miradas.filter((m: any) => m.slug !== featuredComentario?.slug).slice(0, 4);
 
 const metadata = {
-  title: `[TEST] ${dict.meta.siteTitle}`,
+  title: `[TEST WGSN] ${dict.meta.siteTitle}`,
   description: t.metaDesc,
   ignoreTitleTemplate: true,
 };
@@ -91,105 +89,135 @@ const metadata = {
   <div class="font-sans text-[#111827] dark:text-[#f3f4f6]">
 
     <!-- ========================================================= -->
-    <!-- FRANJA 1: POSICIONAMIENTO INSTITUCIONAL + ADVISORY        -->
+    <!-- HERO VISUAL TIPO WGSN / WOOD MACKENZIE                    -->
     <!-- ========================================================= -->
-    <section class="border-b border-[#e5e7eb] dark:border-[#2a2a2a] bg-gradient-to-b from-white to-[#f5f5f7] dark:from-[#060a2c] dark:to-[#030620]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          <!-- Propuesta de valor (7 cols) -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
-              <span class="w-2 h-2 rounded-full bg-[#1344e7] animate-pulse"></span>
-              <span class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">
-                Inteligencia Geopolítica & Infraestructura Crítica
-              </span>
-            </div>
+    <section class="relative overflow-hidden border-b border-[#e5e7eb] dark:border-[#2a2a2a] bg-[#030620] text-white">
+      <!-- Imagen de fondo full-bleed con overlay editorial -->
+      <div class="absolute inset-0">
+        <img
+          src="/images/posts/bolivia-uyuni-laguna-colorada.webp"
+          alt="Corredor andino y recursos estratégicos"
+          class="w-full h-full object-cover opacity-45 scale-105"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#030620] via-[#030620]/85 to-[#030620]/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#030620] via-transparent to-[#030620]/50"></div>
+      </div>
 
-            <h1 class="font-fraunces text-3xl sm:text-4xl lg:text-[42px] font-normal leading-[1.14] tracking-tight text-slate-900 dark:text-white">
-              Restricciones materiales, minerales críticos y poder en el corredor <span class="italic text-[#1344e7] dark:text-[#5b8def]">América Latina–Asia</span>.
-            </h1>
-
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              Combinamos investigación de campo y análisis de cadenas de suministro en el Pacífico Sur para equipos ejecutivos, fondos de infraestructura e instituciones.
-            </p>
-
-            <div class="pt-2 flex flex-wrap items-center gap-3">
-              <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="px-5 py-3 rounded-lg bg-[#1344e7] hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-md shadow-[#1344e7]/20">
-                Explorar Servicios Advisory →
-              </a>
-              <a href={locale === 'es' ? '/monitor' : `/${locale}/monitor`} class="px-5 py-3 rounded-lg bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-sm font-medium transition-colors">
-                Monitor LatAm–Asia
-              </a>
-            </div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 lg:pt-16 lg:pb-12">
+        <!-- Bloque superior: Tesis + CTA -->
+        <div class="max-w-3xl space-y-5 mb-12">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
+            <span class="w-2 h-2 rounded-full bg-[#1344e7] animate-pulse"></span>
+            <span class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-blue-200">
+              Inteligencia Territorial & Geoeconomía LatAm–Asia
+            </span>
           </div>
 
-          <!-- Módulo Ejecutivo Lateral (5 cols) -->
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl p-6 sm:p-7 bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 dark:shadow-black/30 space-y-5">
-              <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
-                <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-                  Líneas de Inteligencia Aplicada
+          <h1 class="font-fraunces text-3xl sm:text-5xl lg:text-[52px] font-normal leading-[1.1] tracking-tight text-white">
+            Anticipamos las restricciones materiales que definen el poder en el <span class="italic text-[#5b8def]">Pacífico Sur</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+            Plataforma de inteligencia aplicada, monitoreo portuario y análisis de minerales críticos para decisiones de inversión e infraestructura entre América Latina y Asia.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="px-6 py-3.5 rounded-lg bg-[#1344e7] hover:bg-blue-600 text-white text-sm font-semibold transition-all shadow-lg shadow-[#1344e7]/30">
+              Explorar Advisory & Briefings →
+            </a>
+            <a href={locale === 'es' ? '/monitor' : `/${locale}/monitor`} class="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white text-sm font-medium transition-colors">
+              Ver Monitor LatAm–Asia
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Tarjetas Visuales con Fotografía (Estilo WGSN Verticals) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 1 -->
+          <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="group relative h-60 rounded-xl overflow-hidden border border-white/15 bg-slate-900 block">
+            <img
+              src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1000&q=80"
+              alt="Corredores Portuarios Pacífico"
+              class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#030620] via-[#030620]/55 to-transparent"></div>
+            <div class="relative h-full p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-[#1344e7] text-white font-mono-tech text-[10px] font-bold uppercase tracking-widest">
+                  01 / Logística
                 </span>
-                <a href={locale === 'es' ? '/methodology' : `/${locale}/methodology`} class="font-mono-tech text-[11px] text-slate-400 hover:text-[#1344e7] dark:hover:text-white transition-colors">
-                  Metodología ↗
-                </a>
+                <span class="text-white/80 group-hover:translate-x-1 transition-transform">↗</span>
               </div>
-
-              <div class="space-y-4">
-                <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="block group">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#1344e7] dark:group-hover:text-[#5b8def] transition-colors">
-                        01. Corredores Portuarios y Logística Pacífico
-                      </h3>
-                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                        Evaluación de cuellos de botella en Chancay, San Antonio, Mejillones y rutas bioceánicas.
-                      </p>
-                    </div>
-                    <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">↗</span>
-                  </div>
-                </a>
-
-                <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="block border-t border-slate-100 dark:border-white/5 pt-3 group">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#1344e7] dark:group-hover:text-[#5b8def] transition-colors">
-                        02. Cadenas de Litio, Cobre y Tierras Raras
-                      </h3>
-                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                        Trazabilidad de refinación, exposición regulatoria y capital asiático en el Triángulo del Litio.
-                      </p>
-                    </div>
-                    <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">↗</span>
-                  </div>
-                </a>
-
-                <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="block border-t border-slate-100 dark:border-white/5 pt-3 group">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#1344e7] dark:group-hover:text-[#5b8def] transition-colors">
-                        03. Executive Briefings & Due Diligence
-                      </h3>
-                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                        Sesiones cerradas de evaluación de riesgo político y territorial para directorios.
-                      </p>
-                    </div>
-                    <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">↗</span>
-                  </div>
-                </a>
+              <div>
+                <h3 class="font-fraunces text-xl text-white leading-snug">
+                  Corredores Portuarios y Rutas Bioceánicas
+                </h3>
+                <p class="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Capacidad instalada, cuellos de botella en Chancay, San Antonio y flujos marítimos hacia Asia.
+                </p>
               </div>
             </div>
-          </div>
+          </a>
 
+          <!-- Card 2 -->
+          <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="group relative h-60 rounded-xl overflow-hidden border border-white/15 bg-slate-900 block">
+            <img
+              src="/images/posts/bolivia-uyuni-laguna-colorada.webp"
+              alt="Minerales Críticos y Litio"
+              class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#030620] via-[#030620]/55 to-transparent"></div>
+            <div class="relative h-full p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-[#1344e7] text-white font-mono-tech text-[10px] font-bold uppercase tracking-widest">
+                  02 / Recursos
+                </span>
+                <span class="text-white/80 group-hover:translate-x-1 transition-transform">↗</span>
+              </div>
+              <div>
+                <h3 class="font-fraunces text-xl text-white leading-snug">
+                  Minerales Críticos, Litio y Refinación
+                </h3>
+                <p class="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Trazabilidad industrial, restricciones hídricas y capital asiático en el eje andino.
+                </p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 3 -->
+          <a href={locale === 'es' ? '/methodology' : `/${locale}/methodology`} class="group relative h-60 rounded-xl overflow-hidden border border-white/15 bg-slate-900 block">
+            <img
+              src="/images/tsmc-poster.webp"
+              alt="Executive Briefings y Semiconductores"
+              class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#030620] via-[#030620]/55 to-transparent"></div>
+            <div class="relative h-full p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-[#1344e7] text-white font-mono-tech text-[10px] font-bold uppercase tracking-widest">
+                  03 / Advisory
+                </span>
+                <span class="text-white/80 group-hover:translate-x-1 transition-transform">↗</span>
+              </div>
+              <div>
+                <h3 class="font-fraunces text-xl text-white leading-snug">
+                  Executive Briefings & Riesgo Territorial
+                </h3>
+                <p class="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Sesiones cerradas para directorios y evaluación estratégica basada en evidencia material.
+                </p>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ============================================ -->
-    <!-- HERO / MAIN GRID EDITORIAL (8 + 4 COLS)      -->
+    <!-- PORTADA EDITORIAL & ANÁLISIS RECIENTE        -->
     <!-- ============================================ -->
-    <section class="py-10 px-4 sm:px-6 mx-auto max-w-7xl">
+    <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl">
       <div class="flex items-center justify-between mb-8 pb-3 border-b border-[#e5e7eb] dark:border-[#2a2a2a]">
         <div class="flex items-center gap-3">
           <span class="w-2.5 h-2.5 rounded-sm bg-[#1344e7]"></span>
