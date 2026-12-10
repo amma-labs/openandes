@@ -1,0 +1,426 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import RadarWidget from '~/components/widgets/RadarWidget.astro';
+import { getCollection } from 'astro:content';
+import { getLangFromUrl, useTranslations } from '~/i18n/ui';
+
+const lang = getLangFromUrl(Astro);
+const t = useTranslations(lang).home;
+const dict = useTranslations(lang);
+
+// Importar posts de Análisis (por locale)
+const locale = (Astro.currentLocale as 'es' | 'en' | 'zh' | undefined) ?? 'es';
+const allFiles = import.meta.glob('../data/post/*/*.{md,mdx}');
+const slugs = new Set<string>();
+for (const filepath in allFiles) {
+  const m = filepath.match(/\/post\/(es|en|zh)\/([^/]+)\.(md|mdx)$/);
+  if (!m) continue;
+  const [, fileLocale, slug] = m;
+  if (fileLocale === locale) slugs.add(slug);
+}
+const posts = (
+  await Promise.all(
+    Array.from(slugs).map(async (slug) => {
+      const wanted = `../data/post/${locale}/${slug}.mdx`;
+      const fallback = `../data/post/es/${slug}.mdx`;
+      const loader = allFiles[wanted] ?? allFiles[fallback];
+      if (!loader) return null;
+      const post = (await loader()) as { frontmatter?: Record<string, any>; Content?: any };
+      return {
+        ...post,
+        slug,
+        locale: allFiles[wanted] ? locale : 'es',
+        url: locale === 'es' ? `/analisis/${slug}` : `/${locale}/analisis/${slug}`,
+      };
+    })
+  )
+).filter((p: any): p is NonNullable<typeof p> => p !== null);
+
+const sortedPosts = posts.sort((a: any, b: any) => {
+  const dateA = new Date(a.frontmatter?.pubDate || '1970-01-01').getTime();
+  const dateB = new Date(b.frontmatter?.pubDate || '1970-01-01').getTime();
+  return dateB - dateA;
+});
+
+const todayStr = new Date().toISOString().slice(0, 10);
+const visiblePosts = sortedPosts.filter(p => !p.frontmatter?.draft).filter(p => {
+  const d = new Date(p.frontmatter?.pubDate || "1970-01-01").toISOString().slice(0, 10);
+  return d <= todayStr;
+});
+
+// Cargar miradas dinámicamente por locale
+const allMiradas = import.meta.glob('../data/comentarios/*/*.{md,mdx}');
+const miradas = await Promise.all(
+  Object.entries(allMiradas)
+    .filter(([path]) => path.includes(`/comentarios/${locale}/`))
+    .map(async ([path, load]) => {
+      const post = (await load()) as { frontmatter?: Record<string, any>; Content?: any };
+      const slug = path.split('/').pop()?.replace(/\.(md|mdx)$/, '') ?? '';
+      return {
+        ...post,
+        slug,
+        url: locale === 'es' ? `/comentarios/${slug}` : `/${locale}/comentarios/${slug}`,
+      };
+    })
+);
+
+miradas.sort((a: any, b: any) => {
+  const dateA = new Date(a.frontmatter?.pubDate || '1970-01-01').getTime();
+  const dateB = new Date(b.frontmatter?.pubDate || '1970-01-01').getTime();
+  return dateB - dateA;
+});
+
+const tsmcHeroPost = miradas.find((m: any) => m.slug === 'tsmc-guerra-semiconductores') || null;
+const mainPost = tsmcHeroPost || visiblePosts[0] || null;
+const featuredComentario = miradas.find((m: any) => m.slug !== 'tsmc-guerra-semiconductores') || miradas[0];
+
+const reports = (await getCollection('reports', ({ data }) => !data.draft && data.lang === locale))
+  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime());
+const mainReport = reports[0] || null;
+const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
+const briefs = miradas.filter((m: any) => m.slug !== featuredComentario?.slug).slice(0, 4);
+
+const metadata = {
+  title: `[TEST] ${dict.meta.siteTitle}`,
+  description: t.metaDesc,
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata}>
+  <div class="font-sans text-[#111827] dark:text-[#f3f4f6]">
+
+    <!-- ========================================================= -->
+    <!-- FRANJA 1: POSICIONAMIENTO INSTITUCIONAL + ADVISORY        -->
+    <!-- ========================================================= -->
+    <section class="border-b border-[#e5e7eb] dark:border-[#2a2a2a] bg-gradient-to-b from-white to-[#f5f5f7] dark:from-[#060a2c] dark:to-[#030620]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Propuesta de valor (7 cols) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+              <span class="w-2 h-2 rounded-full bg-[#1344e7] animate-pulse"></span>
+              <span class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">
+                Inteligencia Geopolítica & Infraestructura Crítica
+              </span>
+            </div>
+
+            <h1 class="font-fraunces text-3xl sm:text-4xl lg:text-[42px] font-normal leading-[1.14] tracking-tight text-slate-900 dark:text-white">
+              Restricciones materiales, minerales críticos y poder en el corredor <span class="italic text-[#1344e7] dark:text-[#5b8def]">América Latina–Asia</span>.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+              Combinamos investigación de campo y análisis de cadenas de suministro en el Pacífico Sur para equipos ejecutivos, fondos de infraestructura e instituciones.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="px-5 py-3 rounded-lg bg-[#1344e7] hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-md shadow-[#1344e7]/20">
+                Explorar Servicios Advisory →
+              </a>
+              <a href={locale === 'es' ? '/monitor' : `/${locale}/monitor`} class="px-5 py-3 rounded-lg bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-sm font-medium transition-colors">
+                Monitor LatAm–Asia
+              </a>
+            </div>
+          </div>
+
+          <!-- Módulo Ejecutivo Lateral (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl p-6 sm:p-7 bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 dark:shadow-black/30 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+                <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
+                  Líneas de Inteligencia Aplicada
+                </span>
+                <a href={locale === 'es' ? '/methodology' : `/${locale}/methodology`} class="font-mono-tech text-[11px] text-slate-400 hover:text-[#1344e7] dark:hover:text-white transition-colors">
+                  Metodología ↗
+                </a>
+              </div>
+
+              <div class="space-y-4">
+                <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="block group">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#1344e7] dark:group-hover:text-[#5b8def] transition-colors">
+                        01. Corredores Portuarios y Logística Pacífico
+                      </h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                        Evaluación de cuellos de botella en Chancay, San Antonio, Mejillones y rutas bioceánicas.
+                      </p>
+                    </div>
+                    <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">↗</span>
+                  </div>
+                </a>
+
+                <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="block border-t border-slate-100 dark:border-white/5 pt-3 group">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#1344e7] dark:group-hover:text-[#5b8def] transition-colors">
+                        02. Cadenas de Litio, Cobre y Tierras Raras
+                      </h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                        Trazabilidad de refinación, exposición regulatoria y capital asiático en el Triángulo del Litio.
+                      </p>
+                    </div>
+                    <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">↗</span>
+                  </div>
+                </a>
+
+                <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="block border-t border-slate-100 dark:border-white/5 pt-3 group">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#1344e7] dark:group-hover:text-[#5b8def] transition-colors">
+                        03. Executive Briefings & Due Diligence
+                      </h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                        Sesiones cerradas de evaluación de riesgo político y territorial para directorios.
+                      </p>
+                    </div>
+                    <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">↗</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- HERO / MAIN GRID EDITORIAL (8 + 4 COLS)      -->
+    <!-- ============================================ -->
+    <section class="py-10 px-4 sm:px-6 mx-auto max-w-7xl">
+      <div class="flex items-center justify-between mb-8 pb-3 border-b border-[#e5e7eb] dark:border-[#2a2a2a]">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-sm bg-[#1344e7]"></span>
+          <h2 class="font-mono-tech text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+            Portada Editorial & Análisis Reciente
+          </h2>
+        </div>
+        <a href={locale === 'es' ? '/analisis' : `/${locale}/analisis`} class="text-xs font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] hover:underline">
+          Ver todos los análisis →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <article class="lg:col-span-8 flex flex-col gap-4 font-sans text-center items-center lg:max-w-[700px] lg:mx-auto">
+          <div class="flex items-center gap-3">
+            <span class="inline-block bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-400 font-mono-tech font-bold text-xs uppercase px-2.5 py-1 rounded w-max tracking-wide">
+              {mainPost ? mainPost.frontmatter?.category || t.categoryFallback : t.categoryFallback}
+            </span>
+            {mainPost?.frontmatter?.pubDate && (
+              <span class="text-xs font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-tight">
+                {new Date(mainPost.frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}
+              </span>
+            )}
+          </div>
+
+          <a href={mainPost?.url || '#'} class="group block overflow-hidden rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 lg:max-w-[700px] lg:mx-auto">
+            {mainPost?.frontmatter?.video ? (
+              <video
+                src={mainPost.frontmatter.video}
+                poster={mainPost.frontmatter?.poster || mainPost.frontmatter?.image || "/images/tsmc-poster.webp"}
+                autoplay
+                loop
+                muted
+                playsinline
+                class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            ) : (
+              <img
+                src={mainPost?.frontmatter?.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'}
+                alt={mainPost?.frontmatter?.title || t.mainAnalysisAlt}
+                class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            )}
+          </a>
+
+          <a href={mainPost?.url || '#'} class="hover:underline">
+            <h2 class="text-3xl sm:text-4xl font-fraunces font-normal tracking-tight text-slate-900 dark:text-white leading-tight">
+              {mainPost?.frontmatter?.title || t.titleFallback}
+            </h2>
+          </a>
+
+          <a href={mainPost?.url || '#'} class="block hover:opacity-90">
+            <p class="font-fraunces font-normal text-xl text-slate-700 dark:text-slate-300 leading-relaxed italic">
+              {mainPost?.frontmatter?.subtitle || mainPost?.frontmatter?.excerpt || ""}
+            </p>
+          </a>
+
+          <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+            {mainPost?.frontmatter?.author && (
+              <span class="font-medium uppercase tracking-wide">{mainPost.frontmatter.author.toUpperCase()}</span>
+            )}
+          </div>
+        </article>
+
+        <aside class="lg:col-span-4 flex flex-col justify-between lg:border-l lg:border-[#e5e7eb] lg:dark:border-[#2a2a2a] lg:pl-8 font-sans h-full">
+          <div class="flex flex-col justify-between h-full gap-5">
+            {(tsmcHeroPost ? visiblePosts.slice(0, 4) : visiblePosts.slice(1, 5)).map((post, index, arr) => {
+              const frontmatter = post.frontmatter || {};
+              const dateStr = frontmatter.pubDate ? new Date(frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', { day: "numeric", month: "short", year: "numeric" }) : "";
+              return (
+                <article class={`grid grid-cols-12 gap-3 ${index < arr.length - 1 ? "pb-4 border-b border-[#e5e7eb] dark:border-[#2a2a2a]" : ""} items-center`}>
+                  <div class="col-span-8 flex flex-col gap-1">
+                    <span class="inline-block bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-400 font-mono-tech font-bold text-[10px] uppercase px-2 py-0.5 rounded w-max">
+                      {frontmatter.category || t.categoryFallback}
+                    </span>
+                    <a href={post.url} class="hover:underline">
+                      <h3 class="text-xl font-display font-medium text-slate-900 dark:text-white leading-snug">
+                        {frontmatter.title || t.noTitle}
+                      </h3>
+                    </a>
+                    {frontmatter.author && (
+                      <p class="text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">{frontmatter.author.toUpperCase()}</p>
+                    )}
+                    <div class="text-[10px] font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-tight mt-0.5">
+                      {dateStr}
+                    </div>
+                  </div>
+                  <div class="col-span-4 overflow-hidden rounded">
+                    <a href={post.url}>
+                      <img src={frontmatter.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa"} alt={frontmatter.title || t.articleFallback} class="w-full h-20 object-cover hover:scale-105 transition-transform duration-300" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ANÁLISIS & INFORMES TÁCTICOS                 -->
+    <!-- ============================================ -->
+    <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl border-b border-[#e5e7eb] dark:border-[#2a2a2a] font-sans">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-[#111827] dark:text-[#f3f4f6]">
+          {t.commentsBriefsTitle}
+        </h2>
+      </div>
+
+      {featuredComentario && (
+        <a href={featuredComentario.url} class="block group mb-10">
+          <article class="rounded-2xl overflow-hidden border border-[#e5e7eb] dark:border-[#2a2a2a] bg-[#ffffff] dark:bg-white/5">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+              <div class="p-6 sm:p-8 flex flex-col justify-center gap-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="bg-[#1344e7] text-white font-mono-tech font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-widest">
+                    {featuredComentario.frontmatter?.badge || 'EXPERT TAKE'}
+                  </span>
+                  <span class="text-[10px] font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-widest">
+                    {featuredComentario.frontmatter?.pubDate
+                      ? new Date(featuredComentario.frontmatter.pubDate).toLocaleDateString(
+                          locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN',
+                          { day: '2-digit', month: 'short', year: 'numeric' }
+                        )
+                      : ''}
+                  </span>
+                </div>
+                <h3 class="font-sans text-2xl sm:text-3xl font-bold text-[#111827] dark:text-[#f3f4f6] leading-tight tracking-tight">
+                  {featuredComentario.frontmatter?.title}
+                </h3>
+                {(featuredComentario.frontmatter?.subtitle || featuredComentario.frontmatter?.excerpt) && (
+                  <p class="font-fraunces font-normal italic text-lg text-slate-800 dark:text-slate-300 leading-relaxed">
+                    {featuredComentario.frontmatter?.subtitle || featuredComentario.frontmatter?.excerpt}
+                  </p>
+                )}
+                <p class="text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">
+                  {(featuredComentario.frontmatter?.author || '').toUpperCase()}
+                </p>
+              </div>
+              <div class="relative min-h-[280px] lg:min-h-[360px]">
+                {featuredComentario.frontmatter?.video ? (
+                  <video
+                    src={featuredComentario.frontmatter.video}
+                    poster={featuredComentario.frontmatter?.poster || featuredComentario.frontmatter?.image || "/images/tsmc-poster.webp"}
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                ) : (
+                  <img
+                    src={featuredComentario.frontmatter?.image}
+                    alt={featuredComentario.frontmatter?.title}
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                )}
+              </div>
+            </div>
+          </article>
+        </a>
+      )}
+
+      {mainReport && (
+        <a href={`${locale === 'es' ? '' : `/${locale}`}/monitor/${getReportSlug(mainReport.id)}`} class="block group mb-10">
+          <article class="rounded-2xl overflow-hidden border border-[#e5e7eb] dark:border-[#2a2a2a] bg-[#e2f3ff]/50 dark:bg-white/5">
+            <div class="grid grid-cols-1 lg:grid-cols-4">
+              <div class="lg:col-span-1 p-6 sm:p-8 flex flex-col justify-center gap-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="bg-[#1344e7] text-white font-mono-tech font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-widest">{t.reportBadge}</span>
+                  <span class="text-[10px] font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-widest">{t.researchBadge}</span>
+                </div>
+                <p class="font-fraunces font-normal italic text-lg text-slate-800 dark:text-slate-300 leading-relaxed">
+                  {mainReport.data.subtitle || mainReport.data.summary || ''}
+                </p>
+              </div>
+              <div class="lg:col-span-3 relative min-h-[280px] lg:min-h-[360px]">
+                <img src={mainReport.data.image || '/images/posts/bolivia-uyuni-laguna-colorada.webp'} alt={mainReport.data.title} class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <h3 class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white font-sans text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight">
+                  {mainReport.data.title}
+                </h3>
+              </div>
+            </div>
+          </article>
+        </a>
+      )}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {briefs.map((brief: any) => {
+          const fm = brief.frontmatter || {};
+          const displayDate = fm.pubDate
+            ? new Date(fm.pubDate).toLocaleDateString(
+                locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN',
+                { day: 'numeric', month: 'short', year: 'numeric' }
+              )
+            : '';
+          return (
+            <article class="flex flex-col gap-3 p-4 rounded-lg bg-[#e2f3ff]/50 dark:bg-white/5 border border-[#e5e7eb] dark:border-[#2a2a2a] hover:opacity-100 transition-opacity">
+              <a href={brief.url}>
+                <div class="overflow-hidden rounded h-40 bg-slate-200 dark:bg-slate-800">
+                  <img src={fm.image} alt={fm.title || ''} class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                </div>
+              </a>
+              <div class="flex items-center justify-between text-xs">
+                <span class="bg-[#1344e7] text-white font-mono-tech font-bold px-2 py-0.5 rounded uppercase">{fm.badge || t.miradas2050}</span>
+                <span class="text-[#1344e7] dark:text-[#5b8def] font-mono-tech font-bold">{displayDate}</span>
+              </div>
+              <a href={brief.url} class="hover:underline">
+                <h3 class="text-lg font-display font-medium text-slate-800 dark:text-slate-200 leading-tight">{fm.title || ''}</h3>
+              </a>
+              <p class="text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">{(fm.author || '').toUpperCase()}</p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- RADAR WIDGET                                 -->
+    <!-- ============================================ -->
+    <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl font-sans">
+      <RadarWidget title={t.radarTitle} />
+    </section>
+
+  </div>
+</Layout>
