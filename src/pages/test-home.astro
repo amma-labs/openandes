@@ -42,10 +42,12 @@ const sortedPosts = posts.sort((a: any, b: any) => {
 });
 
 const todayStr = new Date().toISOString().slice(0, 10);
-const visiblePosts = sortedPosts.filter(p => !p.frontmatter?.draft).filter(p => {
-  const d = new Date(p.frontmatter?.pubDate || "1970-01-01").toISOString().slice(0, 10);
-  return d <= todayStr;
-});
+const visiblePosts = sortedPosts
+  .filter((p) => !p.frontmatter?.draft)
+  .filter((p) => {
+    const d = new Date(p.frontmatter?.pubDate || '1970-01-01').toISOString().slice(0, 10);
+    return d <= todayStr;
+  });
 
 const allMiradas = import.meta.glob('../data/comentarios/*/*.{md,mdx}');
 const miradas = await Promise.all(
@@ -69,7 +71,10 @@ miradas.sort((a: any, b: any) => {
 });
 
 const tsmcHeroPost = miradas.find((m: any) => m.slug === 'tsmc-guerra-semiconductores') || null;
-const mainPost = tsmcHeroPost || visiblePosts[0] || null;
+const leadPost = tsmcHeroPost || visiblePosts[0] || null;
+const secondaryPosts = visiblePosts
+  .filter((p: any) => p.slug !== leadPost?.slug)
+  .slice(0, 3);
 
 const reports = (await getCollection('reports', ({ data }) => !data.draft && data.lang === locale))
   .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime());
@@ -77,7 +82,7 @@ const mainReport = reports[0] || null;
 const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
 
 const metadata = {
-  title: `[TEST DIAGNÓSTICO] ${dict.meta.siteTitle}`,
+  title: `[TEST EDITORIAL] ${dict.meta.siteTitle}`,
   description: t.metaDesc,
   ignoreTitleTemplate: true,
 };
@@ -87,157 +92,191 @@ const metadata = {
   <div class="font-sans bg-[#f5f5f7] dark:bg-[#010d33] text-[#1d1d1f] dark:text-[#f5f5f7]">
 
     <!-- ========================================================= -->
-    <!-- 1. TESIS DIAGNÓSTICA + EVIDENCIA VIVA                     -->
+    <!-- 1. APERTURA EDITORIAL: CRITERIO, TERRENO Y PUNTOS CIEGOS  -->
     <!-- ========================================================= -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-
-        <div class="lg:col-span-5 space-y-6">
-          <p class="font-display font-bold text-xs uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
-            INTELIGENCIA APLICADA · LATAM–ASIA
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-16 lg:pt-20 lg:pb-24 border-b border-black/10 dark:border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div class="lg:col-span-8 space-y-6">
+          <p class="font-display font-bold text-xs uppercase tracking-[0.22em] text-[#1344e7] dark:text-[#5b8def]">
+            OPEN ANDES · PENSAMIENTO ESTRATÉGICO Y TERRITORIO
           </p>
 
-          <h1 class="font-fraunces text-4xl sm:text-5xl lg:text-[52px] font-normal leading-[1.08] tracking-tight text-[#1d1d1f] dark:text-white">
-            Diagnóstico de restricciones materiales antes de comprometer capital.
+          <h1 class="font-fraunces text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.07] tracking-tight text-[#1d1d1f] dark:text-white">
+            Rigurosidad intelectual y trabajo en terreno para ver lo que otros pasan por alto.
           </h1>
 
-          <p class="text-base sm:text-lg text-[#6e6e73] dark:text-slate-300 leading-relaxed font-normal">
-            Probamos nuestro método analítico en investigaciones abiertas sobre puertos, minerales críticos y cadenas de suministro en el Pacífico Sur.
+          <p class="text-base sm:text-lg text-[#6e6e73] dark:text-slate-300 leading-relaxed max-w-3xl">
+            Politólogos, internacionalistas, antropólogos y economistas cruzan lectura macro y experiencia directa en puertos, logística y relaciones con comunidades. Publicamos informes largos y análisis de fondo para mostrar cómo pensamos antes de asesorar.
           </p>
+        </div>
 
-          <div class="pt-2 flex flex-wrap items-center gap-4">
+        <div class="lg:col-span-4 lg:border-l lg:border-black/15 lg:dark:border-white/15 lg:pl-8 space-y-4">
+          <p class="font-mono-tech text-[11px] uppercase tracking-widest text-[#6e6e73] dark:text-slate-400">
+            DONDE SE PRUEBA EL CRITERIO
+          </p>
+          <ul class="space-y-2.5 text-sm text-[#1d1d1f] dark:text-slate-200">
+            <li>Puertos y corredores logísticos del Pacífico Sur</li>
+            <li>Cadenas de suministro y restricciones materiales</li>
+            <li>Dinámicas territoriales y vínculo con comunidades</li>
+          </ul>
+          <div class="pt-2 flex flex-wrap items-center gap-5">
             <a
-              href="#evidencia"
-              class="px-6 py-3 rounded-full bg-[#1344e7] hover:bg-blue-700 text-white text-sm font-medium transition-colors"
+              href="#evidencia-escrita"
+              class="text-sm font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline"
             >
-              Ver evidencia analítica
+              Leer publicaciones →
             </a>
             <a
-              href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
-              class="px-6 py-3 rounded-full bg-white dark:bg-white/10 hover:bg-slate-100 dark:hover:bg-white/15 text-[#1d1d1f] dark:text-white text-sm font-medium transition-colors border border-black/10 dark:border-white/10"
+              href="#conversacion-advisory"
+              class="text-sm font-medium text-[#1d1d1f] dark:text-white hover:underline"
             >
-              Advisory
+              Conversar sobre asesoría
             </a>
           </div>
         </div>
+      </div>
 
-        <div class="lg:col-span-7">
-          <div class="overflow-hidden rounded-2xl bg-white dark:bg-white/5 shadow-sm">
-            <img
-              src="/images/posts/bolivia-uyuni-laguna-colorada.webp"
-              alt="Territorio andino y cadenas de recursos"
-              class="w-full h-[340px] sm:h-[440px] lg:h-[500px] object-cover"
-            />
-          </div>
-        </div>
-
+      <div class="mt-12 overflow-hidden rounded-xl bg-white dark:bg-white/5">
+        <img
+          src="/images/posts/bolivia-uyuni-laguna-colorada.webp"
+          alt="Paisaje andino y territorio estratégico"
+          class="w-full h-[320px] sm:h-[420px] lg:h-[480px] object-cover"
+        />
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 2. EVIDENCIA DE MÉTODO: INFORMES COMO PRUEBA DIAGNÓSTICA  -->
+    <!-- 2. INFORME INSIGNIA COMO PRUEBA DE MÉTODO                 -->
     <!-- ========================================================= -->
-    <section id="evidencia" class="bg-white dark:bg-[#021242] py-16 lg:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <p class="font-display font-bold text-xs uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def] mb-2">
-              EVIDENCIA METODOLÓGICA
-            </p>
-            <h2 class="font-fraunces text-3xl sm:text-4xl font-normal text-[#1d1d1f] dark:text-white">
-              Cómo diagnosticamos un problema real.
-            </h2>
-          </div>
+    {mainReport && (
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 border-b border-black/10 dark:border-white/10">
+        <div class="flex items-baseline justify-between gap-4 mb-8">
+          <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
+            INFORME DE INVESTIGACIÓN · {t.reportBadge}
+          </p>
           <a
-            href={locale === 'es' ? '/methodology' : `/${locale}/methodology`}
-            class="text-sm font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline"
+            href={locale === 'es' ? '/monitor' : `/${locale}/monitor`}
+            class="text-xs font-medium text-[#6e6e73] dark:text-slate-400 hover:text-[#1d1d1f] dark:hover:text-white"
           >
-            Explorar metodología →
+            Ver serie Monitor →
           </a>
         </div>
 
-        <!-- Caso Insignia: Monitor LatAm–Asia -->
-        {mainReport && (
-          <div class="mb-14 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 overflow-hidden rounded-xl bg-white dark:bg-white/5">
-              <img
-                src={mainReport.data.image || '/images/posts/bolivia-uyuni-laguna-colorada.webp'}
-                alt={mainReport.data.title}
-                class="w-full h-[280px] sm:h-[360px] object-cover"
-              />
-            </div>
-
-            <div class="lg:col-span-5 space-y-4">
-              <span class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-                PRUEBA DE CAMPO · {t.reportBadge}
-              </span>
-              <h3 class="font-fraunces text-2xl sm:text-3xl font-normal text-[#1d1d1f] dark:text-white leading-snug">
-                {mainReport.data.title}
-              </h3>
-              <p class="text-sm sm:text-base text-[#6e6e73] dark:text-slate-300 leading-relaxed">
-                {mainReport.data.subtitle || mainReport.data.summary || ''}
-              </p>
-              <div class="pt-3 flex flex-wrap items-center gap-5">
-                <a
-                  href={`${locale === 'es' ? '' : `/${locale}`}/monitor/${getReportSlug(mainReport.id)}`}
-                  class="text-sm font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline"
-                >
-                  Revisar diagnóstico →
-                </a>
-                <a
-                  href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
-                  class="text-sm font-medium text-[#1d1d1f] dark:text-white hover:underline"
-                >
-                  Aplicar a mi operación →
-                </a>
-              </div>
-            </div>
+        <a
+          href={`${locale === 'es' ? '' : `/${locale}`}/monitor/${getReportSlug(mainReport.id)}`}
+          class="group grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+        >
+          <div class="lg:col-span-6 overflow-hidden rounded-xl bg-white dark:bg-white/5">
+            <img
+              src={mainReport.data.image || '/images/posts/bolivia-uyuni-laguna-colorada.webp'}
+              alt={mainReport.data.title}
+              class="w-full h-[280px] sm:h-[360px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
           </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <h2 class="font-fraunces text-3xl sm:text-4xl font-normal leading-tight text-[#1d1d1f] dark:text-white group-hover:text-[#1344e7] transition-colors">
+              {mainReport.data.title}
+            </h2>
+            <p class="text-base text-[#6e6e73] dark:text-slate-300 leading-relaxed">
+              {mainReport.data.subtitle || mainReport.data.summary || ''}
+            </p>
+            <span class="inline-block pt-2 text-sm font-medium text-[#1344e7] dark:text-[#5b8def]">
+              Leer informe completo →
+            </span>
+          </div>
+        </a>
+      </section>
+    )}
+
+    <!-- ========================================================= -->
+    <!-- 3. PRODUCCIÓN INTELECTUAL: ARTÍCULOS COMO EVIDENCIA        -->
+    <!-- ========================================================= -->
+    <section id="evidencia-escrita" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-b border-black/10 dark:border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div class="space-y-2 max-w-2xl">
+          <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
+            ASÍ PENSAMOS Y A ESTAS CONCLUSIONES LLEGAMOS
+          </p>
+          <h2 class="font-fraunces text-3xl sm:text-4xl font-normal text-[#1d1d1f] dark:text-white">
+            Análisis recientes y miradas de fondo.
+          </h2>
+        </div>
+        <a
+          href={locale === 'es' ? '/analisis' : `/${locale}/analisis`}
+          class="text-sm font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline shrink-0"
+        >
+          Todos los análisis →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {leadPost && (
+          <article class="lg:col-span-7 space-y-5">
+            <a href={leadPost.url} class="group block overflow-hidden rounded-xl bg-white dark:bg-white/5">
+              {leadPost.frontmatter?.video ? (
+                <video
+                  src={leadPost.frontmatter.video}
+                  poster={leadPost.frontmatter?.poster || leadPost.frontmatter?.image || '/images/tsmc-poster.webp'}
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                />
+              ) : (
+                <img
+                  src={leadPost.frontmatter?.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80'}
+                  alt={leadPost.frontmatter?.title || t.mainAnalysisAlt}
+                  class="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                />
+              )}
+            </a>
+
+            <div class="space-y-2.5">
+              <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
+                {leadPost.frontmatter?.category || t.categoryFallback}
+              </span>
+              <a href={leadPost.url} class="block">
+                <h3 class="font-fraunces text-2xl sm:text-3xl font-normal leading-snug text-[#1d1d1f] dark:text-white hover:text-[#1344e7] transition-colors">
+                  {leadPost.frontmatter?.title || t.titleFallback}
+                </h3>
+              </a>
+              <p class="text-sm sm:text-base text-[#6e6e73] dark:text-slate-300 leading-relaxed">
+                {leadPost.frontmatter?.subtitle || leadPost.frontmatter?.excerpt || ''}
+              </p>
+              {leadPost.frontmatter?.author && (
+                <p class="text-xs uppercase tracking-wider text-[#6e6e73] dark:text-slate-400 pt-1">
+                  {leadPost.frontmatter.author}
+                </p>
+              )}
+            </div>
+          </article>
         )}
 
-        <!-- 3 Piezas de Evidencia (Problema -> Lectura -> Enlace) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {(tsmcHeroPost ? [tsmcHeroPost, ...visiblePosts.slice(0, 2)] : visiblePosts.slice(0, 3)).map((item: any, idx: number) => {
-            const fm = item.frontmatter || {};
-            const ejes = [
-              'CADENAS TECNOLÓGICAS',
-              'INFRAESTRUCTURA & COMERCIO',
-              'RIESGO TERRITORIAL'
-            ];
+        <div class="lg:col-span-5 divide-y divide-black/10 dark:divide-white/10 border-t border-b border-black/10 dark:border-white/10">
+          {secondaryPosts.map((post: any) => {
+            const fm = post.frontmatter || {};
             return (
-              <article class="flex flex-col justify-between rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] p-6 space-y-5">
-                <div class="space-y-4">
-                  <a href={item.url} class="group block overflow-hidden rounded-xl bg-white dark:bg-white/5 aspect-[16/10]">
-                    <img
-                      src={fm.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80'}
-                      alt={fm.title || t.articleFallback}
-                      class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </a>
-
-                  <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-                    0{idx + 1} · {ejes[idx] || fm.category || 'ANÁLISIS'}
+              <article class="py-6 first:pt-5 last:pb-5 space-y-2">
+                <span class="block font-mono-tech text-[10px] uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
+                  {fm.category || t.categoryFallback}
+                </span>
+                <a href={post.url} class="block">
+                  <h4 class="font-fraunces text-xl font-normal leading-snug text-[#1d1d1f] dark:text-white hover:text-[#1344e7] transition-colors">
+                    {fm.title || t.noTitle}
+                  </h4>
+                </a>
+                {(fm.subtitle || fm.excerpt) && (
+                  <p class="text-sm text-[#6e6e73] dark:text-slate-300 leading-relaxed line-clamp-2">
+                    {fm.subtitle || fm.excerpt}
                   </p>
-
-                  <a href={item.url} class="block">
-                    <h3 class="font-fraunces text-xl sm:text-2xl font-normal text-[#1d1d1f] dark:text-white leading-snug hover:text-[#1344e7] transition-colors">
-                      {fm.title || t.noTitle}
-                    </h3>
-                  </a>
-
-                  <p class="text-sm text-[#6e6e73] dark:text-slate-300 leading-relaxed line-clamp-3">
-                    {fm.subtitle || fm.excerpt || ''}
+                )}
+                {fm.author && (
+                  <p class="text-xs text-[#6e6e73] dark:text-slate-400">
+                    {fm.author}
                   </p>
-                </div>
-
-                <div class="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs font-medium">
-                  <a href={item.url} class="text-[#1344e7] dark:text-[#5b8def] hover:underline">
-                    Leer análisis →
-                  </a>
-                  <a href={locale === 'es' ? '/advisory' : `/${locale}/advisory`} class="text-[#6e6e73] dark:text-slate-400 hover:text-[#1d1d1f] dark:hover:text-white">
-                    Consultar enfoque
-                  </a>
-                </div>
+                )}
               </article>
             );
           })}
@@ -246,74 +285,44 @@ const metadata = {
     </section>
 
     <!-- ========================================================= -->
-    <!-- 3. PUENTE CONTEXTUAL HACIA ADVISORY Y LECTURAS RECIENTES  -->
+    <!-- 4. RADAR                                                  -->
     <!-- ========================================================= -->
-    <section class="py-16 lg:py-20 px-4 sm:px-6 mx-auto max-w-7xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-
-        <!-- Columna Izquierda: Advisory como extensión del método (5 cols) -->
-        <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-white/[0.04] p-7 sm:p-8 space-y-5">
-          <p class="font-display font-bold text-xs uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
-            OPEN ANDES ADVISORY
-          </p>
-          <h2 class="font-fraunces text-2xl sm:text-3xl font-normal text-[#1d1d1f] dark:text-white leading-tight">
-            De la investigación pública a la decisión privada.
-          </h2>
-          <p class="text-sm sm:text-base text-[#6e6e73] dark:text-slate-300 leading-relaxed">
-            Cuando una variable territorial, logística o regulatoria impacta un proyecto concreto, trasladamos el mismo rigor analítico a briefings cerrados y diagnósticos a medida.
-          </p>
-          <div class="pt-2">
-            <a
-              href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
-              class="inline-flex items-center px-5 py-2.5 rounded-full bg-[#1344e7] hover:bg-blue-700 text-white text-sm font-medium transition-colors"
-            >
-              Conversar sobre un diagnóstico →
-            </a>
-          </div>
-        </div>
-
-        <!-- Columna Derecha: Selección de análisis adicionales (7 cols) -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center justify-between pb-2">
-            <h3 class="font-display font-bold text-xs uppercase tracking-[0.2em] text-[#6e6e73] dark:text-slate-400">
-              MÁS PUBLICACIONES
-            </h3>
-            <a href={locale === 'es' ? '/analisis' : `/${locale}/analisis`} class="text-xs font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline">
-              Ver todo el archivo →
-            </a>
-          </div>
-
-          <div class="space-y-4">
-            {visiblePosts.slice(0, 4).map((post) => {
-              const fm = post.frontmatter || {};
-              return (
-                <a
-                  href={post.url}
-                  class="group flex items-center justify-between gap-4 p-4 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-white/80 dark:hover:bg-white/[0.07] transition-colors"
-                >
-                  <div class="space-y-1">
-                    <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-                      {fm.category || t.categoryFallback}
-                    </span>
-                    <h4 class="font-fraunces text-lg sm:text-xl text-[#1d1d1f] dark:text-white group-hover:text-[#1344e7] transition-colors leading-snug">
-                      {fm.title || t.noTitle}
-                    </h4>
-                  </div>
-                  <span class="text-[#6e6e73] group-hover:translate-x-1 transition-transform shrink-0">→</span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-      </div>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-black/10 dark:border-white/10">
+      <RadarWidget title={t.radarTitle} />
     </section>
 
     <!-- ========================================================= -->
-    <!-- 4. RADAR WIDGET                                           -->
+    <!-- 5. CIERRE SOBRIO: INVITACIÓN AL TOMADOR DE DECISIONES      -->
     <!-- ========================================================= -->
-    <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl font-sans">
-      <RadarWidget title={t.radarTitle} />
+    <section id="conversacion-advisory" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+      <div class="max-w-3xl space-y-6">
+        <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
+          ASESORÍAS Y TRABAJO APLICADO
+        </p>
+
+        <h2 class="font-fraunces text-3xl sm:text-4xl font-normal leading-tight text-[#1d1d1f] dark:text-white">
+          Si este nivel de lectura resuena con los desafíos de tu operación, conversemos.
+        </h2>
+
+        <p class="text-base sm:text-lg text-[#6e6e73] dark:text-slate-300 leading-relaxed">
+          Acompañamos a equipos directivos y organizaciones que enfrentan decisiones complejas sobre infraestructura, logística, inserción internacional y vínculo territorial. Exploramos cómo traducir este diagnóstico a tu contexto concreto.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-6">
+          <a
+            href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
+            class="px-6 py-3 rounded-full bg-[#1344e7] hover:bg-blue-700 text-white text-sm font-medium transition-colors"
+          >
+            Explorar asesorías →
+          </a>
+          <a
+            href={locale === 'es' ? '/methodology' : `/${locale}/methodology`}
+            class="text-sm font-medium text-[#1d1d1f] dark:text-white hover:underline"
+          >
+            Revisar metodología
+          </a>
+        </div>
+      </div>
     </section>
 
   </div>
