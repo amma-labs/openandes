@@ -191,9 +191,9 @@ export const zh = {
       contentGeopoliticsTitle: '地缘政治与国际体系',
       contentGeopoliticsDesc:
         '中美竞争、技术战、东南亚、中东与拉丁美洲外交政策。',
-      contentTrainingTitle: '文化、培训与能力建设',
+      contentTrainingTitle: '走廊、基础设施与供应链',
       contentTrainingDesc:
-        '普通话学习、外交职业（外交部）备考、持续培训与能力转移。',
+        '港口一体化、数字互联互通、关键矿产及南太平洋战略贸易分析。',
       lab2050Title: 'Open Andes 活动方向',
       lab2050Desc:
         '聚焦战略分析、未来情景与区域自主性的专题会议。',

@@ -193,9 +193,9 @@ export const es = {
       contentGeopoliticsTitle: 'Geopolítica y Sistema Internacional',
       contentGeopoliticsDesc:
         'Competencia China-EE.UU., guerra tecnológica, Sudeste Asiático, Oriente Medio y política exterior en América Latina.',
-      contentTrainingTitle: 'Cultura, Formación y Capacidades',
+      contentTrainingTitle: 'Corredores, Infraestructura y Cadenas de Suministro',
       contentTrainingDesc:
-        'Chino Mandarín, preparación diplomática (MRE), formación continua y transferencia de capacidades.',
+        'Integración portuaria, conectividad digital, minerales críticos y comercio estratégico en el Pacífico Sur.',
       lab2050Title: 'Ejes de Trabajo en Open Andes',
       lab2050Desc:
         'Sesiones orientadas al análisis estratégico, escenarios futuros y autonomía regional.',

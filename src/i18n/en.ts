@@ -190,9 +190,9 @@ export const en = {
       contentGeopoliticsTitle: 'Geopolitics and the International System',
       contentGeopoliticsDesc:
         'US-China competition, the tech war, Southeast Asia, the Middle East, and Latin American foreign policy.',
-      contentTrainingTitle: 'Culture, Training and Capabilities',
+      contentTrainingTitle: 'Corridors, Infrastructure and Supply Chains',
       contentTrainingDesc:
-        'Mandarin Chinese, diplomatic career prep (MFA), ongoing training, and capacity transfer.',
+        'Port integration, digital connectivity, critical minerals, and strategic trade across the South Pacific.',
       lab2050Title: 'Open Andes Session Tracks',
       lab2050Desc:
         'Sessions focused on strategic analysis, future scenarios, and regional autonomy.',
