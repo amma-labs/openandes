@@ -178,46 +178,46 @@ export const es = {
       platformsDesc: 'Espacios editoriales donde Open Andes publica análisis coyuntural y prospectiva de largo plazo.',
     },
     eventos: {
-      metaTitle: 'Eventos — OpenAndes',
+      metaTitle: 'Eventos — Open Andes',
       tagline: 'Eventos & Encuentros',
       heroTitle: 'Diálogos, Prospectiva y Geopolítica en Acción',
       heroSubtitle:
-        'Consolidado de sesiones, mesas ejecutivas y seminarios organizados por Open Andes a través de Luma, integrando las líneas de investigación del think tank y los encuentros de 2050 Futures Lab.',
-      ctaAgenda2050Lab: 'Agenda Open Andes',
-      statsTitle: 'Cifras del Histórico de Encuentros',
+        'Seminarios, mesas de trabajo y sesiones de análisis internacional organizadas por Open Andes en Luma.',
+      ctaAgenda2050Lab: 'Ver Agenda en Luma',
+      statsTitle: 'Encuentros Realizados',
       statsSubtitle:
-        'Resultados acumulados del ciclo de eventos 2025-2026. El historial de sesiones articula el análisis estratégico de Open Andes con las vertientes prospectivas de 2050 Futures Lab.',
-      statEvents: 'Eventos Realizados',
-      statLabs: 'Ejes Analíticos',
+        'Ciclo 2025-2026 de seminarios, talleres y mesas de análisis de Open Andes.',
+      statEvents: 'Sesiones Realizadas',
+      statLabs: 'Ejes Temáticos',
       statManagement: 'Gestión en Luma',
       contentGeopoliticsTitle: 'Geopolítica y Sistema Internacional',
       contentGeopoliticsDesc:
-        'Análisis crítico de la competencia China-EE.UU., guerra tecnológica, dinámicas en el Sudeste Asiático, Oriente Medio y la política exterior en América Latina.',
+        'Competencia China-EE.UU., guerra tecnológica, Sudeste Asiático, Oriente Medio y política exterior en América Latina.',
       contentTrainingTitle: 'Cultura, Formación y Capacidades',
       contentTrainingDesc:
-        'Sesiones de formación continua, aprendizaje de Chino Mandarín, preparación para la carrera diplomática (MRE) y transferencia de capacidades.',
-      lab2050Title: '2050 Futures Lab dentro de Open Andes',
+        'Chino Mandarín, preparación diplomática (MRE), formación continua y transferencia de capacidades.',
+      lab2050Title: 'Ejes de Trabajo en Open Andes',
       lab2050Desc:
-        'Laboratorio de pensamiento prospectivo integrado en el ecosistema de Open Andes, dedicado al diseño de escenarios, mesas privadas y exploración de fronteras tecnológicas.',
+        'Sesiones orientadas al análisis estratégico, escenarios futuros y autonomía regional.',
       contentForesightTitle: 'Prospectiva y Diseños de Futuro',
       contentForesightDesc:
-        'Exploración de tecnologías emergentes, el impacto del Estado frente a la IA, el fin del trabajo, ciudades del futuro y narrativas visuales de poder.',
+        'Tecnologías emergentes, Estado frente a la IA, futuro del trabajo, ciudades y narrativas de poder.',
       contentInnovationTitle: 'Innovación Periférica y Autonomía',
       contentInnovationDesc:
-        'Rutas protopianas, análisis de talento regional y marcos conceptuales para fortalecer la presencia colectiva del Sur Global.',
-      faqsTitle: 'Preguntas Frecuentes sobre las Sesiones',
-      faq1Title: '¿Dónde se gestionan las inscripciones?',
+        'Rutas protopianas, talento regional y marcos conceptuales para el Sur Global.',
+      faqsTitle: 'Preguntas Frecuentes',
+      faq1Title: '¿Dónde me inscribo?',
       faq1Desc:
-        'Todos los eventos de Open Andes y de 2050 Futures Lab se registran y gestionan de forma centralizada a través de nuestra cuenta oficial en Luma.',
-      faq2Title: '¿Las sesiones son abiertas o privadas?',
+        'Todas las inscripciones y agendas se gestionan desde nuestra cuenta en Luma.',
+      faq2Title: '¿Las sesiones son abiertas?',
       faq2Desc:
-        'Combinamos seminarios abiertos con resúmenes ejecutivos e insumos de investigación, junto con mesas cerradas y sesiones privadas desarrolladas junto a 2050 Futures Lab.',
-      faq3Title: '¿Cómo puedo proponer una sesión o co-organizar un evento?',
+        'Los seminarios abiertos incluyen resúmenes y aportes para nuestras publicaciones; también realizamos mesas cerradas según el formato de cada sesión.',
+      faq3Title: '¿Cómo proponer una sesión o participar?',
       faq3Desc:
-        'A través de nuestro formulario de contacto o participando directamente en las dinámicas de la red de Fellows & Strategists de Open Andes.',
-      ctaTitle: 'Participa en los Próximos Encuentros',
+        'Escríbenos mediante el formulario de contacto o súmate a la red de Fellows & Strategists de Open Andes.',
+      ctaTitle: 'Próximos Encuentros',
       ctaSubtitle:
-        'Suscríbete a nuestra agenda oficial en Luma para recibir invitaciones a los próximos seminarios, mesas de trabajo y sesiones de Open Andes.',
+        'Sigue la agenda de Open Andes en Luma para recibir invitaciones a las próximas sesiones.',
     },
   },
 };

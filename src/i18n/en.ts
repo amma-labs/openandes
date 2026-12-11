@@ -175,46 +175,46 @@ export const en = {
       platformsDesc: 'Editorial spaces where Open Andes publishes current affairs analysis and long-term foresight.',
     },
     eventos: {
-      metaTitle: 'Events — OpenAndes',
+      metaTitle: 'Events — Open Andes',
       tagline: 'Events & Encounters',
       heroTitle: 'Dialogues, Foresight and Geopolitics in Action',
       heroSubtitle:
-        'A consolidated record of sessions, executive roundtables and seminars organized by Open Andes through Luma, bringing together the think tank\'s research tracks and 2050 Futures Lab encounters.',
-      ctaAgenda2050Lab: 'Open Andes Agenda',
-      statsTitle: 'Historic Figures of Encounters',
+        'Seminars, working tables and international analysis sessions hosted by Open Andes on Luma.',
+      ctaAgenda2050Lab: 'View Luma Agenda',
+      statsTitle: 'Past Encounters',
       statsSubtitle:
-        'Cumulative results of the 2025-2026 event cycle. Our session history connects Open Andes\'s strategic analysis with the foresight tracks of 2050 Futures Lab.',
-      statEvents: 'Events Held',
-      statLabs: 'Analytical Tracks',
-      statManagement: 'Luma Management',
+        '2025-2026 cycle of seminars, workshops and analysis sessions by Open Andes.',
+      statEvents: 'Sessions Held',
+      statLabs: 'Core Tracks',
+      statManagement: 'Luma Managed',
       contentGeopoliticsTitle: 'Geopolitics and the International System',
       contentGeopoliticsDesc:
-        'Critical analysis of US-China competition, the tech war, dynamics in Southeast Asia, the Middle East, and foreign policy in Latin America.',
+        'US-China competition, the tech war, Southeast Asia, the Middle East, and Latin American foreign policy.',
       contentTrainingTitle: 'Culture, Training and Capabilities',
       contentTrainingDesc:
-        'Continuous training sessions, Mandarin Chinese learning, preparation for the diplomatic career (MFA), and capacity transfer.',
-      lab2050Title: '2050 Futures Lab within Open Andes',
+        'Mandarin Chinese, diplomatic career prep (MFA), ongoing training, and capacity transfer.',
+      lab2050Title: 'Open Andes Session Tracks',
       lab2050Desc:
-        'A foresight laboratory integrated into the Open Andes ecosystem, dedicated to scenario design, private roundtables, and the exploration of technological frontiers.',
+        'Sessions focused on strategic analysis, future scenarios, and regional autonomy.',
       contentForesightTitle: 'Foresight and Future Design',
       contentForesightDesc:
-        'Exploration of emerging technologies, the impact of the State versus AI, the end of work, future cities, and visual narratives of power.',
+        'Emerging technologies, the State versus AI, the future of work, cities, and power narratives.',
       contentInnovationTitle: 'Peripheral Innovation and Autonomy',
       contentInnovationDesc:
-        'Protopian routes, regional talent analysis, and conceptual frameworks to strengthen the collective presence of the Global South.',
-      faqsTitle: 'Frequently Asked Questions about the Sessions',
-      faq1Title: 'Where are registrations managed?',
+        'Protopian paths, regional talent, and conceptual frameworks for the Global South.',
+      faqsTitle: 'Frequently Asked Questions',
+      faq1Title: 'Where do I register?',
       faq1Desc:
-        'All Open Andes and 2050 Futures Lab events are registered and managed centrally through our official Luma account.',
-      faq2Title: 'Are sessions open or private?',
+        'All registrations and schedules are managed through our Luma account.',
+      faq2Title: 'Are sessions open to the public?',
       faq2Desc:
-        'We combine open seminars that produce executive summaries and research inputs with closed roundtables and private sessions convened alongside 2050 Futures Lab.',
-      faq3Title: 'How can I propose a session or co-organize an event?',
+        'Open seminars feed into our research notes and summaries; we also run closed roundtables depending on the session format.',
+      faq3Title: 'How can I propose a session or join in?',
       faq3Desc:
-        'Through our contact form or by participating directly in the dynamics of Open Andes\'s Fellows & Strategists network.',
-      ctaTitle: 'Join the Upcoming Encounters',
+        'Reach out through our contact form or connect with the Open Andes Fellows & Strategists network.',
+      ctaTitle: 'Upcoming Encounters',
       ctaSubtitle:
-        'Subscribe to our official Luma calendar to receive invitations to upcoming Open Andes seminars, working tables, and sessions.',
+        'Follow the Open Andes calendar on Luma to get invites to upcoming sessions.',
     },
   },
 } satisfies UIStrings;
