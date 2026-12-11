@@ -182,13 +182,13 @@ export const es = {
       tagline: 'Eventos & Encuentros',
       heroTitle: 'Diálogos, Prospectiva y Geopolítica en Acción',
       heroSubtitle:
-        'Consolidado de sesiones, mesas de trabajo y seminarios organizados por 2050 Futures Lab a través de Luma.',
-            ctaAgenda2050Lab: 'Agenda 2050 Lab',
+        'Consolidado de sesiones, mesas ejecutivas y seminarios organizados por Open Andes a través de Luma, integrando las líneas de investigación del think tank y los encuentros de 2050 Futures Lab.',
+      ctaAgenda2050Lab: 'Agenda Open Andes',
       statsTitle: 'Cifras del Histórico de Encuentros',
       statsSubtitle:
-        'Resultados acumulados del ciclo de eventos 2025-2026. El historial de sesiones se articula en dos grandes vertientes analíticas para comprender el presente y anticipar el futuro.',
+        'Resultados acumulados del ciclo de eventos 2025-2026. El historial de sesiones articula el análisis estratégico de Open Andes con las vertientes prospectivas de 2050 Futures Lab.',
       statEvents: 'Eventos Realizados',
-      statLabs: 'Laboratorios (2050 Lab)',
+      statLabs: 'Ejes Analíticos',
       statManagement: 'Gestión en Luma',
       contentGeopoliticsTitle: 'Geopolítica y Sistema Internacional',
       contentGeopoliticsDesc:
@@ -196,9 +196,9 @@ export const es = {
       contentTrainingTitle: 'Cultura, Formación y Capacidades',
       contentTrainingDesc:
         'Sesiones de formación continua, aprendizaje de Chino Mandarín, preparación para la carrera diplomática (MRE) y transferencia de capacidades.',
-                  lab2050Title: '2050 Futures Lab',
+      lab2050Title: '2050 Futures Lab dentro de Open Andes',
       lab2050Desc:
-        'Espacios de pensamiento prospectivo, diseño de escenarios y exploración de fronteras tecnológicas.',
+        'Laboratorio de pensamiento prospectivo integrado en el ecosistema de Open Andes, dedicado al diseño de escenarios, mesas privadas y exploración de fronteras tecnológicas.',
       contentForesightTitle: 'Prospectiva y Diseños de Futuro',
       contentForesightDesc:
         'Exploración de tecnologías emergentes, el impacto del Estado frente a la IA, el fin del trabajo, ciudades del futuro y narrativas visuales de poder.',
@@ -208,16 +208,16 @@ export const es = {
       faqsTitle: 'Preguntas Frecuentes sobre las Sesiones',
       faq1Title: '¿Dónde se gestionan las inscripciones?',
       faq1Desc:
-        'Todos los eventos se registran y gestionan de forma centralizada a través de la plataforma Luma.',
-      faq2Title: '¿Las sesiones son grabadas o públicas?',
+        'Todos los eventos de Open Andes y de 2050 Futures Lab se registran y gestionan de forma centralizada a través de nuestra cuenta oficial en Luma.',
+      faq2Title: '¿Las sesiones son abiertas o privadas?',
       faq2Desc:
-        'La mayoría de webinars abiertos cuentan con resúmenes ejecutivos e insumos que alimentan los artículos de investigación.',
+        'Combinamos seminarios abiertos con resúmenes ejecutivos e insumos de investigación, junto con mesas cerradas y sesiones privadas desarrolladas junto a 2050 Futures Lab.',
       faq3Title: '¿Cómo puedo proponer una sesión o co-organizar un evento?',
       faq3Desc:
-        'A través de nuestro formulario de contacto o participando directamente en las dinámicas de la red de Fellows & Strategists.',
+        'A través de nuestro formulario de contacto o participando directamente en las dinámicas de la red de Fellows & Strategists de Open Andes.',
       ctaTitle: 'Participa en los Próximos Encuentros',
       ctaSubtitle:
-        'Suscríbete a nuestras comunidades en Luma para recibir invitaciones a los siguientes talleres, charlas y webinars.',
+        'Suscríbete a nuestra agenda oficial en Luma para recibir invitaciones a los próximos seminarios, mesas de trabajo y sesiones de Open Andes.',
     },
   },
 };

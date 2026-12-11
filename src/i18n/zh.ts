@@ -180,23 +180,23 @@ export const zh = {
       tagline: '活动与交流',
       heroTitle: '对话、前瞻与地缘政治实践',
       heroSubtitle:
-        '2050 Futures Lab 通过 Luma 组织的会议、工作会议和研讨会的汇总记录。',
-            ctaAgenda2050Lab: '2050 Lab 日程',
+        'Open Andes 通过 Luma 组织的会议、闭门圆桌与研讨会汇总记录，整合智库核心研究脉络与 2050 Futures Lab 专题交流。',
+      ctaAgenda2050Lab: 'Open Andes 日程',
       statsTitle: '历史活动数据',
       statsSubtitle:
-        '2025-2026 年活动周期的累计成果。会议历史分为两大分析板块，以理解当下并展望未来。',
+        '2025-2026 年活动周期的累计成果。会议记录将 Open Andes 的战略分析与 2050 Futures Lab 的前瞻研究有机衔接。',
       statEvents: '已举办活动',
-      statLabs: '实验室（2050 Lab）',
-      statManagement: 'Luma 管理',
+      statLabs: '分析主线',
+      statManagement: 'Luma 统一管理',
       contentGeopoliticsTitle: '地缘政治与国际体系',
       contentGeopoliticsDesc:
         '对中美竞争、技术战、东南亚动态、中东局势以及拉丁美洲外交政策的批判性分析。',
       contentTrainingTitle: '文化、培训与能力建设',
       contentTrainingDesc:
         '持续培训课程、普通话学习、外交职业（外交部）备考以及能力转移。',
-                  lab2050Title: '2050 Futures Lab',
+      lab2050Title: 'Open Andes 体系下的 2050 Futures Lab',
       lab2050Desc:
-        '前瞻思维、情景设计与技术前沿探索的空间。',
+        '融入 Open Andes 生态的前瞻研究实验室，专注于情景设计、闭门圆桌以及技术前沿探索。',
       contentForesightTitle: '前瞻与未来设计',
       contentForesightDesc:
         '探索新兴技术、国家与人工智能的关系、工作的终结、未来城市以及权力的视觉叙事。',
@@ -206,16 +206,16 @@ export const zh = {
       faqsTitle: '关于会议的常见问题',
       faq1Title: '报名在哪里管理？',
       faq1Desc:
-        '所有活动均通过 Luma 平台集中登记和管理。',
-      faq2Title: '会议是否录制或公开？',
+        'Open Andes 与 2050 Futures Lab 的所有活动均通过我们的 Luma 官方账号集中登记与管理。',
+      faq2Title: '会议是公开还是闭门形式？',
       faq2Desc:
-        '大多数公开网络研讨会都提供执行摘要和研究成果，用于充实研究文章。',
+        '我们兼顾提供执行摘要与研究素材的公开研讨会，以及联合 2050 Futures Lab 举办的闭门圆桌和私密交流会。',
       faq3Title: '如何提议会议或共同组织活动？',
       faq3Desc:
-        '通过我们的联系表单，或直接参与 Fellows & Strategists 网络的动态。',
+        '通过我们的联系表单，或直接参与 Open Andes Fellows & Strategists 网络的协作。',
       ctaTitle: '参与即将举行的交流活动',
       ctaSubtitle:
-        '订阅我们的 Luma 社区，以接收即将举办的研讨会、讲座和网络研讨会的邀请。',
+        '订阅我们的 Luma 官方日程，及时获取 Open Andes 即将举办的研讨会、工作会议与专题活动邀请。',
     },
   },
 } satisfies UIStrings;

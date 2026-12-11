@@ -179,13 +179,13 @@ export const en = {
       tagline: 'Events & Encounters',
       heroTitle: 'Dialogues, Foresight and Geopolitics in Action',
       heroSubtitle:
-        'A consolidated record of sessions, working tables and seminars organized by 2050 Futures Lab through Luma.',
-            ctaAgenda2050Lab: '2050 Lab Agenda',
+        'A consolidated record of sessions, executive roundtables and seminars organized by Open Andes through Luma, bringing together the think tank's research tracks and 2050 Futures Lab encounters.',
+      ctaAgenda2050Lab: 'Open Andes Agenda',
       statsTitle: 'Historic Figures of Encounters',
       statsSubtitle:
-        'Cumulative results of the 2025-2026 event cycle. The session history is articulated across two major analytical branches to understand the present and anticipate the future.',
+        'Cumulative results of the 2025-2026 event cycle. Our session history connects Open Andes's strategic analysis with the foresight tracks of 2050 Futures Lab.',
       statEvents: 'Events Held',
-      statLabs: 'Laboratories (2050 Lab)',
+      statLabs: 'Analytical Tracks',
       statManagement: 'Luma Management',
       contentGeopoliticsTitle: 'Geopolitics and the International System',
       contentGeopoliticsDesc:
@@ -193,9 +193,9 @@ export const en = {
       contentTrainingTitle: 'Culture, Training and Capabilities',
       contentTrainingDesc:
         'Continuous training sessions, Mandarin Chinese learning, preparation for the diplomatic career (MFA), and capacity transfer.',
-                  lab2050Title: '2050 Futures Lab',
+      lab2050Title: '2050 Futures Lab within Open Andes',
       lab2050Desc:
-        'Spaces for foresight thinking, scenario design, and exploration of technological frontiers.',
+        'A foresight laboratory integrated into the Open Andes ecosystem, dedicated to scenario design, private roundtables, and the exploration of technological frontiers.',
       contentForesightTitle: 'Foresight and Future Design',
       contentForesightDesc:
         'Exploration of emerging technologies, the impact of the State versus AI, the end of work, future cities, and visual narratives of power.',
@@ -205,16 +205,16 @@ export const en = {
       faqsTitle: 'Frequently Asked Questions about the Sessions',
       faq1Title: 'Where are registrations managed?',
       faq1Desc:
-        'All events are registered and managed centrally through the Luma platform.',
-      faq2Title: 'Are sessions recorded or public?',
+        'All Open Andes and 2050 Futures Lab events are registered and managed centrally through our official Luma account.',
+      faq2Title: 'Are sessions open or private?',
       faq2Desc:
-        'Most open webinars include executive summaries and inputs that feed the research articles.',
+        'We combine open seminars that produce executive summaries and research inputs with closed roundtables and private sessions convened alongside 2050 Futures Lab.',
       faq3Title: 'How can I propose a session or co-organize an event?',
       faq3Desc:
-        'Through our contact form or by participating directly in the dynamics of the Fellows & Strategists network.',
+        'Through our contact form or by participating directly in the dynamics of Open Andes's Fellows & Strategists network.',
       ctaTitle: 'Join the Upcoming Encounters',
       ctaSubtitle:
-        'Subscribe to our Luma communities to receive invitations to upcoming workshops, talks, and webinars.',
+        'Subscribe to our official Luma calendar to receive invitations to upcoming Open Andes seminars, working tables, and sessions.',
     },
   },
 } satisfies UIStrings;

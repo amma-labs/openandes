@@ -8,7 +8,6 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Button from '~/components/ui/Button.astro';
 
-// Importar imágenes locales con nombres limpios y sin espacios
 import heroImage from '~/assets/images/religiones-del-mundo.webp';
 import futureLabImage from '~/assets/images/default.webp';
 
@@ -37,8 +36,8 @@ const metadata = {
     </Fragment>
 
     <div slot="actions" class="flex flex-col sm:flex-row max-w-md gap-4">
-            <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
-        Agenda 2050 Lab
+      <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
+        {t.ctaAgenda2050Lab}
       </Button>
     </div>
   </Hero2>
@@ -124,8 +123,8 @@ const metadata = {
     subtitle={t.ctaSubtitle}
   >
     <div slot="actions" class="flex flex-col sm:flex-row max-w-md gap-4 justify-center">
-            <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
-        2050 Lab
+      <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
+        {t.ctaAgenda2050Lab}
       </Button>
     </div>
   </CallToAction>
