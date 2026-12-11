@@ -179,11 +179,11 @@ export const en = {
       tagline: 'Events & Encounters',
       heroTitle: 'Dialogues, Foresight and Geopolitics in Action',
       heroSubtitle:
-        'A consolidated record of sessions, executive roundtables and seminars organized by Open Andes through Luma, bringing together the think tank's research tracks and 2050 Futures Lab encounters.',
+        'A consolidated record of sessions, executive roundtables and seminars organized by Open Andes through Luma, bringing together the think tank\'s research tracks and 2050 Futures Lab encounters.',
       ctaAgenda2050Lab: 'Open Andes Agenda',
       statsTitle: 'Historic Figures of Encounters',
       statsSubtitle:
-        'Cumulative results of the 2025-2026 event cycle. Our session history connects Open Andes's strategic analysis with the foresight tracks of 2050 Futures Lab.',
+        'Cumulative results of the 2025-2026 event cycle. Our session history connects Open Andes\'s strategic analysis with the foresight tracks of 2050 Futures Lab.',
       statEvents: 'Events Held',
       statLabs: 'Analytical Tracks',
       statManagement: 'Luma Management',
@@ -211,7 +211,7 @@ export const en = {
         'We combine open seminars that produce executive summaries and research inputs with closed roundtables and private sessions convened alongside 2050 Futures Lab.',
       faq3Title: 'How can I propose a session or co-organize an event?',
       faq3Desc:
-        'Through our contact form or by participating directly in the dynamics of Open Andes's Fellows & Strategists network.',
+        'Through our contact form or by participating directly in the dynamics of Open Andes\'s Fellows & Strategists network.',
       ctaTitle: 'Join the Upcoming Encounters',
       ctaSubtitle:
         'Subscribe to our official Luma calendar to receive invitations to upcoming Open Andes seminars, working tables, and sessions.',
