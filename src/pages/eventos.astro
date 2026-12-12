@@ -3,10 +3,10 @@ import Layout from '~/layouts/PageLayout.astro';
 import { getLangFromUrl, useTranslations } from '~/i18n/ui';
 import Hero2 from '~/components/widgets/Hero2.astro';
 import Stats from '~/components/widgets/Stats.astro';
-import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Button from '~/components/ui/Button.astro';
+import { Icon } from 'astro-icon/components';
 
 import religionesImage from '~/assets/images/religiones-del-mundo.webp';
 import defaultImage from '~/assets/images/default.webp';
@@ -20,6 +20,29 @@ const heroSlides = [
   { src: religionesImage.src, alt: 'Encuentros y Diálogos Open Andes' },
   { src: defaultImage.src, alt: 'Agenda y Sesiones Open Andes' },
   { src: lumaHorizonImage.src, alt: 'Horizon 27 en Luma — Open Andes' },
+];
+
+const workAxes = [
+  {
+    title: t.contentGeopoliticsTitle,
+    description: t.contentGeopoliticsDesc,
+    icon: 'tabler:world-latitude',
+  },
+  {
+    title: t.contentTrainingTitle,
+    description: t.contentTrainingDesc,
+    icon: 'tabler:route',
+  },
+  {
+    title: t.contentForesightTitle,
+    description: t.contentForesightDesc,
+    icon: 'tabler:rocket',
+  },
+  {
+    title: t.contentInnovationTitle,
+    description: t.contentInnovationDesc,
+    icon: 'tabler:shield-check',
+  },
 ];
 
 const metadata = {
@@ -72,42 +95,41 @@ const metadata = {
     ]}
   />
 
-  <Content
-    isReversed
-    items={[
-      {
-        title: t.contentGeopoliticsTitle,
-        description: t.contentGeopoliticsDesc,
-        icon: 'tabler:world-latitude',
-      },
-      {
-        title: t.contentTrainingTitle,
-        description: t.contentTrainingDesc,
-        icon: 'tabler:school',
-      },
-      {
-        title: t.contentForesightTitle,
-        description: t.contentForesightDesc,
-        icon: 'tabler:rocket',
-      },
-      {
-        title: t.contentInnovationTitle,
-        description: t.contentInnovationDesc,
-        icon: 'tabler:shield-check',
-      },
-    ]}
-    image={{
-      src: beyondFutureImage.src,
-      alt: 'Beyond the Future — Open Andes',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">{t.lab2050Title}</h3>
-      <p class="text-muted dark:text-slate-400 mb-4">
+  <section class="px-4 py-12 mx-auto max-w-5xl sm:px-6 lg:px-8 lg:py-16">
+    <div class="max-w-3xl mb-8">
+      <h2 class="text-3xl font-bold tracking-tight dark:text-white sm:text-4xl mb-2">
+        {t.lab2050Title}
+      </h2>
+      <p class="text-lg text-muted dark:text-slate-400">
         {t.lab2050Desc}
       </p>
-    </Fragment>
-  </Content>
+    </div>
+
+    <div class="mb-10 overflow-hidden rounded-md shadow-lg">
+      <img
+        src={beyondFutureImage.src}
+        alt="Beyond the Future — Open Andes"
+        class="w-full h-auto object-cover"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      {
+        workAxes.map((axis) => (
+          <div class="flex items-start gap-4">
+            <div class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white dark:bg-blue-700">
+              <Icon name={axis.icon} class="h-5 w-5" />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold dark:text-white">{axis.title}</h3>
+              <p class="mt-1 text-muted dark:text-slate-400">{axis.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 
   <FAQs
     title={t.faqsTitle}
