@@ -190,21 +190,21 @@ export const es = {
       statEvents: 'Sesiones Realizadas',
       statLabs: 'Ejes Temáticos',
       statManagement: 'Gestión en Luma',
-      contentGeopoliticsTitle: 'Geopolítica y Sistema Internacional',
+      contentGeopoliticsTitle: 'Gobernanza de Largo Plazo y Riesgo Estratégico',
       contentGeopoliticsDesc:
-        'Competencia China-EE.UU., guerra tecnológica, Sudeste Asiático, Oriente Medio y política exterior en América Latina.',
-      contentTrainingTitle: 'Corredores, Infraestructura y Cadenas de Suministro',
+        'Anticipación de marcos regulatorios, tensiones geoeconómicas y puntos ciegos corporativos para la toma de decisiones.',
+      contentTrainingTitle: 'Infraestructura, Espacio Cercano y Corredores',
       contentTrainingDesc:
-        'Integración portuaria, conectividad digital, minerales críticos y comercio estratégico en el Pacífico Sur.',
+        'Resiliencia logística, conectividad orbital, minerales críticos y continuidad de activos estratégicos.',
       lab2050Title: 'Ejes de Trabajo',
       lab2050Desc:
-        'Sesiones orientadas al análisis estratégico, escenarios futuros y autonomía regional.',
-      contentForesightTitle: 'Prospectiva y Diseños de Futuro',
+        'Fronteras de Beyond the Future traducidas a exposición estratégica, regulación y continuidad de negocio.',
+      contentForesightTitle: 'IA, Datos Cerebrales y Frontera Tecnológica',
       contentForesightDesc:
-        'Tecnologías emergentes, Estado frente a la IA, futuro del trabajo, ciudades y narrativas de poder.',
-      contentInnovationTitle: 'Innovación Periférica y Autonomía',
+        'Implicancias operativas, de privacidad y de competencia de los sistemas autónomos y la neurotecnología.',
+      contentInnovationTitle: 'Biología Sintética, Longevidad y Cadenas Productivas',
       contentInnovationDesc:
-        'Rutas protopianas, talento regional y marcos conceptuales para el Sur Global.',
+        'Transformación de insumos, salud, agroindustria y modelos de negocio frente a nuevas capacidades biotecnológicas.',
       faqsTitle: 'Preguntas Frecuentes',
       faq1Title: '¿Dónde me inscribo?',
       faq1Desc:

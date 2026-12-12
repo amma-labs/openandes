@@ -187,21 +187,21 @@ export const en = {
       statEvents: 'Sessions Held',
       statLabs: 'Core Tracks',
       statManagement: 'Luma Managed',
-      contentGeopoliticsTitle: 'Geopolitics and the International System',
+      contentGeopoliticsTitle: 'Long-Term Governance and Strategic Risk',
       contentGeopoliticsDesc:
-        'US-China competition, the tech war, Southeast Asia, the Middle East, and Latin American foreign policy.',
-      contentTrainingTitle: 'Corridors, Infrastructure and Supply Chains',
+        'Anticipating regulatory shifts, geoeconomic friction, and corporate blind spots for executive decisions.',
+      contentTrainingTitle: 'Infrastructure, Near Space and Corridors',
       contentTrainingDesc:
-        'Port integration, digital connectivity, critical minerals, and strategic trade across the South Pacific.',
-      lab2050Title: 'Open Andes Session Tracks',
+        'Logistics resilience, orbital connectivity, critical minerals, and continuity of strategic assets.',
+      lab2050Title: 'Core Tracks',
       lab2050Desc:
-        'Sessions focused on strategic analysis, future scenarios, and regional autonomy.',
-      contentForesightTitle: 'Foresight and Future Design',
+        'Beyond the Future themes translated into strategic exposure, regulation, and business continuity.',
+      contentForesightTitle: 'AI, Brain Data and Tech Frontiers',
       contentForesightDesc:
-        'Emerging technologies, the State versus AI, the future of work, cities, and power narratives.',
-      contentInnovationTitle: 'Peripheral Innovation and Autonomy',
+        'Operational, privacy, and competitive implications of autonomous systems and neurotechnology.',
+      contentInnovationTitle: 'Synthetic Biology, Longevity and Supply Chains',
       contentInnovationDesc:
-        'Protopian paths, regional talent, and conceptual frameworks for the Global South.',
+        'Shifts in inputs, health, agribusiness, and business models driven by new biotech capabilities.',
       faqsTitle: 'Frequently Asked Questions',
       faq1Title: 'Where do I register?',
       faq1Desc:

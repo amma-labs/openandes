@@ -188,21 +188,21 @@ export const zh = {
       statEvents: '已办场次',
       statLabs: '核心方向',
       statManagement: 'Luma 统一管理',
-      contentGeopoliticsTitle: '地缘政治与国际体系',
+      contentGeopoliticsTitle: '长期治理与战略风险',
       contentGeopoliticsDesc:
-        '中美竞争、技术战、东南亚、中东与拉丁美洲外交政策。',
-      contentTrainingTitle: '走廊、基础设施与供应链',
+        '预判监管变化、地缘经济摩擦与企业决策盲点。',
+      contentTrainingTitle: '基础设施、近地空间与走廊',
       contentTrainingDesc:
-        '港口一体化、数字互联互通、关键矿产及南太平洋战略贸易分析。',
-      lab2050Title: 'Open Andes 活动方向',
+        '供应链韧性、轨道互联、关键矿产与战略资产连续性。',
+      lab2050Title: '核心议题方向',
       lab2050Desc:
-        '聚焦战略分析、未来情景与区域自主性的专题会议。',
-      contentForesightTitle: '前瞻与未来设计',
+        '将 Beyond the Future 主题转化为战略敞口、监管演进与业务连续性洞察。',
+      contentForesightTitle: '人工智能、脑数据与科技前沿',
       contentForesightDesc:
-        '新兴技术、国家与人工智能、工作的未来、城市与权力叙事。',
-      contentInnovationTitle: '边缘创新与自主性',
+        '自主系统与神经技术在运营、隐私和竞争层面的影响。',
+      contentInnovationTitle: '合成生物学、长寿科技与产业链',
       contentInnovationDesc:
-        '原托邦路径、区域人才与全球南方概念框架。',
+        '生物技术突破对原材料、医疗健康、农业与商业模式的重塑。',
       faqsTitle: '常见问题',
       faq1Title: '在哪里报名？',
       faq1Desc:
