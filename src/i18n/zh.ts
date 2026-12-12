@@ -177,14 +177,14 @@ export const zh = {
     },
     eventos: {
       metaTitle: '活动 — Open Andes',
-      tagline: '活动与交流',
-      heroTitle: '对话、前瞻与地缘政治实践',
+      tagline: '高管会议',
+      heroTitle: '高管圆桌与战略情报',
       heroSubtitle:
-        'Open Andes 在 Luma 举办的研讨会、工作会议与国际分析活动。',
-      ctaAgenda2050Lab: '查看 Luma 日程',
+        '面向决策者的闭门会议与应用分析，聚焦地缘政治风险、供应链韧性与技术变革。',
+      ctaAgenda2050Lab: '会议日程',
       statsTitle: '往期活动',
       statsSubtitle:
-        'Open Andes 2025-2026 周期研讨会、工作坊与分析会议记录。',
+        'Open Andes 2025-2026 周期高管圆桌、简报与战略会议记录。',
       statEvents: '已办场次',
       statLabs: '核心方向',
       statManagement: 'Luma 统一管理',
@@ -215,7 +215,7 @@ export const zh = {
         '通过联系表单与我们沟通，或加入 Open Andes Fellows & Strategists 网络。',
       ctaTitle: '近期活动',
       ctaSubtitle:
-        '关注 Open Andes 的 Luma 日程，接收后续活动邀请。',
+        '访问 Open Andes 日程，查看即将举行的闭门圆桌与战略会议。',
     },
   },
 } satisfies UIStrings;

@@ -176,14 +176,14 @@ export const en = {
     },
     eventos: {
       metaTitle: 'Events — Open Andes',
-      tagline: 'Events & Encounters',
-      heroTitle: 'Dialogues, Foresight and Geopolitics in Action',
+      tagline: 'Executive Sessions',
+      heroTitle: 'Executive Roundtables & Strategic Intelligence',
       heroSubtitle:
-        'Seminars, working tables and international analysis sessions hosted by Open Andes on Luma.',
-      ctaAgenda2050Lab: 'View Luma Agenda',
+        'Closed-door sessions and applied analysis on geopolitical risk, supply chains, and tech disruptions for decision-makers.',
+      ctaAgenda2050Lab: 'Session Schedule',
       statsTitle: 'Past Encounters',
       statsSubtitle:
-        '2025-2026 cycle of seminars, workshops and analysis sessions by Open Andes.',
+        '2025-2026 cycle of executive roundtables, briefings, and strategic sessions by Open Andes.',
       statEvents: 'Sessions Held',
       statLabs: 'Core Tracks',
       statManagement: 'Luma Managed',
@@ -214,7 +214,7 @@ export const en = {
         'Reach out through our contact form or connect with the Open Andes Fellows & Strategists network.',
       ctaTitle: 'Upcoming Encounters',
       ctaSubtitle:
-        'Follow the Open Andes calendar on Luma to get invites to upcoming sessions.',
+        'Access the Open Andes schedule to review upcoming closed-door roundtables and strategic sessions.',
     },
   },
 } satisfies UIStrings;

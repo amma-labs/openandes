@@ -179,14 +179,14 @@ export const es = {
     },
     eventos: {
       metaTitle: 'Eventos — Open Andes',
-      tagline: 'Eventos & Encuentros',
-      heroTitle: 'Diálogos, Prospectiva y Geopolítica en Acción',
+      tagline: 'Sesiones Ejecutivas',
+      heroTitle: 'Mesas Ejecutivas e Inteligencia Estratégica',
       heroSubtitle:
-        'Seminarios, mesas de trabajo y sesiones de análisis internacional organizadas por Open Andes en Luma.',
-      ctaAgenda2050Lab: 'Ver Agenda en Luma',
+        'Sesiones cerradas y análisis aplicado sobre riesgo geopolítico, cadenas de suministro y disrupciones tecnológicas para tomadores de decisión.',
+      ctaAgenda2050Lab: 'Agenda de Sesiones',
       statsTitle: 'Encuentros Realizados',
       statsSubtitle:
-        'Ciclo 2025-2026 de seminarios, talleres y mesas de análisis de Open Andes.',
+        'Ciclo 2025-2026 de mesas ejecutivas, briefings y sesiones estratégicas de Open Andes.',
       statEvents: 'Sesiones Realizadas',
       statLabs: 'Ejes Temáticos',
       statManagement: 'Gestión en Luma',
@@ -217,7 +217,7 @@ export const es = {
         'Escríbenos mediante el formulario de contacto o súmate a la red de Fellows & Strategists de Open Andes.',
       ctaTitle: 'Próximos Encuentros',
       ctaSubtitle:
-        'Sigue la agenda de Open Andes en Luma para recibir invitaciones a las próximas sesiones.',
+        'Accede a la agenda de Open Andes para revisar próximas mesas cerradas y sesiones estratégicas.',
     },
   },
 };
