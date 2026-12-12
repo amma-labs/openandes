@@ -69,16 +69,24 @@ const metadata = {
     <div
       slot="image"
       data-eventos-carousel
-      data-slides={JSON.stringify(heroSlides)}
       class="relative mx-auto aspect-square w-full max-w-xl overflow-hidden rounded-md shadow-lg"
     >
-      <img
-        id="eventos-hero-slide"
-        src={heroSlides[0].src}
-        alt={heroSlides[0].alt}
-        class="h-full w-full object-cover transition-opacity duration-300"
-        loading="eager"
-      />
+      <div
+        id="eventos-hero-track"
+        class="flex h-full w-full transition-transform duration-700 ease-in-out"
+        style="transform: translateX(0%);"
+      >
+        {
+          heroSlides.map((slide, index) => (
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              class="h-full w-full shrink-0 object-cover"
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+          ))
+        }
+      </div>
     </div>
   </Hero2>
 
@@ -158,33 +166,28 @@ const metadata = {
     </div>
   </CallToAction>
 
-  <script is:inline define:vars={{ heroSlides }}>
+  <script is:inline define:vars={{ slideCount: heroSlides.length }}>
     (() => {
-      const startCarousel = () => {
+      const startSlidingCarousel = () => {
         const container = document.querySelector('[data-eventos-carousel]');
-        const img = document.getElementById('eventos-hero-slide');
-        if (!container || !img || !Array.isArray(heroSlides) || heroSlides.length < 2) return;
+        const track = document.getElementById('eventos-hero-track');
+        if (!container || !track || typeof slideCount !== 'number' || slideCount < 2) return;
         if (container.getAttribute('data-carousel-started') === '1') return;
         container.setAttribute('data-carousel-started', '1');
 
         let idx = 0;
         setInterval(() => {
-          idx = (idx + 1) % heroSlides.length;
-          img.style.opacity = '0.2';
-          setTimeout(() => {
-            img.src = heroSlides[idx].src;
-            img.alt = heroSlides[idx].alt;
-            img.style.opacity = '1';
-          }, 180);
+          idx = (idx + 1) % slideCount;
+          track.style.transform = `translateX(-${idx * 100}%)`;
         }, 5000);
       };
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', startCarousel, { once: true });
+        document.addEventListener('DOMContentLoaded', startSlidingCarousel, { once: true });
       } else {
-        startCarousel();
+        startSlidingCarousel();
       }
-      document.addEventListener('astro:page-load', startCarousel);
+      document.addEventListener('astro:page-load', startSlidingCarousel);
     })();
   </script>
 </Layout>
