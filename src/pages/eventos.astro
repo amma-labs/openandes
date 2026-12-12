@@ -51,10 +51,7 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <Hero2
-    tagline={t.tagline}
-    image={heroSlides[0]}
-  >
+  <Hero2 tagline={t.tagline}>
     <Fragment slot="title">
       {t.heroTitle}
     </Fragment>
@@ -73,13 +70,13 @@ const metadata = {
       slot="image"
       data-eventos-carousel
       data-slides={JSON.stringify(heroSlides)}
-      class="relative mx-auto max-w-5xl overflow-hidden rounded-md"
+      class="relative mx-auto aspect-square w-full max-w-xl overflow-hidden rounded-md shadow-lg"
     >
       <img
+        id="eventos-hero-slide"
         src={heroSlides[0].src}
         alt={heroSlides[0].alt}
-        data-eventos-slide
-        class="mx-auto w-full rounded-md object-cover shadow-lg transition-opacity duration-500"
+        class="h-full w-full object-cover transition-opacity duration-300"
         loading="eager"
       />
     </div>
@@ -95,9 +92,9 @@ const metadata = {
     ]}
   />
 
-  <section class="px-4 py-12 mx-auto max-w-5xl sm:px-6 lg:px-8 lg:py-16">
-    <div class="max-w-3xl mb-8">
-      <h2 class="text-3xl font-bold tracking-tight dark:text-white sm:text-4xl mb-2">
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div class="mb-8 max-w-3xl">
+      <h2 class="mb-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
         {t.lab2050Title}
       </h2>
       <p class="text-lg text-muted dark:text-slate-400">
@@ -109,7 +106,7 @@ const metadata = {
       <img
         src={beyondFutureImage.src}
         alt="Beyond the Future — Open Andes"
-        class="w-full h-auto object-cover"
+        class="h-auto w-full object-cover"
         loading="lazy"
       />
     </div>
@@ -161,37 +158,33 @@ const metadata = {
     </div>
   </CallToAction>
 
-  <script>
-    const initEventosCarousel = () => {
-      document.querySelectorAll('[data-eventos-carousel]').forEach((container) => {
-        if (container.getAttribute('data-initialized') === 'true') return;
-        container.setAttribute('data-initialized', 'true');
+  <script is:inline define:vars={{ heroSlides }}>
+    (() => {
+      const startCarousel = () => {
+        const container = document.querySelector('[data-eventos-carousel]');
+        const img = document.getElementById('eventos-hero-slide');
+        if (!container || !img || !Array.isArray(heroSlides) || heroSlides.length < 2) return;
+        if (container.getAttribute('data-carousel-started') === '1') return;
+        container.setAttribute('data-carousel-started', '1');
 
-        const img = container.querySelector('[data-eventos-slide]') as HTMLImageElement | null;
-        const rawSlides = container.getAttribute('data-slides');
-        if (!img || !rawSlides) return;
+        let idx = 0;
+        setInterval(() => {
+          idx = (idx + 1) % heroSlides.length;
+          img.style.opacity = '0.2';
+          setTimeout(() => {
+            img.src = heroSlides[idx].src;
+            img.alt = heroSlides[idx].alt;
+            img.style.opacity = '1';
+          }, 180);
+        }, 5000);
+      };
 
-        try {
-          const slides = JSON.parse(rawSlides) as Array<{ src: string; alt: string }>;
-          if (!Array.isArray(slides) || slides.length < 2) return;
-
-          let index = 0;
-          window.setInterval(() => {
-            index = (index + 1) % slides.length;
-            img.style.opacity = '0.25';
-            window.setTimeout(() => {
-              img.src = slides[index].src;
-              img.alt = slides[index].alt;
-              img.style.opacity = '1';
-            }, 200);
-          }, 5000);
-        } catch {
-          // Ignorar errores de parseo
-        }
-      });
-    };
-
-    initEventosCarousel();
-    document.addEventListener('astro:page-load', initEventosCarousel);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startCarousel, { once: true });
+      } else {
+        startCarousel();
+      }
+      document.addEventListener('astro:page-load', startCarousel);
+    })();
   </script>
 </Layout>
