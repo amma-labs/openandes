@@ -196,7 +196,7 @@ export const es = {
       contentTrainingTitle: 'Corredores, Infraestructura y Cadenas de Suministro',
       contentTrainingDesc:
         'Integración portuaria, conectividad digital, minerales críticos y comercio estratégico en el Pacífico Sur.',
-      lab2050Title: 'Ejes de Trabajo en Open Andes',
+      lab2050Title: 'Ejes de Trabajo',
       lab2050Desc:
         'Sesiones orientadas al análisis estratégico, escenarios futuros y autonomía regional.',
       contentForesightTitle: 'Prospectiva y Diseños de Futuro',

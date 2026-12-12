@@ -8,11 +8,19 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Button from '~/components/ui/Button.astro';
 
-import heroImage from '~/assets/images/religiones-del-mundo.webp';
-import futureLabImage from '~/assets/images/default.webp';
+import religionesImage from '~/assets/images/religiones-del-mundo.webp';
+import defaultImage from '~/assets/images/default.webp';
+import lumaHorizonImage from '~/assets/images/Luma-horizon-27.webp';
+import beyondFutureImage from '~/assets/images/beyond-the-future.webp';
 
 const lang = getLangFromUrl(Astro);
 const t = useTranslations(lang).pages.eventos;
+
+const heroSlides = [
+  { src: religionesImage.src, alt: 'Encuentros y Diálogos Open Andes' },
+  { src: defaultImage.src, alt: 'Agenda y Sesiones Open Andes' },
+  { src: lumaHorizonImage.src, alt: 'Horizon 27 en Luma — Open Andes' },
+];
 
 const metadata = {
   title: t.metaTitle,
@@ -22,10 +30,7 @@ const metadata = {
 <Layout metadata={metadata}>
   <Hero2
     tagline={t.tagline}
-    image={{
-      src: heroImage.src,
-      alt: 'Encuentros y Diálogos Open Andes',
-    }}
+    image={heroSlides[0]}
   >
     <Fragment slot="title">
       {t.heroTitle}
@@ -39,6 +44,21 @@ const metadata = {
       <Button variant="primary" href="https://luma.com/user/2050lab" target="_blank" icon="tabler:calendar">
         {t.ctaAgenda2050Lab}
       </Button>
+    </div>
+
+    <div
+      slot="image"
+      data-eventos-carousel
+      data-slides={JSON.stringify(heroSlides)}
+      class="relative mx-auto max-w-5xl overflow-hidden rounded-md"
+    >
+      <img
+        src={heroSlides[0].src}
+        alt={heroSlides[0].alt}
+        data-eventos-slide
+        class="mx-auto w-full rounded-md object-cover shadow-lg transition-opacity duration-500"
+        loading="eager"
+      />
     </div>
   </Hero2>
 
@@ -77,8 +97,8 @@ const metadata = {
       },
     ]}
     image={{
-      src: futureLabImage.src,
-      alt: 'Encuentros de Open Andes',
+      src: beyondFutureImage.src,
+      alt: 'Beyond the Future — Open Andes',
     }}
   >
     <Fragment slot="content">
@@ -118,4 +138,38 @@ const metadata = {
       </Button>
     </div>
   </CallToAction>
+
+  <script>
+    const initEventosCarousel = () => {
+      document.querySelectorAll('[data-eventos-carousel]').forEach((container) => {
+        if (container.getAttribute('data-initialized') === 'true') return;
+        container.setAttribute('data-initialized', 'true');
+
+        const img = container.querySelector('[data-eventos-slide]') as HTMLImageElement | null;
+        const rawSlides = container.getAttribute('data-slides');
+        if (!img || !rawSlides) return;
+
+        try {
+          const slides = JSON.parse(rawSlides) as Array<{ src: string; alt: string }>;
+          if (!Array.isArray(slides) || slides.length < 2) return;
+
+          let index = 0;
+          window.setInterval(() => {
+            index = (index + 1) % slides.length;
+            img.style.opacity = '0.25';
+            window.setTimeout(() => {
+              img.src = slides[index].src;
+              img.alt = slides[index].alt;
+              img.style.opacity = '1';
+            }, 200);
+          }, 5000);
+        } catch {
+          // Ignorar errores de parseo
+        }
+      });
+    };
+
+    initEventosCarousel();
+    document.addEventListener('astro:page-load', initEventosCarousel);
+  </script>
 </Layout>
