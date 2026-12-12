@@ -184,12 +184,12 @@ export const es = {
       heroSubtitle:
         'Sesiones cerradas y análisis aplicado sobre riesgo geopolítico, cadenas de suministro y disrupciones tecnológicas para tomadores de decisión.',
       ctaAgenda2050Lab: 'Agenda de Sesiones',
-      statsTitle: 'Encuentros Realizados',
+      statsTitle: 'Trayectoria en Sesiones Ejecutivas',
       statsSubtitle:
-        'Ciclo 2025-2026 de mesas ejecutivas, briefings y sesiones estratégicas de Open Andes.',
-      statEvents: 'Sesiones Realizadas',
-      statLabs: 'Ejes Temáticos',
-      statManagement: 'Gestión en Luma',
+        'Ciclo 2025-2026 de mesas cerradas, briefings estratégicos y sesiones de trabajo de Open Andes.',
+      statEvents: 'Sesiones Ejecutivas',
+      statLabs: 'Ejes Estratégicos',
+      statManagement: 'Gestión Centralizada',
       contentGeopoliticsTitle: 'Gobernanza de Largo Plazo y Riesgo Estratégico',
       contentGeopoliticsDesc:
         'Anticipación de marcos regulatorios, tensiones geoeconómicas y puntos ciegos corporativos para la toma de decisiones.',
@@ -206,18 +206,18 @@ export const es = {
       contentInnovationDesc:
         'Transformación de insumos, salud, agroindustria y modelos de negocio frente a nuevas capacidades biotecnológicas.',
       faqsTitle: 'Preguntas Frecuentes',
-      faq1Title: '¿Dónde me inscribo?',
+      faq1Title: '¿Cómo se gestiona el acceso y la agenda?',
       faq1Desc:
-        'Todas las inscripciones y agendas se gestionan desde nuestra cuenta en Luma.',
-      faq2Title: '¿Las sesiones son abiertas?',
+        'Todas las invitaciones, confirmaciones y calendarios de sesiones se administran de forma centralizada en Luma.',
+      faq2Title: '¿Cuál es el formato de los encuentros?',
       faq2Desc:
-        'Los seminarios abiertos incluyen resúmenes y aportes para nuestras publicaciones; también realizamos mesas cerradas según el formato de cada sesión.',
-      faq3Title: '¿Cómo proponer una sesión o participar?',
+        'Priorizamos mesas redondas cerradas para directivos y tomadores de decisión, complementadas con briefings estratégicos sobre riesgo y tendencias.',
+      faq3Title: '¿Cómo solicitar una sesión privada o alianza?',
       faq3Desc:
-        'Escríbenos mediante el formulario de contacto o súmate a la red de Fellows & Strategists de Open Andes.',
-      ctaTitle: 'Próximos Encuentros',
+        'Puedes escribirnos a través del formulario de contacto para coordinar un briefing a medida o co-organizar una mesa sectorial.',
+      ctaTitle: 'Agenda Ejecutiva',
       ctaSubtitle:
-        'Accede a la agenda de Open Andes para revisar próximas mesas cerradas y sesiones estratégicas.',
+        'Consulta las próximas sesiones y solicita acceso a nuestras mesas cerradas de análisis estratégico.',
     },
   },
 };

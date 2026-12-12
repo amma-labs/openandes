@@ -182,12 +182,12 @@ export const zh = {
       heroSubtitle:
         '面向决策者的闭门会议与应用分析，聚焦地缘政治风险、供应链韧性与技术变革。',
       ctaAgenda2050Lab: '会议日程',
-      statsTitle: '往期活动',
+      statsTitle: '高管会议历程',
       statsSubtitle:
-        'Open Andes 2025-2026 周期高管圆桌、简报与战略会议记录。',
-      statEvents: '已办场次',
-      statLabs: '核心方向',
-      statManagement: 'Luma 统一管理',
+        'Open Andes 2025-2026 周期闭门圆桌、战略简报与专题工作会议记录。',
+      statEvents: '高管会议',
+      statLabs: '核心战略方向',
+      statManagement: '统一管理',
       contentGeopoliticsTitle: '长期治理与战略风险',
       contentGeopoliticsDesc:
         '预判监管变化、地缘经济摩擦与企业决策盲点。',
@@ -204,18 +204,18 @@ export const zh = {
       contentInnovationDesc:
         '生物技术突破对原材料、医疗健康、农业与商业模式的重塑。',
       faqsTitle: '常见问题',
-      faq1Title: '在哪里报名？',
+      faq1Title: '如何管理参会与日程？',
       faq1Desc:
-        '所有报名与日程均通过我们的 Luma 账号统一管理。',
-      faq2Title: '活动是否对外公开？',
+        '所有邀请、确认与会议日程均通过 Luma 统一管理。',
+      faq2Title: '会议采用什么形式？',
       faq2Desc:
-        '公开研讨会会整理摘要与研究素材；部分场次则按主题采用闭门形式。',
-      faq3Title: '如何提议活动或参与交流？',
+        '以面向高管和决策者的闭门圆桌为主，辅以聚焦风险与趋势的战略简报。',
+      faq3Title: '如何申请专场会议或合作？',
       faq3Desc:
-        '通过联系表单与我们沟通，或加入 Open Andes Fellows & Strategists 网络。',
-      ctaTitle: '近期活动',
+        '请通过联系表单沟通，以安排定制简报或联合举办行业圆桌。',
+      ctaTitle: '高管日程',
       ctaSubtitle:
-        '访问 Open Andes 日程，查看即将举行的闭门圆桌与战略会议。',
+        '查看近期会议并申请参与我们的闭门战略圆桌。',
     },
   },
 } satisfies UIStrings;

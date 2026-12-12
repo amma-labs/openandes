@@ -181,12 +181,12 @@ export const en = {
       heroSubtitle:
         'Closed-door sessions and applied analysis on geopolitical risk, supply chains, and tech disruptions for decision-makers.',
       ctaAgenda2050Lab: 'Session Schedule',
-      statsTitle: 'Past Encounters',
+      statsTitle: 'Executive Session Track Record',
       statsSubtitle:
-        '2025-2026 cycle of executive roundtables, briefings, and strategic sessions by Open Andes.',
-      statEvents: 'Sessions Held',
-      statLabs: 'Core Tracks',
-      statManagement: 'Luma Managed',
+        '2025-2026 cycle of closed-door roundtables, strategic briefings, and working sessions by Open Andes.',
+      statEvents: 'Executive Sessions',
+      statLabs: 'Strategic Tracks',
+      statManagement: 'Centralized Access',
       contentGeopoliticsTitle: 'Long-Term Governance and Strategic Risk',
       contentGeopoliticsDesc:
         'Anticipating regulatory shifts, geoeconomic friction, and corporate blind spots for executive decisions.',
@@ -203,18 +203,18 @@ export const en = {
       contentInnovationDesc:
         'Shifts in inputs, health, agribusiness, and business models driven by new biotech capabilities.',
       faqsTitle: 'Frequently Asked Questions',
-      faq1Title: 'Where do I register?',
+      faq1Title: 'How are access and schedules managed?',
       faq1Desc:
-        'All registrations and schedules are managed through our Luma account.',
-      faq2Title: 'Are sessions open to the public?',
+        'All invitations, RSVPs, and session calendars are managed centrally through Luma.',
+      faq2Title: 'What is the format of these sessions?',
       faq2Desc:
-        'Open seminars feed into our research notes and summaries; we also run closed roundtables depending on the session format.',
-      faq3Title: 'How can I propose a session or join in?',
+        'We prioritize closed-door roundtables for executives and decision-makers, alongside strategic briefings on risk and emerging trends.',
+      faq3Title: 'How can I request a private session or partnership?',
       faq3Desc:
-        'Reach out through our contact form or connect with the Open Andes Fellows & Strategists network.',
-      ctaTitle: 'Upcoming Encounters',
+        'Reach out via our contact form to schedule a tailored briefing or co-host a sector roundtable.',
+      ctaTitle: 'Executive Schedule',
       ctaSubtitle:
-        'Access the Open Andes schedule to review upcoming closed-door roundtables and strategic sessions.',
+        'Review upcoming sessions and request access to our closed-door strategic roundtables.',
     },
   },
 } satisfies UIStrings;
