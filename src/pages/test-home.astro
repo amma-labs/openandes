@@ -58,7 +58,33 @@ const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
 const expertsDataModule = (await import(`../data/experts/${locale}.json`).catch(
   () => import('../data/experts/es.json')
 )) as { default?: { experts?: Array<Record<string, any>> } };
-const featuredTeam = (expertsDataModule.default?.experts || []).slice(0, 4);
+const allExperts = expertsDataModule.default?.experts || [];
+
+const targetNames = [
+  'Joaquín Vigueras',
+  'Anthony Medina Rivas Plata',
+  'Esteban Silva Navarro',
+  'Nahuel Agustín Bento',
+  'Lautaro Ezequiel Pittier',
+  'Álvaro Recabal Cervantes',
+];
+
+const keywordsByName: Record<string, string[]> = {
+  'Joaquín Vigueras': ['Estrategia & Operaciones', 'Riesgo', 'Escenarios', 'Mercados emergentes'],
+  'Anthony Medina Rivas Plata': ['Relaciones internacionales', 'Historia económica', 'Gobernanza', 'Políticas públicas'],
+  'Esteban Silva Navarro': ['Estudios migratorios', 'Relaciones internacionales', 'Prospectiva'],
+  'Nahuel Agustín Bento': ['Derechos fundamentales', 'Derecho internacional', 'Estado y poder económico'],
+  'Lautaro Ezequiel Pittier': ['Derecho constitucional', 'Derechos humanos', 'Asuntos jurídicos'],
+  'Álvaro Recabal Cervantes': ['Estrategia militar', 'Geopolítica', 'Conflictos armados'],
+};
+
+const featuredTeam = targetNames
+  .map((targetName) => allExperts.find((m) => m.name === targetName))
+  .filter((m): m is Record<string, any> => Boolean(m))
+  .map((m) => ({
+    ...m,
+    keywords: keywordsByName[m.name] || [],
+  }));
 
 const methodSteps = [
   { num: '01', title: 'Señal en terreno', desc: 'Puertos, corredores, regulación y territorio antes de que sea titular.' },
@@ -313,7 +339,7 @@ const metadata = {
       </div>
     </section>
 
-    <!-- 6. EQUIPO Y RADAR -->
+    <!-- 6. EQUIPO SÉNIOR + JOAQUÍN Y RADAR -->
     <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-20">
       <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-16">
         <div class="space-y-8">
@@ -323,7 +349,7 @@ const metadata = {
                 EQUIPO · 20–25 ESPECIALISTAS
               </p>
               <h2 class="font-sans text-3xl sm:text-4xl font-normal tracking-tight text-[#1d1d1f] dark:text-white">
-                Un equipo técnico de primer nivel.
+                Coordinación e investigadores sénior.
               </h2>
             </div>
             <a
@@ -334,29 +360,33 @@ const metadata = {
             </a>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredTeam.map((member) => (
               <div class="rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 p-5 space-y-3">
-                {member.image && (
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    class="w-14 h-14 rounded-full object-cover border border-black/10 dark:border-white/15"
-                  />
-                )}
-                <div class="space-y-1">
-                  <h3 class="text-base font-semibold text-[#1d1d1f] dark:text-white">
-                    {member.name}
-                  </h3>
-                  <p class="text-xs font-medium text-[#1344e7] dark:text-[#5b8def]">
-                    {member.role}
-                  </p>
+                <div class="flex items-center gap-3.5">
+                  {member.image && (
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      class="w-12 h-12 rounded-full object-cover border border-black/10 dark:border-white/15 shrink-0"
+                    />
+                  )}
+                  <div class="min-w-0">
+                    <h3 class="text-base font-semibold text-[#1d1d1f] dark:text-white truncate">
+                      {member.name}
+                    </h3>
+                    <p class="text-xs font-medium text-[#1344e7] dark:text-[#5b8def] truncate">
+                      {member.role}
+                    </p>
+                  </div>
                 </div>
-                {member.spec && (
-                  <p class="text-xs text-[#6e6e73] dark:text-slate-300 leading-relaxed line-clamp-3">
-                    {member.spec}
-                  </p>
-                )}
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {member.keywords.map((kw: string) => (
+                    <span class="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-white dark:bg-[#030620] text-[#1d1d1f] dark:text-slate-200 border border-black/10 dark:border-white/10">
+                      {kw}
+                    </span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
