@@ -47,34 +47,8 @@ const visiblePosts = sortedPosts
   .filter((p) => {
     const d = new Date(p.frontmatter?.pubDate || '1970-01-01').toISOString().slice(0, 10);
     return d <= todayStr;
-  });
-
-const allMiradas = import.meta.glob('../data/comentarios/*/*.{md,mdx}');
-const miradas = await Promise.all(
-  Object.entries(allMiradas)
-    .filter(([path]) => path.includes(`/comentarios/${locale}/`))
-    .map(async ([path, load]) => {
-      const post = (await load()) as { frontmatter?: Record<string, any>; Content?: any };
-      const slug = path.split('/').pop()?.replace(/\.(md|mdx)$/, '') ?? '';
-      return {
-        ...post,
-        slug,
-        url: locale === 'es' ? `/comentarios/${slug}` : `/${locale}/comentarios/${slug}`,
-      };
-    })
-);
-
-miradas.sort((a: any, b: any) => {
-  const dateA = new Date(a.frontmatter?.pubDate || '1970-01-01').getTime();
-  const dateB = new Date(b.frontmatter?.pubDate || '1970-01-01').getTime();
-  return dateB - dateA;
-});
-
-const tsmcHeroPost = miradas.find((m: any) => m.slug === 'tsmc-guerra-semiconductores') || null;
-const leadPost = tsmcHeroPost || visiblePosts[0] || null;
-const secondaryPosts = visiblePosts
-  .filter((p: any) => p.slug !== leadPost?.slug)
-  .slice(0, 3);
+  })
+  .slice(0, 4);
 
 const reports = (await getCollection('reports', ({ data }) => !data.draft && data.lang === locale))
   .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime());
@@ -82,246 +56,256 @@ const mainReport = reports[0] || null;
 const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
 
 const metadata = {
-  title: `[TEST EDITORIAL] ${dict.meta.siteTitle}`,
+  title: `[TEST APPLE B2B] ${dict.meta.siteTitle}`,
   description: t.metaDesc,
   ignoreTitleTemplate: true,
 };
 ---
 
 <Layout metadata={metadata}>
-  <div class="font-sans bg-[#f5f5f7] dark:bg-[#010d33] text-[#1d1d1f] dark:text-[#f5f5f7]">
+  <div class="font-sans bg-[#f5f5f7] dark:bg-[#030620] text-[#1d1d1f] dark:text-[#f5f5f7]">
 
-    <!-- ========================================================= -->
-    <!-- 1. APERTURA EDITORIAL: CRITERIO, TERRENO Y PUNTOS CIEGOS  -->
-    <!-- ========================================================= -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-16 lg:pt-20 lg:pb-24 border-b border-black/10 dark:border-white/10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-        <div class="lg:col-span-8 space-y-6">
-          <p class="font-display font-bold text-xs uppercase tracking-[0.22em] text-[#1344e7] dark:text-[#5b8def]">
-            OPEN ANDES · PENSAMIENTO ESTRATÉGICO Y TERRITORIO
-          </p>
-
-          <h1 class="font-fraunces text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.07] tracking-tight text-[#1d1d1f] dark:text-white">
-            Rigurosidad intelectual y trabajo en terreno para ver lo que otros pasan por alto.
-          </h1>
-
-          <p class="text-base sm:text-lg text-[#6e6e73] dark:text-slate-300 leading-relaxed max-w-3xl">
-            Politólogos, internacionalistas, antropólogos y economistas cruzan lectura macro y experiencia directa en puertos, logística y relaciones con comunidades. Publicamos informes largos y análisis de fondo para mostrar cómo pensamos antes de asesorar.
-          </p>
-        </div>
-
-        <div class="lg:col-span-4 lg:border-l lg:border-black/15 lg:dark:border-white/15 lg:pl-8 space-y-4">
-          <p class="font-mono-tech text-[11px] uppercase tracking-widest text-[#6e6e73] dark:text-slate-400">
-            DONDE SE PRUEBA EL CRITERIO
-          </p>
-          <ul class="space-y-2.5 text-sm text-[#1d1d1f] dark:text-slate-200">
-            <li>Puertos y corredores logísticos del Pacífico Sur</li>
-            <li>Cadenas de suministro y restricciones materiales</li>
-            <li>Dinámicas territoriales y vínculo con comunidades</li>
-          </ul>
-          <div class="pt-2 flex flex-wrap items-center gap-5">
-            <a
-              href="#evidencia-escrita"
-              class="text-sm font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline"
-            >
-              Leer publicaciones →
-            </a>
-            <a
-              href="#conversacion-advisory"
-              class="text-sm font-medium text-[#1d1d1f] dark:text-white hover:underline"
-            >
-              Conversar sobre asesoría
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-12 overflow-hidden rounded-xl bg-white dark:bg-white/5">
-        <img
-          src="/images/posts/bolivia-uyuni-laguna-colorada.webp"
-          alt="Paisaje andino y territorio estratégico"
-          class="w-full h-[320px] sm:h-[420px] lg:h-[480px] object-cover"
-        />
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 2. INFORME INSIGNIA COMO PRUEBA DE MÉTODO                 -->
-    <!-- ========================================================= -->
-    {mainReport && (
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 border-b border-black/10 dark:border-white/10">
-        <div class="flex items-baseline justify-between gap-4 mb-8">
-          <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
-            INFORME DE INVESTIGACIÓN · {t.reportBadge}
-          </p>
-          <a
-            href={locale === 'es' ? '/monitor' : `/${locale}/monitor`}
-            class="text-xs font-medium text-[#6e6e73] dark:text-slate-400 hover:text-[#1d1d1f] dark:hover:text-white"
-          >
-            Ver serie Monitor →
-          </a>
-        </div>
-
-        <a
-          href={`${locale === 'es' ? '' : `/${locale}`}/monitor/${getReportSlug(mainReport.id)}`}
-          class="group grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
-        >
-          <div class="lg:col-span-6 overflow-hidden rounded-xl bg-white dark:bg-white/5">
-            <img
-              src={mainReport.data.image || '/images/posts/bolivia-uyuni-laguna-colorada.webp'}
-              alt={mainReport.data.title}
-              class="w-full h-[280px] sm:h-[360px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
-            />
-          </div>
-
-          <div class="lg:col-span-6 space-y-4">
-            <h2 class="font-fraunces text-3xl sm:text-4xl font-normal leading-tight text-[#1d1d1f] dark:text-white group-hover:text-[#1344e7] transition-colors">
-              {mainReport.data.title}
-            </h2>
-            <p class="text-base text-[#6e6e73] dark:text-slate-300 leading-relaxed">
-              {mainReport.data.subtitle || mainReport.data.summary || ''}
-            </p>
-            <span class="inline-block pt-2 text-sm font-medium text-[#1344e7] dark:text-[#5b8def]">
-              Leer informe completo →
-            </span>
-          </div>
-        </a>
-      </section>
-    )}
-
-    <!-- ========================================================= -->
-    <!-- 3. PRODUCCIÓN INTELECTUAL: ARTÍCULOS COMO EVIDENCIA        -->
-    <!-- ========================================================= -->
-    <section id="evidencia-escrita" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-b border-black/10 dark:border-white/10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-        <div class="space-y-2 max-w-2xl">
-          <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
-            ASÍ PENSAMOS Y A ESTAS CONCLUSIONES LLEGAMOS
-          </p>
-          <h2 class="font-fraunces text-3xl sm:text-4xl font-normal text-[#1d1d1f] dark:text-white">
-            Análisis recientes y miradas de fondo.
-          </h2>
-        </div>
-        <a
-          href={locale === 'es' ? '/analisis' : `/${locale}/analisis`}
-          class="text-sm font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline shrink-0"
-        >
-          Todos los análisis →
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {leadPost && (
-          <article class="lg:col-span-7 space-y-5">
-            <a href={leadPost.url} class="group block overflow-hidden rounded-xl bg-white dark:bg-white/5">
-              {leadPost.frontmatter?.video ? (
-                <video
-                  src={leadPost.frontmatter.video}
-                  poster={leadPost.frontmatter?.poster || leadPost.frontmatter?.image || '/images/tsmc-poster.webp'}
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  class="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                />
-              ) : (
-                <img
-                  src={leadPost.frontmatter?.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80'}
-                  alt={leadPost.frontmatter?.title || t.mainAnalysisAlt}
-                  class="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                />
-              )}
-            </a>
-
-            <div class="space-y-2.5">
-              <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-                {leadPost.frontmatter?.category || t.categoryFallback}
-              </span>
-              <a href={leadPost.url} class="block">
-                <h3 class="font-fraunces text-2xl sm:text-3xl font-normal leading-snug text-[#1d1d1f] dark:text-white hover:text-[#1344e7] transition-colors">
-                  {leadPost.frontmatter?.title || t.titleFallback}
-                </h3>
-              </a>
-              <p class="text-sm sm:text-base text-[#6e6e73] dark:text-slate-300 leading-relaxed">
-                {leadPost.frontmatter?.subtitle || leadPost.frontmatter?.excerpt || ''}
-              </p>
-              {leadPost.frontmatter?.author && (
-                <p class="text-xs uppercase tracking-wider text-[#6e6e73] dark:text-slate-400 pt-1">
-                  {leadPost.frontmatter.author}
-                </p>
-              )}
-            </div>
-          </article>
-        )}
-
-        <div class="lg:col-span-5 divide-y divide-black/10 dark:divide-white/10 border-t border-b border-black/10 dark:border-white/10">
-          {secondaryPosts.map((post: any) => {
-            const fm = post.frontmatter || {};
-            return (
-              <article class="py-6 first:pt-5 last:pb-5 space-y-2">
-                <span class="block font-mono-tech text-[10px] uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-                  {fm.category || t.categoryFallback}
-                </span>
-                <a href={post.url} class="block">
-                  <h4 class="font-fraunces text-xl font-normal leading-snug text-[#1d1d1f] dark:text-white hover:text-[#1344e7] transition-colors">
-                    {fm.title || t.noTitle}
-                  </h4>
-                </a>
-                {(fm.subtitle || fm.excerpt) && (
-                  <p class="text-sm text-[#6e6e73] dark:text-slate-300 leading-relaxed line-clamp-2">
-                    {fm.subtitle || fm.excerpt}
-                  </p>
-                )}
-                {fm.author && (
-                  <p class="text-xs text-[#6e6e73] dark:text-slate-400">
-                    {fm.author}
-                  </p>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 4. RADAR                                                  -->
-    <!-- ========================================================= -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-black/10 dark:border-white/10">
-      <RadarWidget title={t.radarTitle} />
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 5. CIERRE SOBRIO: INVITACIÓN AL TOMADOR DE DECISIONES      -->
-    <!-- ========================================================= -->
-    <section id="conversacion-advisory" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
-      <div class="max-w-3xl space-y-6">
-        <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
-          ASESORÍAS Y TRABAJO APLICADO
+    <!-- 1. HERO B2B MINIMALISTA (CLARO) -->
+    <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center space-y-6">
+        <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.22em] text-[#1344e7] dark:text-[#5b8def]">
+          OPEN ANDES · CONSULTORA Y THINK TANK
         </p>
 
-        <h2 class="font-fraunces text-3xl sm:text-4xl font-normal leading-tight text-[#1d1d1f] dark:text-white">
-          Si este nivel de lectura resuena con los desafíos de tu operación, conversemos.
-        </h2>
+        <h1 class="font-fraunces text-4xl sm:text-6xl lg:text-[64px] font-normal tracking-tight leading-[1.05] max-w-4xl mx-auto text-[#1d1d1f] dark:text-white">
+          Antes de mover capital, mire el mapa completo.
+        </h1>
 
-        <p class="text-base sm:text-lg text-[#6e6e73] dark:text-slate-300 leading-relaxed">
-          Acompañamos a equipos directivos y organizaciones que enfrentan decisiones complejas sobre infraestructura, logística, inserción internacional y vínculo territorial. Exploramos cómo traducir este diagnóstico a tu contexto concreto.
+        <p class="text-base sm:text-xl text-[#6e6e73] dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Datos, corredores y escenarios para decisiones de inversión, logística y territorio.
         </p>
 
-        <div class="pt-2 flex flex-wrap items-center gap-6">
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
           <a
             href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
-            class="px-6 py-3 rounded-full bg-[#1344e7] hover:bg-blue-700 text-white text-sm font-medium transition-colors"
+            class="rounded-full bg-[#1344e7] hover:bg-[#1d4ed8] text-white px-7 py-3 text-sm font-medium transition-colors"
           >
-            Explorar asesorías →
+            Asesoría
           </a>
           <a
             href={locale === 'es' ? '/methodology' : `/${locale}/methodology`}
-            class="text-sm font-medium text-[#1d1d1f] dark:text-white hover:underline"
+            class="rounded-full border border-[#1344e7] text-[#1344e7] dark:text-[#5b8def] dark:border-[#5b8def] hover:bg-[#1344e7]/5 px-7 py-3 text-sm font-medium transition-colors"
           >
-            Revisar metodología
+            Metodología
           </a>
         </div>
+
+        <!-- ESPACIO VISUAL HERO (MAPA / VIDEO EN LOOP) -->
+        <div class="mt-12 rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-[#030620] text-white">
+          <div class="relative h-[320px] sm:h-[440px]">
+            <img
+              src="/images/posts/bolivia-uyuni-laguna-colorada.webp"
+              alt="Corredor andino y Pacífico Sur"
+              class="w-full h-full object-cover opacity-55"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#030620] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left">
+              <div>
+                <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#5b8def]">
+                  PLACEHOLDER VISUAL · MAPA / LOOP TERRITORIAL
+                </span>
+                <p class="text-sm sm:text-base text-slate-200 mt-1">
+                  Pacífico Sur · Corredores andinos · Cadena Latinoamérica–Asia
+                </p>
+              </div>
+              <span class="font-mono-tech text-xs text-slate-300">
+                20–25 especialistas · Santiago & Lima
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLOQUE ESTILO APPLE (CLARO): CORREDORES Y PUERTOS -->
+    <section class="bg-[#f5f5f7] dark:bg-[#050a2e] border-b border-black/10 dark:border-white/10 py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 text-center space-y-5">
+        <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
+          INFOGRAFÍA · LOGÍSTICA Y PUERTOS
+        </p>
+        <h2 class="font-fraunces text-3xl sm:text-5xl font-normal tracking-tight text-[#1d1d1f] dark:text-white">
+          23 días a Shanghái. Más de 20% menos costo.
+        </h2>
+        <p class="text-base sm:text-lg text-[#6e6e73] dark:text-slate-300 max-w-2xl mx-auto">
+          El corredor directo reordena tiempos de tránsito, capacidad de TEU y rutas feeder en el Pacífico Sur.
+        </p>
+        <div class="pt-1 flex items-center justify-center gap-6 text-sm font-medium">
+          {mainReport && (
+            <a
+              href={`${locale === 'es' ? '' : `/${locale}`}/monitor/${getReportSlug(mainReport.id)}`}
+              class="text-[#1344e7] dark:text-[#5b8def] hover:underline"
+            >
+              Ver reporte →
+            </a>
+          )}
+          <a
+            href={locale === 'es' ? '/analisis/mas-alla-de-chancay' : `/${locale}/analisis/mas-alla-de-chancay`}
+            class="text-[#1d1d1f] dark:text-white hover:underline"
+          >
+            Leer análisis de corredor →
+          </a>
+        </div>
+
+        <!-- PLACEHOLDER INFOGRAFÍA / MAPA DE RUTAS -->
+        <div class="mt-10 rounded-2xl bg-white dark:bg-[#030620] border border-black/10 dark:border-white/10 p-8 sm:p-12 text-left">
+          <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-4 mb-8">
+            <span class="font-mono-tech text-xs uppercase tracking-widest text-[#6e6e73] dark:text-slate-400">
+              PLACEHOLDER INFOGRAFÍA · COMPARATIVA PACÍFICO SUR
+            </span>
+            <span class="font-mono-tech text-xs text-[#1344e7] dark:text-[#5b8def]">DATOS DEL REPORTE</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold text-[#1d1d1f] dark:text-white">23 días</p>
+              <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">Tránsito directo Chancay–Shanghái (~10 días menos)</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold text-[#1d1d1f] dark:text-white">&gt; 20%</p>
+              <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">Reducción de costos logísticos en corredor directo</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold text-[#1d1d1f] dark:text-white">502.646 TEU</p>
+              <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">Movilizados en Chancay al primer año comercial (a may. 2026)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BLOQUE ESTILO APPLE (OSCURO): EXTRACCIÓN VS. REFINACIÓN -->
+    <section class="bg-[#030620] text-white border-b border-white/10 py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 text-center space-y-5">
+        <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#5b8def]">
+          INFOGRAFÍA · MINERALES CRÍTICOS
+        </p>
+        <h2 class="font-fraunces text-3xl sm:text-5xl font-normal tracking-tight text-white">
+          77% extrae. 96% refina.
+        </h2>
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+          Tener el recurso bajo tierra no define el margen: el cuello está en el procesamiento, el capital y el corredor.
+        </p>
+        <div class="pt-1 flex items-center justify-center gap-6 text-sm font-medium">
+          <a
+            href={locale === 'es' ? '/analisis/no-es-el-litio-es-el-corredor' : `/${locale}/analisis/no-es-el-litio-es-el-corredor`}
+            class="text-[#5b8def] hover:underline"
+          >
+            Ver dato completo →
+          </a>
+        </div>
+
+        <!-- PLACEHOLDER INFOGRAFÍA DE CADENA -->
+        <div class="mt-10 rounded-2xl bg-white/[0.04] border border-white/10 p-8 sm:p-12 text-left">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-8">
+            <span class="font-mono-tech text-xs uppercase tracking-widest text-slate-400">
+              PLACEHOLDER INFOGRAFÍA · ASIMETRÍA DE CADENA (LITIO Y COBRE)
+            </span>
+            <span class="font-mono-tech text-xs text-[#5b8def]">IEA · OCDE</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold text-white">77% vs. 96%</p>
+              <p class="text-sm text-slate-300 mt-1">Concentración top-3 en minería vs. refinación global de litio (2024)</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold text-white">38,3% / 32,5%</p>
+              <p class="text-sm text-slate-300 mt-1">Reservas mundiales de litio y cobre en América Latina (OCDE 2026)</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold text-white">~20%</p>
+              <p class="text-sm text-slate-300 mt-1">Promedio refinado en la región sobre minerales energéticos extraídos (2025)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BLOQUE ESTILO APPLE (CLARO): CAPITAL, CORREDORES Y CUELLOS DE BOTELLA -->
+    <section class="bg-[#ffffff] dark:bg-[#050a2e] text-[#1d1d1f] dark:text-white border-b border-black/10 dark:border-white/10 py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 text-center space-y-5">
+        <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
+          MAPA Y DATOS · CAPITAL Y RUTAS
+        </p>
+        <h2 class="font-fraunces text-3xl sm:text-5xl font-normal tracking-tight">
+          USD 13.030M en juego y rutas bajo tensión.
+        </h2>
+        <p class="text-base sm:text-lg text-[#6e6e73] dark:text-slate-300 max-w-2xl mx-auto">
+          Flujos de inversión, estabilidad regulatoria y desvíos marítimos que alteran costos de operación.
+        </p>
+
+        <!-- PLACEHOLDER MAPA DE INVERSIÓN Y CHOKEPOINTS -->
+        <div class="mt-10 rounded-2xl bg-[#f5f5f7] dark:bg-[#030620] border border-black/10 dark:border-white/10 p-8 sm:p-12 text-left">
+          <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-4 mb-8">
+            <span class="font-mono-tech text-xs uppercase tracking-widest text-[#6e6e73] dark:text-slate-400">
+              PLACEHOLDER MAPA · FLUJOS DE CAPITAL Y CHOKEPOINTS MARÍTIMOS
+            </span>
+            <span class="font-mono-tech text-xs text-[#1344e7] dark:text-[#5b8def]">PACÍFICO · RUTAS GLOBALES</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold">USD 13.030M</p>
+              <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">Inversión neta comprometida por firmas chinas en Perú y Chile (2025–2026)</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold">30 años</p>
+              <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">Estabilidad legal, cambiaria y fiscal bajo RIGI para proyectos &gt; USD 200M</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-3xl sm:text-4xl font-bold">10–14 días</p>
+              <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">Desvío extra por Cabo de Buena Esperanza (+USD 1,2–1,8M combustible/viaje)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RADAR Y ACCESO DIRECTO A PUBLICACIONES -->
+    <section class="bg-[#f5f5f7] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-16">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-12">
+        <RadarWidget title={t.radarTitle} />
+
+        <div class="pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-mono-tech text-xs uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
+              EVIDENCIA Y DOCUMENTOS
+            </p>
+            <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">
+              Informes, análisis y comentarios completos disponibles en el sitio.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-5 text-sm font-medium">
+            <a href={locale === 'es' ? '/monitor' : `/${locale}/monitor`} class="text-[#1344e7] dark:text-[#5b8def] hover:underline">
+              Monitor →
+            </a>
+            <a href={locale === 'es' ? '/analisis' : `/${locale}/analisis`} class="text-[#1344e7] dark:text-[#5b8def] hover:underline">
+              Análisis ({visiblePosts.length} recientes) →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CIERRE B2B -->
+    <section class="bg-[#030620] text-white py-20">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#5b8def]">
+            OPEN ANDES · CONSULTORÍA B2B
+          </p>
+          <p class="font-fraunces text-2xl sm:text-4xl font-normal text-white">
+            Decisiones respaldadas por terreno y datos.
+          </p>
+        </div>
+        <a
+          href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
+          class="rounded-full bg-[#1344e7] hover:bg-[#1d4ed8] text-white px-7 py-3 text-sm font-medium transition-colors self-start sm:self-auto"
+        >
+          Conversar sobre asesoría →
+        </a>
       </div>
     </section>
 
