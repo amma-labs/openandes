@@ -101,6 +101,11 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <style is:inline>
+    header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 50 !important;
+    }
     header a[href="/"] span,
     header a[href^="/es"] span,
     header a[href^="/en"] span,
