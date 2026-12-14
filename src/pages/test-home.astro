@@ -1,6 +1,5 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import RadarWidget from '~/components/widgets/RadarWidget.astro';
 import { getCollection } from 'astro:content';
 import { getLangFromUrl, useTranslations } from '~/i18n/ui';
 
@@ -339,9 +338,9 @@ const metadata = {
       </div>
     </section>
 
-    <!-- 6. EQUIPO SÉNIOR + JOAQUÍN Y RADAR -->
+    <!-- 6. EQUIPO SÉNIOR + JOAQUÍN Y ACCESO A PUBLICACIONES -->
     <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-20">
-      <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-16">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-14">
         <div class="space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-2">
@@ -391,8 +390,6 @@ const metadata = {
             ))}
           </div>
         </div>
-
-        <RadarWidget title={t.radarTitle} />
 
         <div class="pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
