@@ -55,6 +55,13 @@ const reports = (await getCollection('reports', ({ data }) => !data.draft && dat
 const mainReport = reports[0] || null;
 const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
 
+const methodSteps = [
+  { num: '01', title: 'Señal en terreno', desc: 'Puertos, corredores, regulación y territorio antes de que sea titular.' },
+  { num: '02', title: 'Cruce comercial y político', desc: 'Impacto en costos, cadenas, capital y reglas entre América, Asia y Europa.' },
+  { num: '03', title: 'Escenarios explícitos', desc: 'Rutas y supuestos claros para no operar a ciegas.' },
+  { num: '04', title: 'Decisión B2B', desc: 'Riesgos, ventanas y movimientos concretos para directorio y gerencia.' },
+];
+
 const metadata = {
   title: `[TEST APPLE B2B] ${dict.meta.siteTitle}`,
   description: t.metaDesc,
@@ -88,7 +95,7 @@ const metadata = {
             Asesoría
           </a>
           <a
-            href={locale === 'es' ? '/methodology' : `/${locale}/methodology`}
+            href="#metodologia-open-andes"
             class="rounded-full border border-[#1344e7] text-[#1344e7] dark:text-[#5b8def] dark:border-[#5b8def] hover:bg-[#1344e7]/5 px-7 py-3 text-sm font-medium transition-colors"
           >
             Metodología
@@ -263,8 +270,46 @@ const metadata = {
       </div>
     </section>
 
-    <!-- 5. RADAR Y ACCESO DIRECTO A PUBLICACIONES -->
-    <section class="bg-[#f5f5f7] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-16">
+    <!-- 5. SECCIÓN INCRUSTADA DE METODOLOGÍA -->
+    <section id="metodologia-open-andes" class="bg-[#f5f5f7] dark:bg-[#050a2e] border-b border-black/10 dark:border-white/10 py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def]">
+              METODOLOGÍA
+            </p>
+            <h2 class="font-sans text-3xl sm:text-4xl font-normal tracking-tight text-[#1d1d1f] dark:text-white">
+              Cómo pasamos del terreno a la decisión.
+            </h2>
+          </div>
+          <a
+            href={locale === 'es' ? '/methodology' : `/${locale}/methodology`}
+            class="text-sm font-medium text-[#1344e7] dark:text-[#5b8def] hover:underline"
+          >
+            Ver metodología completa →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-black/10 dark:border-white/10 pt-8">
+          {methodSteps.map((step) => (
+            <div class="space-y-2">
+              <span class="font-mono-tech text-xs font-bold text-[#1344e7] dark:text-[#5b8def]">
+                {step.num}
+              </span>
+              <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white">
+                {step.title}
+              </h3>
+              <p class="text-sm text-[#6e6e73] dark:text-slate-300 leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RADAR Y ACCESO DIRECTO A PUBLICACIONES -->
+    <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-16">
       <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-12">
         <RadarWidget title={t.radarTitle} />
 
@@ -289,7 +334,7 @@ const metadata = {
       </div>
     </section>
 
-    <!-- 6. CIERRE B2B -->
+    <!-- 7. CIERRE B2B CON BOTÓN A CONTACTO@OPENANDES.ORG -->
     <section class="bg-[#030620] text-white py-20">
       <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div class="space-y-1.5">
@@ -300,12 +345,20 @@ const metadata = {
             Decisiones respaldadas por terreno y datos.
           </p>
         </div>
-        <a
-          href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
-          class="rounded-full bg-[#1344e7] hover:bg-[#1d4ed8] text-white px-7 py-3 text-sm font-medium transition-colors self-start sm:self-auto"
-        >
-          Conversar sobre asesoría →
-        </a>
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a
+            href={locale === 'es' ? '/advisory' : `/${locale}/advisory`}
+            class="rounded-full bg-[#1344e7] hover:bg-[#1d4ed8] text-white px-7 py-3 text-sm font-medium transition-colors"
+          >
+            Asesoría
+          </a>
+          <a
+            href="mailto:contacto@openandes.org?subject=Consulta%20Open%20Andes"
+            class="rounded-full border border-white/30 hover:border-white bg-white/5 hover:bg-white/10 text-white px-7 py-3 text-sm font-medium transition-colors"
+          >
+            contacto@openandes.org
+          </a>
+        </div>
       </div>
     </section>
 
