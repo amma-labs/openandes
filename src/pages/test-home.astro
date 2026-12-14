@@ -229,37 +229,32 @@ const metadata = {
 
         <!-- INFOGRAFÍA EDITORIAL (ESTILO THE ECONOMIST): CORREDOR PACÍFICO SUR -->
         <div class="mt-10 max-w-3xl mx-auto rounded-2xl bg-[#fbfaf7] dark:bg-[#070d2d] border border-black/10 dark:border-white/10 p-7 sm:p-10 text-left shadow-sm">
-          <!-- Barra de acento superior -->
           <div class="w-12 h-1.5 bg-[#1344e7] dark:bg-[#5b8def] mb-5"></div>
 
-          <!-- Titular editorial -->
           <h3 class="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-tight">
-            El corredor directo recorta 10 días hacia Shanghái
+            El corredor directo recorta unos 10 días hacia Shanghái
           </h3>
           <p class="text-sm sm:text-base text-[#4f4f55] dark:text-slate-300 mt-1.5">
             Tiempo de tránsito marítimo estimado, Pacífico Sur–Asia (en días)
           </p>
 
-          <!-- Sub-etiqueta -->
           <div class="mt-6 mb-2">
             <p class="text-sm font-semibold text-[#1d1d1f] dark:text-white">
-              Corredor Chancay–Shanghái vs. ruta tradicional*
+              Tránsito directo Chancay–Shanghái vs. ruta tradicional*
             </p>
             <p class="text-xs text-[#6e6e73] dark:text-slate-400">
-              Estimación comparativa por tiempo de navegación y escala de transbordo
+              Estimación comparativa de días de viaje entre rutas
             </p>
           </div>
 
-          <!-- Gráfico SVG Dot Plot con eje superior y flecha curva -->
           <div class="mt-4 overflow-x-auto">
             <svg
-              viewBox="0 0 600 220"
+              viewBox="0 0 600 205"
               class="w-full h-auto min-w-[420px] font-sans"
               role="img"
               aria-label="Comparativa de días de tránsito entre ruta tradicional (~33 días) y corredor directo Chancay–Shanghái (23 días)"
             >
-              <!-- Eje superior: 0, 10, 20, 30, 40 días -->
-              <!-- x = 185 + (días * 9.5) -> 0=185, 10=280, 20=375, 30=470, 40=565 -->
+              <!-- Eje superior: 0, 10, 20, 30, 40 días (x = 185 + d*9.5) -->
               <g class="text-[12px] fill-[#4f4f55] dark:fill-slate-300">
                 <text x="185" y="20" text-anchor="middle">0</text>
                 <text x="280" y="20" text-anchor="middle">10</text>
@@ -268,65 +263,57 @@ const metadata = {
                 <text x="565" y="20" text-anchor="middle">40</text>
               </g>
 
-              <!-- Grilla vertical sutil -->
               <g class="stroke-black/10 dark:stroke-white/10" stroke-width="1">
-                <line x1="280" y1="30" x2="280" y2="170" />
-                <line x1="375" y1="30" x2="375" y2="170" />
-                <line x1="470" y1="30" x2="470" y2="170" />
-                <line x1="565" y1="30" x2="565" y2="170" />
+                <line x1="280" y1="30" x2="280" y2="152" />
+                <line x1="375" y1="30" x2="375" y2="152" />
+                <line x1="470" y1="30" x2="470" y2="152" />
+                <line x1="565" y1="30" x2="565" y2="152" />
               </g>
 
-              <!-- Línea vertical sólida en 0 -->
-              <line x1="185" y1="30" x2="185" y2="170" class="stroke-[#1d1d1f] dark:stroke-slate-300" stroke-width="1.5" />
+              <line x1="185" y1="30" x2="185" y2="152" class="stroke-[#1d1d1f] dark:stroke-slate-300" stroke-width="1.5" />
 
-              <!-- Guías horizontales tenues -->
               <g class="stroke-black/10 dark:stroke-white/10" stroke-width="1">
-                <line x1="185" y1="72" x2="565" y2="72" />
-                <line x1="185" y1="128" x2="565" y2="128" />
+                <line x1="185" y1="68" x2="565" y2="68" />
+                <line x1="185" y1="118" x2="565" y2="118" />
               </g>
 
-              <!-- Fila 1: Ruta tradicional (~33 días, rango 31-35) -->
-              <text x="10" y="76" class="text-[14px] fill-[#1d1d1f] dark:fill-slate-200">Ruta tradicional</text>
-              <line x1="479.5" y1="72" x2="517.5" y2="72" class="stroke-black/25 dark:stroke-white/30" stroke-width="8" stroke-linecap="butt" />
-              <circle cx="498.5" cy="72" r="7.5" class="fill-[#6e6e73] dark:fill-slate-400" />
-              <text x="526" y="76" class="text-[12px] font-semibold fill-[#6e6e73] dark:fill-slate-300">~33 d</text>
+              <!-- Ruta tradicional (~33d -> x = 185 + 33*9.5 = 498.5) -->
+              <text x="10" y="72" class="text-[14px] fill-[#1d1d1f] dark:fill-slate-200">Ruta tradicional</text>
+              <line x1="185" y1="68" x2="498.5" y2="68" class="stroke-black/15 dark:stroke-white/15" stroke-width="2" />
+              <circle cx="498.5" cy="68" r="7" class="fill-[#6e6e73] dark:fill-slate-400" />
+              <text x="510" y="72" class="text-[12px] font-semibold fill-[#6e6e73] dark:fill-slate-300">~33 días</text>
 
-              <!-- Fila 2: Corredor directo (23 días, rango 21-25) -->
-              <text x="10" y="132" class="text-[14px] font-semibold fill-[#1d1d1f] dark:fill-white">Chancay–Shanghái</text>
-              <line x1="384.5" y1="128" x2="422.5" y2="128" class="stroke-[#1344e7]/30 dark:stroke-[#5b8def]/35" stroke-width="8" stroke-linecap="butt" />
-              <circle cx="403.5" cy="128" r="8" class="fill-[#1344e7] dark:fill-[#5b8def]" />
-              <text x="372" y="132" text-anchor="end" class="text-[12px] font-bold fill-[#1344e7] dark:fill-[#5b8def]">23 d</text>
+              <!-- Chancay–Shanghái (23d -> x = 185 + 23*9.5 = 403.5) -->
+              <text x="10" y="122" class="text-[14px] font-semibold fill-[#1d1d1f] dark:fill-white">Chancay–Shanghái</text>
+              <line x1="185" y1="118" x2="403.5" y2="118" class="stroke-[#1344e7]/35 dark:stroke-[#5b8def]/35" stroke-width="2" />
+              <circle cx="403.5" cy="118" r="8" class="fill-[#1344e7] dark:fill-[#5b8def]" />
+              <text x="390" y="122" text-anchor="end" class="text-[12px] font-bold fill-[#1344e7] dark:fill-[#5b8def]">23 días</text>
 
-              <!-- Línea puente + flecha curva de anotación -->
-              <line x1="403.5" y1="154" x2="498.5" y2="154" class="stroke-[#1344e7] dark:stroke-[#5b8def]" stroke-width="1.2" stroke-dasharray="3,3" />
+              <!-- Flecha curva anotando diferencia en días -->
               <path
-                d="M 451 154 Q 451 182 418 186"
+                d="M 451 136 Q 451 168 415 173"
                 fill="none"
                 class="stroke-[#1d1d1f] dark:stroke-slate-300"
                 stroke-width="1.3"
               />
-              <circle cx="451" cy="154" r="2.2" class="fill-[#1d1d1f] dark:fill-slate-300" />
-
-              <text x="410" y="186" text-anchor="end" class="text-[12.5px] font-medium fill-[#1d1d1f] dark:fill-white">
-                –10 días · &gt;20% menos costo logístico
-              </text>
-              <text x="410" y="203" text-anchor="end" class="text-[11px] fill-[#6e6e73] dark:fill-slate-400">
-                (vs. ruta con transbordo en el Pacífico)
+              <line x1="403.5" y1="136" x2="498.5" y2="136" class="stroke-[#1344e7] dark:stroke-[#5b8def]" stroke-width="1.2" stroke-dasharray="3,3" />
+              <circle cx="451" cy="136" r="2.2" class="fill-[#1d1d1f] dark:fill-slate-300" />
+              <text x="407" y="175" text-anchor="end" class="text-[12.5px] font-medium fill-[#1d1d1f] dark:fill-white">
+                ~10 días menos de navegación
               </text>
             </svg>
           </div>
 
-          <!-- Pie editorial y fuente -->
           <div class="mt-4 pt-3 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-[11.5px] text-[#6e6e73] dark:text-slate-400">
             <div class="space-y-0.5">
-              <p>*502.646 TEU movilizados en Chancay durante su primer año comercial (a may. 2026).</p>
+              <p>*Reducción estimada de costos logísticos &gt;20% en corredor directo; 502.646 TEU movilizados en Chancay al primer año comercial (a may. 2026).</p>
               <p>Fuente: <span class="italic">Monitor LatAm–Asia, Open Andes</span></p>
             </div>
             <span class="font-mono-tech text-[10px] tracking-widest uppercase font-bold px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[#1d1d1f] dark:text-slate-200 self-start sm:self-auto">
               OA
             </span>
           </div>
-        </div>
+        </div>        </div>
       </div>
     </section>
 
@@ -353,37 +340,32 @@ const metadata = {
 
         <!-- INFOGRAFÍA EDITORIAL (ESTILO THE ECONOMIST): MINERALES CRÍTICOS -->
         <div class="mt-10 max-w-3xl mx-auto rounded-2xl bg-[#070d2d] border border-white/10 p-7 sm:p-10 text-left shadow-sm">
-          <!-- Barra de acento superior -->
           <div class="w-12 h-1.5 bg-[#5b8def] mb-5"></div>
 
-          <!-- Titular editorial -->
           <h3 class="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
-            El cuello está en la refinación, no solo en la mina
+            La concentración es mayor en refinación que en extracción
           </h3>
           <p class="text-sm sm:text-base text-slate-300 mt-1.5">
-            Concentración top-3 global y capacidad regional de procesamiento (en % de participación)
+            Participación de los tres principales actores globales en litio, 2024 (en %)
           </p>
 
-          <!-- Sub-etiqueta -->
           <div class="mt-6 mb-2">
             <p class="text-sm font-semibold text-white">
-              Minería vs. refinación de litio y procesamiento en América Latina*
+              Concentración top-3 global: minería frente a refinación*
             </p>
             <p class="text-xs text-slate-400">
-              Participación top-3 global (2024) y promedio refinado en la región sobre extraído (2025)
+              Porcentaje de capacidad/producción concentrado en los tres primeros países/operadores
             </p>
           </div>
 
-          <!-- Gráfico SVG Dot Plot con eje superior (0% a 100%) y flecha curva -->
           <div class="mt-4 overflow-x-auto">
             <svg
-              viewBox="0 0 600 245"
+              viewBox="0 0 600 195"
               class="w-full h-auto min-w-[420px] font-sans"
               role="img"
-              aria-label="Concentración top-3 global en minería de litio (77%), refinación global (96%) y refinación regional (~20%)"
+              aria-label="Concentración top-3 global de litio: 77% en minería y 96% en refinación"
             >
-              <!-- Eje superior: 0%, 25%, 50%, 75%, 100% -->
-              <!-- x = 195 + (pct * 3.6) -> 0%=195, 25%=285, 50%=375, 75%=465, 100%=555 -->
+              <!-- Eje superior: 0%, 25%, 50%, 75%, 100% (x = 195 + pct*3.6) -->
               <g class="text-[12px] fill-slate-300">
                 <text x="195" y="20" text-anchor="middle">0%</text>
                 <text x="285" y="20" text-anchor="middle">25%</text>
@@ -392,71 +374,57 @@ const metadata = {
                 <text x="555" y="20" text-anchor="middle">100%</text>
               </g>
 
-              <!-- Grilla vertical sutil -->
               <g class="stroke-white/10" stroke-width="1">
-                <line x1="285" y1="30" x2="285" y2="188" />
-                <line x1="375" y1="30" x2="375" y2="188" />
-                <line x1="465" y1="30" x2="465" y2="188" />
-                <line x1="555" y1="30" x2="555" y2="188" />
+                <line x1="285" y1="30" x2="285" y2="142" />
+                <line x1="375" y1="30" x2="375" y2="142" />
+                <line x1="465" y1="30" x2="465" y2="142" />
+                <line x1="555" y1="30" x2="555" y2="142" />
               </g>
 
-              <!-- Línea vertical sólida en 0% -->
-              <line x1="195" y1="30" x2="195" y2="188" class="stroke-slate-300" stroke-width="1.5" />
+              <line x1="195" y1="30" x2="195" y2="142" class="stroke-slate-300" stroke-width="1.5" />
 
-              <!-- Guías horizontales tenues -->
               <g class="stroke-white/10" stroke-width="1">
-                <line x1="195" y1="66" x2="555" y2="66" />
+                <line x1="195" y1="64" x2="555" y2="64" />
                 <line x1="195" y1="112" x2="555" y2="112" />
-                <line x1="195" y1="158" x2="555" y2="158" />
               </g>
 
-              <!-- Fila 1: Refinación global top-3 (96% -> x = 195 + 96*3.6 = 540.6) -->
-              <text x="10" y="70" class="text-[13.5px] font-semibold fill-white">Refinación global (top-3)</text>
-              <line x1="522.6" y1="66" x2="555" y2="66" class="stroke-[#5b8def]/35" stroke-width="8" />
-              <circle cx="540.6" cy="66" r="8" class="fill-[#5b8def]" />
-              <text x="513" y="70" text-anchor="end" class="text-[12px] font-bold fill-[#5b8def]">96%</text>
+              <!-- Minería top-3: 77% (x = 195 + 77*3.6 = 472.2) -->
+              <text x="10" y="68" class="text-[14px] fill-slate-200">Extracción (minería)</text>
+              <line x1="195" y1="64" x2="472.2" y2="64" class="stroke-white/15" stroke-width="2" />
+              <circle cx="472.2" cy="64" r="7" class="fill-slate-300" />
+              <text x="460" y="68" text-anchor="end" class="text-[12px] font-semibold fill-slate-300">77%</text>
 
-              <!-- Fila 2: Minería global top-3 (77% -> x = 195 + 77*3.6 = 472.2) -->
-              <text x="10" y="116" class="text-[13.5px] fill-slate-200">Minería global (top-3)</text>
-              <line x1="454.2" y1="112" x2="490.2" y2="112" class="stroke-white/25" stroke-width="8" />
-              <circle cx="472.2" cy="112" r="7.5" class="fill-slate-300" />
-              <text x="445" y="116" text-anchor="end" class="text-[12px] font-semibold fill-slate-300">77%</text>
+              <!-- Refinación top-3: 96% (x = 195 + 96*3.6 = 540.6) -->
+              <text x="10" y="116" class="text-[14px] font-semibold fill-white">Refinación global</text>
+              <line x1="195" y1="112" x2="540.6" y2="112" class="stroke-[#5b8def]/35" stroke-width="2" />
+              <circle cx="540.6" cy="112" r="8" class="fill-[#5b8def]" />
+              <text x="528" y="116" text-anchor="end" class="text-[12px] font-bold fill-[#5b8def]">96%</text>
 
-              <!-- Fila 3: Refinado en LatAm (~20% -> x = 195 + 20*3.6 = 267) -->
-              <text x="10" y="162" class="text-[13.5px] fill-slate-200">Refinado en LatAm</text>
-              <line x1="249" y1="158" x2="285" y2="158" class="stroke-[#5b8def]/30" stroke-width="8" />
-              <circle cx="267" cy="158" r="7.5" class="fill-[#5b8def]" />
-              <text x="294" y="162" class="text-[12px] font-semibold fill-slate-300">~20%</text>
-
-              <!-- Flecha curva de anotación -->
+              <!-- Flecha curva anotando la brecha de 19 puntos -->
               <path
-                d="M 540.6 76 Q 535 198 445 204"
+                d="M 506 130 Q 506 160 468 164"
                 fill="none"
                 class="stroke-slate-300"
                 stroke-width="1.3"
               />
-              <circle cx="540.6" cy="76" r="2.2" class="fill-slate-300" />
-
-              <text x="437" y="204" text-anchor="end" class="text-[12.5px] font-medium fill-white">
-                38,3% litio y 32,5% cobre en reservas LatAm
-              </text>
-              <text x="437" y="221" text-anchor="end" class="text-[11px] fill-slate-400">
-                (alta dotación geológica, baja captura local de valor)
+              <line x1="472.2" y1="130" x2="540.6" y2="130" class="stroke-[#5b8def]" stroke-width="1.2" stroke-dasharray="3,3" />
+              <circle cx="506" cy="130" r="2.2" class="fill-slate-300" />
+              <text x="460" y="166" text-anchor="end" class="text-[12.5px] font-medium fill-white">
+                +19 puntos de concentración en refinación
               </text>
             </svg>
           </div>
 
-          <!-- Pie editorial y fuente -->
           <div class="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-[11.5px] text-slate-400">
             <div class="space-y-0.5">
-              <p>*Concentración de litio (2024), reservas en América Latina (OCDE 2026) y refinado regional (2025).</p>
+              <p>*Contexto regional: 38,3% de reservas de litio y 32,5% de cobre en América Latina (OCDE 2026); ~20% promedio refinado en la región sobre lo extraído (2025).</p>
               <p>Fuente: <span class="italic">IEA · OCDE · Open Andes</span></p>
             </div>
             <span class="font-mono-tech text-[10px] tracking-widest uppercase font-bold px-2 py-0.5 rounded bg-white/10 text-slate-200 self-start sm:self-auto">
               OA
             </span>
           </div>
-        </div>
+        </div>        </div>
       </div>
     </section>
 
@@ -475,102 +443,78 @@ const metadata = {
 
         <!-- INFOGRAFÍA EDITORIAL (ESTILO THE ECONOMIST): CAPITAL Y CHOKEPOINTS -->
         <div class="mt-10 max-w-3xl mx-auto rounded-2xl bg-[#fbfaf7] dark:bg-[#070d2d] border border-black/10 dark:border-white/10 p-7 sm:p-10 text-left shadow-sm">
-          <!-- Barra de acento superior -->
           <div class="w-12 h-1.5 bg-[#1344e7] dark:bg-[#5b8def] mb-5"></div>
 
-          <!-- Titular editorial -->
           <h3 class="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-tight">
-            Los desvíos marítimos encarecen cada ruta antes del puerto
+            USD 13.030M comprometidos en el eje andino-pacífico
           </h3>
           <p class="text-sm sm:text-base text-[#4f4f55] dark:text-slate-300 mt-1.5">
-            Días adicionales de navegación por desvío frente a la ventana de operación logística (en días)
+            Inversión neta anunciada por firmas chinas en Perú y Chile, 2025–2026 (en miles de millones de USD)
           </p>
 
-          <!-- Sub-etiqueta -->
           <div class="mt-6 mb-2">
             <p class="text-sm font-semibold text-[#1d1d1f] dark:text-white">
-              Sobrecargo de días por Cabo de Buena Esperanza vs. tránsito base*
+              Capital comprometido y horizonte regulatorio de referencia*
             </p>
             <p class="text-xs text-[#6e6e73] dark:text-slate-400">
-              Rango estimado de días extra y costo operativo asociado por viaje
+              Escala comparativa sobre el total acumulado de USD 13.030M (USD 13,03 mil millones)
             </p>
           </div>
 
-          <!-- Gráfico SVG Dot Plot con eje superior (0 a 20 días) y flecha curva -->
           <div class="mt-4 overflow-x-auto">
             <svg
-              viewBox="0 0 600 225"
+              viewBox="0 0 600 190"
               class="w-full h-auto min-w-[420px] font-sans"
               role="img"
-              aria-label="Desvío de 10 a 14 días adicionales por Cabo de Buena Esperanza y marco de capital USD 13.030M y RIGI 30 años"
+              aria-label="Inversión neta comprometida de USD 13.030M en Perú y Chile (2025–2026)"
             >
-              <!-- Eje superior: 0, 5, 10, 15, 20 días extra -->
-              <!-- x = 205 + (días * 17) -> 0=205, 5=290, 10=375, 15=460, 20=545 -->
+              <!-- Eje superior: 0, 5, 10, 15 mil millones USD (x = 195 + val*23.33 -> 0=195, 5=311.7, 10=428.3, 15=545) -->
               <g class="text-[12px] fill-[#4f4f55] dark:fill-slate-300">
-                <text x="205" y="20" text-anchor="middle">0d</text>
-                <text x="290" y="20" text-anchor="middle">5d</text>
-                <text x="375" y="20" text-anchor="middle">10d</text>
-                <text x="460" y="20" text-anchor="middle">15d</text>
-                <text x="545" y="20" text-anchor="middle">20d</text>
+                <text x="195" y="20" text-anchor="middle">$0B</text>
+                <text x="311.7" y="20" text-anchor="middle">$5B</text>
+                <text x="428.3" y="20" text-anchor="middle">$10B</text>
+                <text x="545" y="20" text-anchor="middle">$15B</text>
               </g>
 
-              <!-- Grilla vertical sutil -->
               <g class="stroke-black/10 dark:stroke-white/10" stroke-width="1">
-                <line x1="290" y1="30" x2="290" y2="172" />
-                <line x1="375" y1="30" x2="375" y2="172" />
-                <line x1="460" y1="30" x2="460" y2="172" />
-                <line x1="545" y1="30" x2="545" y2="172" />
+                <line x1="311.7" y1="30" x2="311.7" y2="132" />
+                <line x1="428.3" y1="30" x2="428.3" y2="132" />
+                <line x1="545" y1="30" x2="545" y2="132" />
               </g>
 
-              <!-- Línea vertical sólida en 0d -->
-              <line x1="205" y1="30" x2="205" y2="172" class="stroke-[#1d1d1f] dark:stroke-slate-300" stroke-width="1.5" />
+              <line x1="195" y1="30" x2="195" y2="132" class="stroke-[#1d1d1f] dark:stroke-slate-300" stroke-width="1.5" />
+              <line x1="195" y1="88" x2="545" y2="88" class="stroke-black/10 dark:stroke-white/10" stroke-width="1" />
 
-              <!-- Guías horizontales tenues -->
-              <g class="stroke-black/10 dark:stroke-white/10" stroke-width="1">
-                <line x1="205" y1="74" x2="545" y2="74" />
-                <line x1="205" y1="128" x2="545" y2="128" />
-              </g>
+              <!-- Total comprometido: 13.03B -> x = 195 + 13.03*23.33 = 499 -->
+              <text x="10" y="92" class="text-[14px] font-semibold fill-[#1d1d1f] dark:text-white">Perú y Chile (2025–2026)</text>
+              <line x1="195" y1="88" x2="499" y2="88" class="stroke-[#1344e7]/35 dark:stroke-[#5b8def]/35" stroke-width="2" />
+              <circle cx="499" cy="88" r="8" class="fill-[#1344e7] dark:fill-[#5b8def]" />
+              <text x="486" y="92" text-anchor="end" class="text-[12px] font-bold fill-[#1344e7] dark:fill-[#5b8def]">USD 13.030M</text>
 
-              <!-- Fila 1: Referencia ruta sin desvío (0d) -->
-              <text x="10" y="78" class="text-[13.5px] fill-[#1d1d1f] dark:fill-slate-200">Ruta sin desvío</text>
-              <circle cx="205" cy="74" r="6.5" class="fill-[#6e6e73] dark:fill-slate-400" />
-              <text x="220" y="78" class="text-[12px] font-semibold fill-[#6e6e73] dark:fill-slate-300">0 días extra</text>
-
-              <!-- Fila 2: Desvío Cabo de Buena Esperanza (10-14 días -> x: 375 a 443, punto medio 12d = 409) -->
-              <text x="10" y="132" class="text-[13.5px] font-semibold fill-[#1d1d1f] dark:text-white">Cabo de Buena Esperanza</text>
-              <line x1="375" y1="128" x2="443" y2="128" class="stroke-[#1344e7]/35 dark:stroke-[#5b8def]/40" stroke-width="8" />
-              <circle cx="409" cy="128" r="8" class="fill-[#1344e7] dark:fill-[#5b8def]" />
-              <text x="453" y="132" class="text-[12px] font-bold fill-[#1344e7] dark:fill-[#5b8def]">10–14 días</text>
-
-              <!-- Flecha curva de anotación -->
+              <!-- Flecha curva anotando RIGI y chokepoints operativos -->
               <path
-                d="M 409 138 Q 412 184 365 190"
+                d="M 499 98 Q 495 144 452 150"
                 fill="none"
                 class="stroke-[#1d1d1f] dark:stroke-slate-300"
                 stroke-width="1.3"
               />
-              <circle cx="409" cy="138" r="2.2" class="fill-[#1d1d1f] dark:fill-slate-300" />
-
-              <text x="357" y="190" text-anchor="end" class="text-[12.5px] font-medium fill-[#1d1d1f] dark:fill-white">
-                +USD 1,2–1,8M combustible/viaje
-              </text>
-              <text x="357" y="207" text-anchor="end" class="text-[11px] fill-[#6e6e73] dark:fill-slate-400">
-                (en ventana de USD 13.030M comprometidos y RIGI 30 años)
+              <circle cx="499" cy="98" r="2.2" class="fill-[#1d1d1f] dark:fill-slate-300" />
+              <text x="444" y="152" text-anchor="end" class="text-[12.5px] font-medium fill-[#1d1d1f] dark:fill-white">
+                Marco RIGI: 30 años (&gt; USD 200M) · Desvíos de 10–14 días (+USD 1,2–1,8M/viaje)
               </text>
             </svg>
           </div>
 
-          <!-- Pie editorial y fuente -->
           <div class="mt-4 pt-3 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-[11.5px] text-[#6e6e73] dark:text-slate-400">
             <div class="space-y-0.5">
-              <p>*USD 13.030M netos en Perú y Chile (2025–2026); RIGI: 30 años de estabilidad para proyectos &gt; USD 200M.</p>
+              <p>*Inversión neta comprometida por firmas chinas en Perú y Chile (2025–2026); estabilidad legal, cambiaria y fiscal a 30 años bajo RIGI en proyectos &gt; USD 200M.</p>
               <p>Fuente: <span class="italic">Monitor LatAm–Asia · Open Andes</span></p>
             </div>
             <span class="font-mono-tech text-[10px] tracking-widest uppercase font-bold px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[#1d1d1f] dark:text-slate-200 self-start sm:self-auto">
               OA
             </span>
           </div>
-        </div>
+        </div>        </div>
       </div>
     </section>
 
