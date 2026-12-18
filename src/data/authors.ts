@@ -24,6 +24,10 @@ export const authors: Record<string, Author> = {
     name: 'Joaquín Vigueras',
     bio: 'es Coordinador de Programas en Open Andes. Analista de riesgo político y geofinanciero con foco en mercados emergentes, América Latina y dinámicas BRICS+. Su trabajo traduce señales políticas, regulatorias y macroeconómicas en riesgo cuantificado y evaluación de escenarios para decisiones de inversión y planificación estratégica.',
   },
+  'george-arwa': {
+    name: 'George Arwa',
+    bio: 'es fundador y líder ejecutivo de Shaber Slums Dream Team en Nairobi, Kenia, con experiencia comunitaria en asentamientos informales como Korogocho y Dandora.',
+  },
   'francisco-covarrubias': {
     name: 'Francisco Covarrubias Rojas',
     bio: 'es Líder de Investigación en Open Andes. Cientista político y magíster en Desarrollo y Cooperación Internacional, con foco en seguridad internacional, defensa y crimen organizado transnacional.',
