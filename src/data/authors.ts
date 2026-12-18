@@ -30,10 +30,10 @@ export const authors: Record<string, Author> = {
     bio_zh: "圣马科斯国立大学法学毕业生，现于秘鲁电信私营投资监管机构（OSIPTEL）实习，研究方向为地缘政治、监管法与公共管理。"},
   'joaquin-vigueras': {
     name: 'Joaquín Vigueras',
-    bio: 'es Coordinador de Programas en Open Andes. Analista de riesgo político y geofinanciero con foco en mercados emergentes, América Latina y dinámicas BRICS+. Su trabajo traduce señales políticas, regulatorias y macroeconómicas en riesgo cuantificado y evaluación de escenarios para decisiones de inversión y planificación estratégica.',
+    bio: 'es Coordinador de Operaciones & Estrategia en Open Andes. Analista de riesgo político y geofinanciero con foco en mercados emergentes, América Latina y dinámicas BRICS+. Su trabajo traduce señales políticas, regulatorias y macroeconómicas en riesgo cuantificado y evaluación de escenarios para decisiones de inversión y planificación estratégica.',
   ,
-    bio_en: "is Coordinator of Strategy and Operations at Open Andes and a political and geoeconomic risk analyst focused on emerging markets, Latin America, and BRICS+ dynamics.",
-    bio_zh: "Open Andes 战略与运营协调员，政治与地缘金融风险分析师，聚焦新兴市场、拉丁美洲及金砖国家（BRICS+）动态。"},
+    bio_en: "is Coordinator of Operations & Strategy at Open Andes and a political and geoeconomic risk analyst focused on emerging markets, Latin America, and BRICS+ dynamics.",
+    bio_zh: "Open Andes 运营与战略协调员，政治与地缘金融风险分析师，聚焦新兴市场、拉丁美洲及金砖国家（BRICS+）动态。"},
   'george-arwa': {
     name: 'George Arwa',
     bio: 'es fundador y líder ejecutivo de Shaber Slums Dream Team en Nairobi, Kenia, con experiencia comunitaria en asentamientos informales como Korogocho y Dandora.',
