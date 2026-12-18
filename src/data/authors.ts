@@ -113,7 +113,9 @@ export const authors: Record<string, Author> = {
     name: "Anastasia Sokunina",
     slug: "anastasia-sokunina",
     role: "Curadora de contenidos y de arte",
-    bio: 'es curadora de contenidos y de arte. Es colaboradora en Open Andes.'
+    bio: 'es curadora de contenidos y de arte. Es colaboradora en Open Andes.',
+    bio_en: "is a content and art curator. She is a contributor at Open Andes.",
+    bio_zh: "是内容与艺术策展人，Open Andes 合作撰稿人。"
   },
 
 };
