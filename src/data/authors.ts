@@ -109,4 +109,11 @@ export const authors: Record<string, Author> = {
     name: 'María José Aguilar',
     bio: 'es Licenciada en Relaciones Internacionales con especialización en Técnicas de Comercio Internacional por la Universidad de El Salvador y diplomado en Derecho Migratorio. Cuenta con experiencia en operaciones de importación y exportación, logística y gestión de proyectos en El Salvador.',
   },
+  "anastasia-sokunina": {
+    name: "Anastasia Sokunina",
+    slug: "anastasia-sokunina",
+    role: "Curadora de contenidos y de arte",
+    bio: "Anastasia Sokunina es curadora de contenidos y de arte. Es colaboradora en Open Andes."
+  },
+
 };
