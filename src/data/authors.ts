@@ -13,19 +13,27 @@ export const authors: Record<string, Author> = {
   'bernardo-munoz-aguilar': {
     name: 'Bernardo Muñoz Aguilar',
     bio: 'es Doctor en Antropología de la Universidad de Tübingen, Alemania. Es director de 2050 Lab Chile, Desarrollo Sostenible & Territorio.',
-  },
+  ,
+    bio_en: "holds a PhD in Anthropology from the University of Tübingen, Germany, and is director of 2050 Lab Chile, Sustainable Development & Territory.",
+    bio_zh: "德国图宾根大学人类学博士，2050 Lab Chile（可持续发展与领土）主任。"},
   'nicolas-pinzon': {
     name: 'Nicolás H. Pinzón',
     bio: 'es Senior Manager en Strategy& y Strategic Advisor en 2050 Futures Lab. Graduado del London School of Economics (LSE), con formación en estudios asiáticos en City University of Hong Kong y experiencia internacional en Europa, Asia y América Latina. Su trabajo analiza la economía política de los minerales críticos y las cadenas de procesamiento en el Sudeste Asiático. Es colaborador de Open Andes.',
-  },
+  ,
+    bio_en: "is a Senior Manager at Strategy& and Strategic Advisor at 2050 Futures Lab, researching the political economy of critical minerals and processing chains in Southeast Asia. He is a collaborator of Open Andes.",
+    bio_zh: "Strategy& 高级经理、2050 Futures Lab 战略顾问，研究东南亚关键矿产与加工链的政治经济学，为 Open Andes 合作者。"},
   'renzo-juipa': {
     name: 'Renzo Aldair Juipa Peña',
     bio: 'es egresado de Derecho en la Universidad Nacional Mayor de San Marcos. Actualmente realiza prácticas en el Organismo supervisor de la inversión privada en Telecomunicaciones (OSIPTEL). Sus intereses de investigación se centran en la geopolítica, el Derecho regulatorio y la Gestión Pública.',
-  },
+  ,
+    bio_en: "is a Law graduate from the National University of San Marcos and an intern at OSIPTEL. His research interests focus on geopolitics, regulatory law, and public management.",
+    bio_zh: "圣马科斯国立大学法学毕业生，现于秘鲁电信私营投资监管机构（OSIPTEL）实习，研究方向为地缘政治、监管法与公共管理。"},
   'joaquin-vigueras': {
     name: 'Joaquín Vigueras',
     bio: 'es Coordinador de Programas en Open Andes. Analista de riesgo político y geofinanciero con foco en mercados emergentes, América Latina y dinámicas BRICS+. Su trabajo traduce señales políticas, regulatorias y macroeconómicas en riesgo cuantificado y evaluación de escenarios para decisiones de inversión y planificación estratégica.',
-  },
+  ,
+    bio_en: "is Coordinator of Strategy and Operations at Open Andes and a political and geoeconomic risk analyst focused on emerging markets, Latin America, and BRICS+ dynamics.",
+    bio_zh: "Open Andes 战略与运营协调员，政治与地缘金融风险分析师，聚焦新兴市场、拉丁美洲及金砖国家（BRICS+）动态。"},
   'george-arwa': {
     name: 'George Arwa',
     bio: 'es fundador y líder ejecutivo de Shaber Slums Dream Team en Nairobi, Kenia, con experiencia comunitaria en asentamientos informales como Korogocho y Dandora.',
@@ -39,7 +47,9 @@ export const authors: Record<string, Author> = {
   'jimena-valenzuela': {
     name: 'Jimena Valenzuela G.',
     bio: 'es Líder de Investigación en Open Andes. Cientista política especializada en Relaciones Internacionales y Asuntos Estratégicos, con experiencia en el Ministerio de Relaciones Exteriores de Chile y en entornos académicos. Su trabajo se centra en seguridad internacional, negociaciones multilaterales y planificación estratégica de largo plazo.',
-  },
+  ,
+    bio_en: "is Research Leader at Open Andes. A political scientist specializing in International Relations and Strategic Affairs, her work centers on international security, multilateral negotiations, and long-term strategic planning.",
+    bio_zh: "Open Andes 研究负责人，专注于国际关系与战略事务的政治学者，研究国际安全、多边谈判与长期战略规划。"},
   'mauricio-bravo-melendez': {
     name: 'Mauricio Aaron Bravo Melendez',
     bio: 'es politólogo por la Universidad Antonio Ruiz de Montoya (Perú). Miembro del Policy Team de YOUNGO, el constituency oficial de juventud ante la UNFCCC, donde co-diseña documentos de política y materiales técnicos para los procesos de negociación climática. Su trabajo se centra en gobernanza climática, financiamiento climático y participación juvenil en espacios multilaterales.',
@@ -59,13 +69,15 @@ export const authors: Record<string, Author> = {
   'danna-mena': {
     name: 'Danna Mena',
     bio: 'es magíster en Derecho Constitucional y Derechos Humanos, con formación como abogada e internacionalista. Desde 2019 representa a colectivos en foros nacionales e internacionales, con trayectoria de colaboración junto a organizaciones como USAID, FMCN y Sureste Sostenible. Su trabajo analiza la justicia climática, los derechos humanos y la geopolítica. Es cofundadora de Hackers por Nuestro Futuro A.C. y actualmente es investigadora asociada en Open Andes.',
-  },
+  ,
+    bio_en: "is a researcher in Mesa C at Open Andes and co-host of the Open Andes podcast, focusing on regional political economy and foresight.",
+    bio_zh: "Open Andes Mesa C 研究员及播客联合主持人，关注区域政治经济学与前瞻研究。"},
 
   'lautaro-pittier': {
     name: 'Lautaro Ezequiel Pittier',
     bio: 'es Abogado. Profesor Adjunto de Derechos Humanos y Derecho Constitucional en la Universidad Nacional de Lomas de Zamora (UNLZ) y Director de Asuntos Jurídicos de su Facultad de Derecho. Director del Instituto de Derechos Humanos del Colegio de Abogados de Lomas de Zamora. Docente también en la UAI y en la ECAE. Ex relator del fuero Contencioso Administrativo Federal de la Ciudad Autónoma de Buenos Aires.',
-    bio_en: "is a Social Worker and candidate for Master's degrees in Security, Defense and International Relations (ANEPE) and in Prevention, Urban Security and Criminal Policy (UAH), with diplomas in Organized Crime Investigation, Criminology and Criminal Behavior Analysis. She has served at the Undersecretariat for Crime Prevention and municipal public security offices (Iquique, Peñalolén, Alto Hospicio), specializing in territorial analysis, neighborhood intelligence and crisis management. At Open Andes she researches transnational organized crime, border security and prevention policy.",
-    bio_zh: "社会工作者，拥有 ANEPE 安全、防务与国际关系硕士及 UAH 预防、城市安全与刑事政策硕士候选资格，并获有组织犯罪调查、犯罪学与犯罪行为分析文凭。曾任职于预防犯罪副秘书处及伊基克、佩尼亚洛连、阿尔托奥斯皮西奥等市政公共安全机构，专注领土分析、社区情报与危机管理；在 Open Andes 研究跨国犯罪、边境安全与预防政策。",
+    bio_en: "is a researcher at Open Andes (Mesa C) focusing on territorial dynamics, investments, and regional political economy.",
+    bio_zh: "Open Andes（Mesa C）研究员，关注领土动态、投资与区域政治经济学。",
   },
   'nahuel-bento': {
     name: 'Nahuel Agustín Bento',
@@ -82,7 +94,9 @@ export const authors: Record<string, Author> = {
   'alvaro-recabal-cervantes': {
     name: 'Álvaro E. Recabal Cervantes',
     bio: 'es Investigador Senior en Open Andes. Oficial de artillería en retiro del Ejército de Chile con más de dos décadas de experiencia en planificación estratégica, gestión operativa y misiones internacionales EUFOR, además de magíster en Ciencia Política por la Universidad de Chile y en Liderazgo y Gestión de Organizaciones por la Universidad de Tarapacá. Su trabajo aborda la geopolítica de los corredores logísticos, la estrategia militar y las dinámicas de poder.',
-  },
+  ,
+    bio_en: "is a researcher and collaborator at Open Andes focusing on territorial governance, infrastructure, and regional political economy.",
+    bio_zh: "Open Andes 研究员与合作者，关注领土治理、基础设施与区域政治经济学。"},
   'micaela-rios': {
     name: 'Micaela Ríos',
     bio: 'es estudiante de Relaciones Internacionales en la Universidad Empresarial Siglo 21 (Córdoba, Argentina).',
