@@ -1,6 +1,8 @@
 export interface Author {
   name: string;
   bio: string;
+  bio_en?: string;
+  bio_zh?: string;
 }
 
 export const authors: Record<string, Author> = {
@@ -60,6 +62,8 @@ export const authors: Record<string, Author> = {
   'lautaro-pittier': {
     name: 'Lautaro Ezequiel Pittier',
     bio: 'es Abogado. Profesor Adjunto de Derechos Humanos y Derecho Constitucional en la Universidad Nacional de Lomas de Zamora (UNLZ) y Director de Asuntos Jurídicos de su Facultad de Derecho. Director del Instituto de Derechos Humanos del Colegio de Abogados de Lomas de Zamora. Docente también en la UAI y en la ECAE. Ex relator del fuero Contencioso Administrativo Federal de la Ciudad Autónoma de Buenos Aires.',
+    bio_en: "is a Social Worker and candidate for Master's degrees in Security, Defense and International Relations (ANEPE) and in Prevention, Urban Security and Criminal Policy (UAH), with diplomas in Organized Crime Investigation, Criminology and Criminal Behavior Analysis. She has served at the Undersecretariat for Crime Prevention and municipal public security offices (Iquique, Peñalolén, Alto Hospicio), specializing in territorial analysis, neighborhood intelligence and crisis management. At Open Andes she researches transnational organized crime, border security and prevention policy.",
+    bio_zh: "社会工作者，拥有 ANEPE 安全、防务与国际关系硕士及 UAH 预防、城市安全与刑事政策硕士候选资格，并获有组织犯罪调查、犯罪学与犯罪行为分析文凭。曾任职于预防犯罪副秘书处及伊基克、佩尼亚洛连、阿尔托奥斯皮西奥等市政公共安全机构，专注领土分析、社区情报与危机管理；在 Open Andes 研究跨国犯罪、边境安全与预防政策。",
   },
   'nahuel-bento': {
     name: 'Nahuel Agustín Bento',

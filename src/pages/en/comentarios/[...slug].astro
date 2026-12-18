@@ -54,7 +54,7 @@ const metadata = {
           </h1>
           <div class="flex items-center gap-4 mt-4 text-sm text-[#4b5563]">
             {post.frontmatter?.author && (
-              <span class="font-medium uppercase tracking-wide">Por {post.frontmatter.author}</span>
+              <span class="font-medium uppercase tracking-wide">By {post.frontmatter.author}</span>
             )}
             {post.frontmatter?.pubDate && (
               <time>
@@ -102,7 +102,7 @@ const metadata = {
             {authorDatas.map((author) => (
               <p class="font-fraunces text-[#111827] dark:text-[#f3f4f6]">
                 <strong>{author.name}</strong>{' '}
-                <em>{author.bio}</em>
+                <em>{author.bio_en ?? author.bio}</em>
               </p>
             ))}
           </div>
@@ -121,10 +121,10 @@ const metadata = {
 
         <div class="mt-10 p-5 rounded-lg border border-[#e5e7eb] dark:border-[#2a2a2a] bg-[#ffffff] dark:bg-white/5">
           <p class="font-mono-tech font-bold text-xs uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def] mb-2">
-            Nota editorial
+            Editorial note
           </p>
           <p class="text-sm text-[#4b5563] dark:text-[#4b5563] leading-relaxed">
-            Este trabajo representa exclusivamente las opiniones del autor o autores. Open Andes es un think tank y editorial independiente, y no adopta posturas institucionales sobre asuntos de política pública.
+            This work represents solely the views of the author or authors. Open Andes is an independent think tank and publisher, and does not take institutional positions on public policy matters.
           </p>
         </div>
 
