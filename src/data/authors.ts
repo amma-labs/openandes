@@ -29,6 +29,8 @@ export const authors: Record<string, Author> = {
   'george-arwa': {
     name: 'George Arwa',
     bio: 'es fundador y líder ejecutivo de Shaber Slums Dream Team en Nairobi, Kenia, con experiencia comunitaria en asentamientos informales como Korogocho y Dandora.',
+    bio_en: 'is founder and executive director of Shaber Slums Dream Team in Nairobi, Kenya, with community experience in informal settlements including Korogocho and Dandora.',
+    bio_zh: '肯尼亚内罗毕 Shaber Slums Dream Team 创始人兼执行主任，在科罗戈乔（Korogocho）和丹多拉（Dandora）等非正规聚居区拥有社区工作经验。',
   },
   'francisco-covarrubias': {
     name: 'Francisco Covarrubias Rojas',
