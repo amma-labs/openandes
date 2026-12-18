@@ -101,7 +101,7 @@ const metadata = {
         </div>
 
         {authorDatas.length > 0 && (
-          <div class="mt-12 pt-8 border-t border-[#e5e7eb] dark:border-[#2a2a2a] space-y-4">
+          <div data-author-bio class="not-prose mt-12 mb-10 text-base leading-relaxed space-y-4">
             {authorDatas.map((author) => (
               <p class="font-fraunces text-[#111827] dark:text-[#f3f4f6]">
                 <strong>{author.name}</strong>{" "}
@@ -145,4 +145,22 @@ const metadata = {
 
     </div>
   </div>
+<script>
+function moveBio() {
+  const headings = document.querySelectorAll("h2, h3");
+  let notesHeading = null;
+  for (const h of headings) {
+    const text = h.textContent?.trim().toLowerCase();
+    if (text === "notas" || text === "notes" || text === "注释") {
+      notesHeading = h;
+      break;
+    }
+  }
+  if (!notesHeading) return;
+  const authorBio = document.querySelector("[data-author-bio]");
+  if (!authorBio) return;
+  notesHeading.parentNode.insertBefore(authorBio, notesHeading);
+}
+document.addEventListener("astro:page-load", moveBio);
+</script>
 </Layout>
