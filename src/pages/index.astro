@@ -72,12 +72,12 @@ miradas.sort((a: any, b: any) => {
   return dateB - dateA;
 });
 
-// Excepción: TSMC ocupa el hero principal (mainPost)
-const tsmcHeroPost = miradas.find((m: any) => m.slug === 'tsmc-guerra-semiconductores') || null;
+// Excepción: Nairobi (George Arwa) ocupa el hero principal (mainPost)
+const tsmcHeroPost = miradas.find((m: any) => m.slug === 'capital-humano-nairobi-parte-1') || null;
 const mainPost = tsmcHeroPost || visiblePosts[0] || null;
 
-// Destacado en sección Comentarios (excluyendo TSMC si ya está en mainPost)
-const featuredComentario = miradas.find((m: any) => m.slug !== 'tsmc-guerra-semiconductores') || miradas[0];
+// Destacado en sección Comentarios (excluyendo el hero si ya está en mainPost)
+const featuredComentario = miradas.find((m: any) => m.slug !== 'capital-humano-nairobi-parte-1') || miradas[0];
 
 // Importar reportes para el hero
 const reports = (await getCollection('reports', ({ data }) => !data.draft && data.lang === locale))
