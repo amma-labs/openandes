@@ -45,7 +45,11 @@ export default defineConfig({
     },
   },
 
-  adapter: vercel(), // Adaptador de Vercel para despliegue
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true,
+    },
+  }), // Adaptador de Vercel para despliegue
 
   // Prefetch links as they enter the viewport for snappier navigations
   // (works together with <ClientRouter />, which enables prefetch by default).
