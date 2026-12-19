@@ -41,7 +41,7 @@ const media = {
         </h1>
         <div class="flex flex-wrap gap-4 pt-2">
           <a
-            href="/en/advisory"
+            href="#brief"
             class="px-7 py-3.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-neutral-200 transition"
           >
             Book a briefing
@@ -62,9 +62,15 @@ const media = {
       <div class="lg:col-span-5 space-y-4">
         <h3 class="text-3xl sm:text-4xl font-bold tracking-tight">Asset diagnostics.</h3>
         <p class="text-neutral-600 text-lg">Pre-CAPEX, M&A, and corridor entry assessment.</p>
-        <a href="/monitor" class="inline-block text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
-          Read the Monitor →
-        </a>
+        <details class="group pt-2 border-t border-neutral-200">
+          <summary class="list-none cursor-pointer text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
+            View scope →
+          </summary>
+          <div class="mt-3 space-y-3 text-sm text-neutral-700">
+            <p>Deliverable: executive memo, permitting matrix, and break points (2–3 weeks).</p>
+            <a href="#brief" class="inline-block font-semibold underline underline-offset-4">Request brief →</a>
+          </div>
+        </details>
       </div>
       <div class="lg:col-span-7 aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden">
         <video src="/videos/wwd003.mp4" class="w-full h-full object-cover rounded-2xl" autoplay muted loop playsinline preload="metadata" aria-label="Asset diagnostics"></video>
@@ -72,9 +78,15 @@ const media = {
       <div class="lg:col-span-5 order-1 lg:order-2 space-y-4">
         <h3 class="text-3xl sm:text-4xl font-bold tracking-tight">Retainer under NDA.</h3>
         <p class="text-neutral-600 text-lg">Ongoing tracking of permitting, routes, and territorial friction.</p>
-        <a href="/en/advisory" class="inline-block text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
-          Scope a mandate →
-        </a>
+        <details class="group pt-2 border-t border-neutral-200">
+          <summary class="list-none cursor-pointer text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
+            View format →
+          </summary>
+          <div class="mt-3 space-y-3 text-sm text-neutral-700">
+            <p>Deliverable: closed channel, biweekly notes, and live incident response.</p>
+            <a href="#brief" class="inline-block font-semibold underline underline-offset-4">Request brief →</a>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -82,9 +94,15 @@ const media = {
       <div class="lg:col-span-5 space-y-4">
         <h3 class="text-3xl sm:text-4xl font-bold tracking-tight">Board readout.</h3>
         <p class="text-neutral-600 text-lg">Direct briefing for boards, off-takers, or executive committees.</p>
-        <a href="/en/advisory" class="inline-block text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
-          Request assessment →
-        </a>
+        <details class="group pt-2 border-t border-neutral-200">
+          <summary class="list-none cursor-pointer text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
+            Book readout →
+          </summary>
+          <div class="mt-3 space-y-3 text-sm text-neutral-700">
+            <p>Deliverable: 60–90 min session with Q&A and decision summary for minutes.</p>
+            <a href="#brief" class="inline-block font-semibold underline underline-offset-4">Request brief →</a>
+          </div>
+        </details>
       </div>
       <div class="lg:col-span-7 aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden">
         <video src="/videos/wwd002.mp4" class="w-full h-full object-cover rounded-2xl" autoplay muted loop playsinline preload="metadata" aria-label="Retainer under NDA"></video>
@@ -92,7 +110,7 @@ const media = {
     </div>
   </section>
 
-  <section class="relative bg-neutral-900 text-black py-24 px-6 overflow-hidden">
+  <section id="brief" class="relative bg-neutral-900 text-black py-24 px-6 overflow-hidden">
     <img
       src={media.bannerImg}
       alt="Boardroom intelligence"
@@ -104,7 +122,7 @@ const media = {
         <h3 class="text-2xl font-bold tracking-tight">Need a regional brief?</h3>
         <p class="text-base text-neutral-600">Jurisdiction, asset class, decision window.</p>
         <a
-          href="/en/advisory"
+          href="#brief"
           class="inline-block px-6 py-2.5 rounded-full border border-black text-black text-sm font-semibold hover:bg-black hover:text-white transition"
         >
           Contact us
@@ -120,7 +138,7 @@ const media = {
       </h2>
       <div>
         <a
-          href="/en/advisory"
+          href="#brief"
           class="inline-block px-8 py-4 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition"
         >
           Book a briefing
@@ -225,7 +243,7 @@ const media = {
         #tomorrowing
       </p>
       <a
-        href="/en/advisory"
+        href="#brief"
         class="px-7 py-3.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-neutral-200 transition"
       >
         Start a conversation
