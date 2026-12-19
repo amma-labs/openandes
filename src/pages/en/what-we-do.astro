@@ -60,45 +60,89 @@ const media = {
   <section class="bg-white text-black py-20 md:py-24 px-6">
     <div class="max-w-7xl mx-auto">
       <div class="max-w-2xl mb-12">
-        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Methodology.</h2>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Who we are.</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-        <article class="group">
-          <div class="aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden mb-4">
-            <img src={media.card1} alt="01 Field" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+        <!-- 01 -->
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
+              <img src={media.card1} alt="Asset and transactional intelligence" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+                <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">01</p>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">Asset & transactional intelligence.</h3>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">01 · TRANSACTIONAL INTELLIGENCE</p>
+              <h3 class="text-2xl font-bold mb-3">Asset intelligence</h3>
+              <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+                We translate geopolitics and chokepoints into CAPEX, M&A, permitting, and corridor due diligence (port-to-farm / mine-to-port) across Southern Cone and Brazilian ports, critical minerals, and fertilizers.
+              </p>
+            </div>
           </div>
-          <p class="text-xs font-bold tracking-widest text-neutral-400">01</p>
-          <h3 class="text-2xl font-bold">Field</h3>
-          <p class="text-base text-neutral-600 mt-1">Signal before press.</p>
-        </article>
+        </div>
 
-        <article class="group">
-          <div class="aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden mb-4">
-            <img src={media.card2} alt="02 Lens" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+        <!-- 02 -->
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
+              <img src={media.card2} alt="Hard-traceability compound risk" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+                <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">02</p>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">Compound risk with hard traceability.</h3>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">02 · PRIMARY EVIDENCE</p>
+              <h3 class="text-2xl font-bold mb-3">Traceable risk</h3>
+              <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+                We cross-check infrastructure, ownership, and regulatory/environmental frameworks against primary sources (customs, UN Comtrade, IFA, Cochilco/Minem, filings) with peer validation.
+              </p>
+            </div>
           </div>
-          <p class="text-xs font-bold tracking-widest text-neutral-400">02</p>
-          <h3 class="text-2xl font-bold">Lens</h3>
-          <p class="text-base text-neutral-600 mt-1">Assets and corridors.</p>
-        </article>
+        </div>
 
-        <article class="group">
-          <div class="aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden mb-4">
-            <img src={media.card3} alt="03 2035+" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+        <!-- 03 -->
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
+              <img src={media.card3} alt="B2B confidentiality" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+                <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">03</p>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">Compartmentalized B2B confidentiality.</h3>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">03 · PRIVATE ARCHITECTURE</p>
+              <h3 class="text-2xl font-bold mb-3">B2B confidentiality</h3>
+              <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+                We separate compartmentalized inputs from private B2B delivery (LatAm-Asia Monitor) and institutional output (Strategic Review, NDA, Executive Take), protecting theses and off-takers.
+              </p>
+            </div>
           </div>
-          <p class="text-xs font-bold tracking-widest text-neutral-400">03</p>
-          <h3 class="text-2xl font-bold">2035+</h3>
-          <p class="text-base text-neutral-600 mt-1">Weighted scenarios.</p>
-        </article>
+        </div>
 
-        <article class="group">
-          <div class="aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden mb-4">
-            <img src={media.card4} alt="04 Memo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+        <!-- 04 -->
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
+              <img src={media.card4} alt="Decision horizon and falsifiability" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+                <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">04</p>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">Decision horizon & falsifiability.</h3>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">04 · INVESTMENT COMMITTEE</p>
+              <h3 class="text-2xl font-bold mb-3">Decision horizon</h3>
+              <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+                We combine power asymmetry, material inertia, and explicit falsification triggers so investment committees can price exposure and trade-offs before capital commits.
+              </p>
+            </div>
           </div>
-          <p class="text-xs font-bold tracking-widest text-neutral-400">04</p>
-          <h3 class="text-2xl font-bold">Memo</h3>
-          <p class="text-base text-neutral-600 mt-1">Board-ready call.</p>
-        </article>
+        </div>
       </div>
     </div>
   </section>
