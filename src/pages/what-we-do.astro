@@ -1,443 +1,204 @@
 ---
-// src/pages/what-we-do.astro
 import Layout from '~/layouts/PageLayout.astro';
-import { getLangFromUrl } from '~/i18n/ui';
-
-const rawLang = getLangFromUrl(Astro);
-const lang: 'es' | 'en' | 'zh' =
-  rawLang === 'en' || rawLang === 'zh' ? rawLang : 'es';
-
-const allData = import.meta.glob('~/data/what-we-do/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, any>;
-
-const fallbackData = {
-  es: {
-    metaTitle: 'Qué hacemos | Open Andes',
-    metaDescription:
-      'El mañana ya empezó. Inteligencia geopolítica, comercial, tecnológica y territorial para decidir antes que el mercado.',
-    heroKicker: 'El mañana ya empezó',
-    heroTitle: 'Cuando el tablero cambia, llegar tarde tiene un costo.',
-    heroDesc:
-      'Tus estados financieros muestran dónde estuviste; nosotros leemos qué se está moviendo en geopolítica, comercio, puertos, tecnología y territorios para que no reacciones a ciegas.',
-    ctaPrimary: 'Ver asesorías y consultorías',
-    ctaSecondary: 'Nuestra metodología',
-    cardsTitle: 'Lo que pasa afuera entra directo a tu operación.',
-    cardsDesc: 'Donde un movimiento externo cambia el costo o el ritmo del negocio.',
-    cards: [
-      {
-        title: 'Márgenes bajo presión',
-        desc: 'Un cambio normativo, un arancel o un salto en costos clave te come el margen sin que el presupuesto lo haya visto venir.',
-        alt: 'Fruta de exportación desde Chile',
-      },
-      {
-        title: 'Carga y rutas que se trancan',
-        desc: 'Puertos saturados, desvíos o cuellos de botella en corredores críticos frenan entregas, encarecen fletes y tensionan a toda la cadena.',
-        alt: 'Terminal de contenedores en el Puerto de Rotterdam',
-      },
-      {
-        title: 'Capital expuesto en terreno',
-        desc: 'Entrar a un mercado, expandir una operación o sostener un activo choca con fricciones políticas, sociales o regulatorias que no salen en un Excel.',
-        alt: 'Encuentro de líderes globales y correlación de poder',
-      },
-      {
-        title: 'Decisiones a contrarreloj',
-        desc: 'Cuando las grandes potencias y foros regionales redefinen reglas, enterarse por la prensa es llegar tarde a ajustar estrategia.',
-        alt: 'Terminal de contenedores APM y movimiento portuario',
-      },
-    ],
-    blocks: [
-      {
-        title: 'Monitores, investigación y prospectiva',
-        desc: 'Seguimiento continuo, lectura de entorno y escenarios de mediano y largo plazo sobre comercio, rutas, tecnología y tensiones en el Pacífico y las Américas.',
-        cta: 'Ver cómo trabajamos',
-        alt: 'Visualización de escenarios, datos y prospectiva',
-      },
-      {
-        title: 'Asesorías y Consultorías',
-        desc: 'Trabajo directo y confidencial para empresas, políticas públicas y escenarios políticos: riesgo territorial, inversión, expansión o lectura estratégica bajo reserva.',
-        cta: 'Explorar asesorías y consultorías',
-        alt: 'Dinámica financiera y comercial entre divisas y mercados',
-      },
-    ],
-    manifestoTitle: 'Dejar la geopolítica y el riesgo territorial para después sale caro.',
-    manifestoCta: 'Hablar con Open Andes',
-    objectionTitle: '¿Nunca has llevado el riesgo geopolítico y territorial a la mesa de decisión?',
-    objectionDesc:
-      'No necesitas un tratado académico. Te entregamos lectura directa, prospectiva aplicada y criterio listo para discutir.',
-    objectionCta: 'Ver metodología',
-    objectionAlt: 'Análisis aplicado y lectura técnica de escenarios',
-    closingLine: 'El mañana ya empezó.',
-    closingCta: 'Escribir a contacto@openandes.org',
-  },
-  en: {
-    metaTitle: 'What We Do | Open Andes',
-    metaDescription:
-      'Tomorrow has already started. Geopolitical, trade, tech, and territorial intelligence to decide ahead of the market.',
-    heroKicker: 'Tomorrow has already started',
-    heroTitle: 'When the board shifts, arriving late carries a cost.',
-    heroDesc:
-      'Financial statements show where you have been; we track what is moving across geopolitics, trade, ports, technology, and territories so you do not react blind.',
-    ctaPrimary: 'See advisory & consulting',
-    ctaSecondary: 'Our methodology',
-    cardsTitle: 'What happens outside reaches your operation directly.',
-    cardsDesc: 'Where an external shift changes the cost or pace of business.',
-    cards: [
-      {
-        title: 'Margins under pressure',
-        desc: 'A regulatory shift, tariff, or jump in key inputs erodes margin before the budget ever saw it coming.',
-        alt: 'Export fruit from Chile',
-      },
-      {
-        title: 'Cargo and routes that stall',
-        desc: 'Congested ports, detours, or bottlenecks along key corridors slow deliveries, push up freight, and strain the chain.',
-        alt: 'Container terminal at the Port of Rotterdam',
-      },
-      {
-        title: 'Capital exposed on the ground',
-        desc: 'Entering a market, expanding an operation, or holding an asset runs into political, social, or regulatory friction that never shows up in a spreadsheet.',
-        alt: 'Global leaders and power dynamics',
-      },
-      {
-        title: 'Decisions against the clock',
-        desc: 'When major powers and regional forums rewrite the rules, catching it in the press means adjusting strategy too late.',
-        alt: 'APM container terminal and port logistics',
-      },
-    ],
-    blocks: [
-      {
-        title: 'Monitors, research & foresight',
-        desc: 'Ongoing tracking, environment reading, and medium- and long-term scenarios across trade, routes, technology, and tensions in the Pacific and the Americas.',
-        cta: 'See methodology',
-        alt: 'Scenario modeling, data, and foresight visual',
-      },
-      {
-        title: 'Advisory & Consulting',
-        desc: 'Direct, confidential work across business, public policy, and political scenarios: territorial risk, investment, expansion, or discreet strategic reading.',
-        cta: 'Explore advisory & consulting',
-        alt: 'Currency and market dynamics',
-      },
-    ],
-    manifestoTitle: 'Putting geopolitics and territorial risk off until later gets expensive.',
-    manifestoCta: 'Talk to Open Andes',
-    objectionTitle: 'Never brought geopolitical and territorial risk to the decision table?',
-    objectionDesc:
-      'You do not need an academic treatise. You get direct reading, applied foresight, and judgment ready for the room.',
-    objectionCta: 'Our methodology',
-    objectionAlt: 'Applied analysis and technical scenario reading',
-    closingLine: 'Tomorrow has already started.',
-    closingCta: 'Email contacto@openandes.org',
-  },
-  zh: {
-    metaTitle: '业务范围 | Open Andes',
-    metaDescription:
-      '明天已经开始。助你在市场变化前抢先决策的地缘、贸易、科技与属地情报。',
-    heroKicker: '明天已经开始',
-    heroTitle: '牌局一变，晚一步决策就会付出代价。',
-    heroDesc:
-      '财务报表反映的是过去；我们追踪地缘政治、贸易、港口、科技与属地动态，让你在决策时不至于盲目应对。',
-    ctaPrimary: '了解咨询与顾问服务',
-    ctaSecondary: '我们的方法论',
-    cardsTitle: '外部的动向，会直接传导到你的业务一线。',
-    cardsDesc: '当外部变化改变业务成本或节奏时。',
-    cards: [
-      {
-        title: '利润率承压',
-        desc: '监管变动、关税调整或关键成本跳升，往往在预算察觉之前就已吞噬利润。',
-        alt: '智利出口水果',
-      },
-      {
-        title: '货运与航线卡点',
-        desc: '港口拥堵、绕行或关键通道受阻，会拖慢交付、推高运费并拉紧整条链条。',
-        alt: '鹿特丹港集装箱码头',
-      },
-      {
-        title: '属地资本暴露',
-        desc: '进入新市场、扩大业务或守住资产时，常会遇到电子表格里看不见的政治、社会或审批摩擦。',
-        alt: '全球大国博弈与力量格局',
-      },
-      {
-        title: '与时间赛跑的决策',
-        desc: '当大国与区域机制重新改写规则时，等新闻报道出来再调整策略往往已经晚了。',
-        alt: 'APM 集装箱码头与港口物流',
-      },
-    ],
-    blocks: [
-      {
-        title: '持续监测、研究与前瞻',
-        desc: '围绕太平洋与美洲的贸易、航线、科技与局势提供持续追踪、环境研判及中长期情景分析。',
-        cta: '查看方法论',
-        alt: '情景推演、数据与前瞻视觉',
-      },
-      {
-        title: '咨询与顾问服务',
-        desc: '面向企业、公共政策与政治情景提供直接、保密的支持：属地风险、投资、扩张或审慎战略研判。',
-        cta: '了解咨询与顾问服务',
-        alt: '汇率与市场动态',
-      },
-    ],
-    manifestoTitle: '把地缘与属地风险往后拖，代价往往很高。',
-    manifestoCta: '联系 Open Andes',
-    objectionTitle: '还没有把地缘与属地风险带进决策会？',
-    objectionDesc:
-      '你不需要冗长的学术长文。我们给你的是贴近业务、结合前瞻、拿得出手的判断。',
-    objectionCta: '我们的方法论',
-    objectionAlt: '实务分析与场景研判',
-    closingLine: '明天已经开始。',
-    closingCta: '发送邮件至 contacto@openandes.org',
-  },
-};
-
-const data = allData[`/src/data/what-we-do/${lang}.json`] ?? fallbackData[lang];
 
 const metadata = {
-  title: data.metaTitle,
-  description: data.metaDescription,
+  title: 'What We Do — Open Andes',
 };
 
-const images = {
-  agro: '/images/posts/Conoce-principales-frutas-Chile-exporta-mundo1.webp',
-  rotterdam: '/images/posts/rotterdam.webp',
-  summitPower: '/images/posts/trump-putin-xi.webp',
-  apmTerminal: '/images/posts/apm-container-terminal.webp',
-  foresight: '/images/posts/pexels-googledeepmind-17483869.webp',
-  markets: '/images/posts/yuan-dollar.webp',
-  appliedAnalysis: '/images/posts/pexels-thisisengineering-3862379.webp',
+const media = {
+  heroVideo: '/media/hero-corridor.mp4',
+  heroPoster: '/media/hero-corridor.webp',
+  card1: '/media/card-monitor.webp',
+  card2: '/media/card-briefings.webp',
+  card3: '/media/card-risk.webp',
+  card4: '/media/card-data.webp',
+  split1Video: '/media/split-monitor.mp4',
+  split1Poster: '/media/split-monitor.webp',
+  split2Img: '/media/split-advisory.webp',
+  split3Img: '/media/split-risk.webp',
+  bannerImg: '/media/banner-board.webp',
 };
-
-const heroMosaic = [
-  { src: '/images/posts/pexels-googledeepmind-25630340.webp', alt: 'Escenarios y prospectiva visual' },
-  { src: '/images/posts/pexels-shvetsa-5324968.webp', alt: 'Análisis de entorno y toma de decisiones' },
-  { src: '/images/posts/pexels-thales13-39334005.webp', alt: 'Dinámica territorial y de entorno' },
-  { src: '/images/posts/thumbs_b_c_6697a63728fd82ff910517b6c9dc2653.webp', alt: 'Encuentro multilateral y agenda global' },
-];
-
-const fourCards = [
-  { ...data.cards[0], image: images.agro },
-  { ...data.cards[1], image: images.rotterdam },
-  { ...data.cards[2], image: images.summitPower },
-  { ...data.cards[3], image: images.apmTerminal },
-];
-
-const prefix = lang === 'es' ? '' : `/${lang}`;
-const methodologyHref = `${prefix}/methodology`;
-const advisoryHref = `${prefix}/advisory`;
-
-const alternateBlocks = [
-  {
-    ...data.blocks[0],
-    href: methodologyHref,
-    image: images.foresight,
-    imgRight: true,
-  },
-  {
-    ...data.blocks[1],
-    href: advisoryHref,
-    image: images.markets,
-    imgRight: false,
-  },
-];
-
-const objectionImage = images.appliedAnalysis;
-
-const mailtoHref =
-  lang === 'en'
-    ? 'mailto:contacto@openandes.org?subject=Open%20Andes%20Conversation'
-    : lang === 'zh'
-      ? 'mailto:contacto@openandes.org?subject=%E4%B8%8E%20Open%20Andes%20%E4%BA%A4%E6%B5%81'
-      : 'mailto:contacto@openandes.org?subject=Conversaci%C3%B3n%20con%20Open%20Andes';
 ---
 
 <Layout metadata={metadata}>
-  <div class="bg-white text-slate-950">
-    <!-- BLOQUE OSCURO SUPERIOR (IMPACTO INICIAL) -->
-    <section class="bg-[#030620] text-white py-16 sm:py-24 border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-          <div class="aspect-[4/3] overflow-hidden rounded-lg bg-neutral-900">
-            <img src={heroMosaic[0].src} alt={heroMosaic[0].alt} class="h-full w-full object-cover" />
-          </div>
-          <div class="aspect-[4/3] overflow-hidden rounded-lg bg-neutral-900 mt-6">
-            <img src={heroMosaic[1].src} alt={heroMosaic[1].alt} class="h-full w-full object-cover" />
-          </div>
-          <div class="aspect-[4/3] overflow-hidden rounded-lg bg-neutral-900 -mt-3">
-            <img src={heroMosaic[2].src} alt={heroMosaic[2].alt} class="h-full w-full object-cover" />
-          </div>
-          <div class="aspect-[4/3] overflow-hidden rounded-lg bg-neutral-900 mt-3">
-            <img src={heroMosaic[3].src} alt={heroMosaic[3].alt} class="h-full w-full object-cover" />
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 space-y-5">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-            {data.heroKicker}
-          </p>
-          <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
-            {data.heroTitle}
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-            {data.heroDesc}
-          </p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <a
-              href={advisoryHref}
-              class="rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-950 hover:bg-[#1344e7] hover:text-white transition-colors"
-            >
-              {data.ctaPrimary}
-            </a>
-            <a
-              href={methodologyHref}
-              class="rounded-full border border-slate-600 px-5 py-2.5 text-xs sm:text-sm font-medium text-white hover:border-white transition-colors"
-            >
-              {data.ctaSecondary}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 TARJETAS CON FOTO ARRIBA -->
-    <section class="max-w-6xl mx-auto px-6 sm:px-10 py-16 sm:py-24">
-      <div class="max-w-2xl mb-10">
-        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-slate-950">
-          {data.cardsTitle}
-        </h2>
-        <p class="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
-          {data.cardsDesc}
-        </p>
+  <section class="bg-black text-white py-20 md:py-28 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 relative aspect-[4/3] bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800">
+        <video
+          src={media.heroVideo}
+          poster={media.heroPoster}
+          autoplay
+          loop
+          muted
+          playsinline
+          class="w-full h-full object-cover"
+        />
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-        {
-          fourCards.map((card) => (
-            <div class="rounded-xl bg-neutral-100/90 overflow-hidden flex flex-col h-full">
-              <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-200">
-                <img
-                  src={card.image}
-                  alt={card.alt}
-                  loading="lazy"
-                  class="h-full w-full object-cover object-center"
-                />
-              </div>
-              <div class="p-4 flex-1 flex flex-col space-y-2">
-                <h3 class="text-lg font-semibold text-slate-950">
-                  {card.title}
-                </h3>
-                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                  {card.desc}
-                </p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- BLOQUES ALTERNADOS -->
-    <section class="max-w-6xl mx-auto px-6 sm:px-10 pb-16 sm:pb-24 space-y-10">
-      {
-        alternateBlocks.map((block) => (
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-            <div
-              class:list={[
-                'md:col-span-5 space-y-4',
-                block.imgRight ? 'md:order-1' : 'md:order-2',
-              ]}
-            >
-              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-950">
-                {block.title}
-              </h3>
-              <p class="text-base sm:text-lg text-neutral-600 leading-relaxed">
-                {block.desc}
-              </p>
-              <div class="pt-1">
-                <a
-                  href={block.href}
-                  class="inline-flex items-center rounded-full border border-neutral-950 px-5 py-2 text-xs sm:text-sm font-medium text-slate-950 hover:bg-[#030620] hover:text-white transition-colors"
-                >
-                  {block.cta}
-                </a>
-              </div>
-            </div>
-
-            <div
-              class:list={[
-                'md:col-span-7',
-                block.imgRight ? 'md:order-2' : 'md:order-1',
-              ]}
-            >
-              <div class="aspect-[16/10] w-full overflow-hidden rounded-xl bg-neutral-100">
-                <img
-                  src={block.image}
-                  alt={block.alt}
-                  loading="lazy"
-                  class="h-full w-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        ))
-      }
-    </section>
-
-    <!-- MANIFIESTO CENTRAL + TARJETA FLOTANTE SOBRE IMAGEN -->
-    <section class="bg-neutral-100/70 py-16 sm:py-24 border-t border-neutral-200/80">
-      <div class="max-w-5xl mx-auto px-6 sm:px-10 text-center space-y-6">
-        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-slate-950 max-w-2xl mx-auto leading-tight">
-          {data.manifestoTitle}
-        </h2>
-        <div>
+      <div class="lg:col-span-6 space-y-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-neutral-400">Open Andes</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+          The Pacific corridor’s strategic authority.
+        </h1>
+        <div class="flex flex-wrap gap-4 pt-2">
           <a
-            href={mailtoHref}
-            class="inline-flex items-center rounded-full bg-[#030620] px-6 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-[#1344e7] transition-colors"
+            href="/advisory"
+            class="px-7 py-3.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-neutral-200 transition"
           >
-            {data.manifestoCta}
+            Book a briefing
+          </a>
+          <a
+            href="/monitor"
+            class="px-7 py-3.5 rounded-full border border-neutral-600 text-white text-sm font-semibold hover:border-white transition"
+          >
+            Explore Monitor
           </a>
         </div>
-
-        <div>
-          <div class="relative rounded-2xl overflow-hidden min-h-[200px] sm:min-h-[240px] flex items-start bg-neutral-900 text-left">
-            <img
-              src={objectionImage}
-              alt={data.objectionAlt}
-              loading="lazy"
-              class="absolute inset-0 h-full w-full object-cover opacity-75"
-            />
-            <div class="relative z-10 m-4 sm:m-6 max-w-md rounded-xl bg-white p-5 sm:p-6 shadow-lg space-y-2">
-              <h3 class="text-lg sm:text-xl font-semibold text-slate-950">
-                {data.objectionTitle}
-              </h3>
-              <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                {data.objectionDesc}
-              </p>
-              <div class="pt-1">
-                <a
-                  href={methodologyHref}
-                  class="inline-flex items-center rounded-full border border-neutral-950 px-4 py-2 text-xs font-medium text-slate-950 hover:bg-[#030620] hover:text-white transition-colors"
-                >
-                  {data.objectionCta}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- CIERRE SECO -->
-    <section class="bg-[#030620] text-white py-14 sm:py-16">
-      <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p class="text-xl sm:text-3xl font-semibold tracking-tight">
-          {data.closingLine}
-        </p>
-        <a
-          href={mailtoHref}
-          class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-950 hover:bg-[#1344e7] hover:text-white transition-colors self-start sm:self-auto"
-        >
-          {data.closingCta}
+  <section class="bg-white text-black py-20 md:py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+          Built for capital, trade & policy.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="group">
+          <div class="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden mb-4">
+            <img src={media.card1} alt="LatAm-Asia Monitor" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+          </div>
+          <h3 class="text-lg font-bold">Monitor</h3>
+          <p class="text-sm text-neutral-600 mt-1">Ports, routes, Asian capital.</p>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden mb-4">
+            <img src={media.card2} alt="Executive Briefings" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+          </div>
+          <h3 class="text-lg font-bold">Briefings</h3>
+          <p class="text-sm text-neutral-600 mt-1">Board & IC decisions.</p>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden mb-4">
+            <img src={media.card3} alt="Subnational Risk" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+          </div>
+          <h3 class="text-lg font-bold">Risk</h3>
+          <p class="text-sm text-neutral-600 mt-1">Permitting & social friction.</p>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden mb-4">
+            <img src={media.card4} alt="Critical Minerals & Cables" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+          </div>
+          <h3 class="text-lg font-bold">Assets</h3>
+          <p class="text-sm text-neutral-600 mt-1">Minerals, energy, cables.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-black py-12 px-6 space-y-24 md:space-y-32 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <h3 class="text-3xl sm:text-4xl font-bold tracking-tight">Corridor Intelligence</h3>
+        <p class="text-neutral-600 text-base">Decision-grade tracking across the Pacific South.</p>
+        <a href="/monitor" class="inline-block text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
+          Read the Monitor →
         </a>
       </div>
-    </section>
-  </div>
+      <div class="lg:col-span-7 aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden">
+        <video
+          src={media.split1Video}
+          poster={media.split1Poster}
+          autoplay
+          loop
+          muted
+          playsinline
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 order-2 lg:order-1 aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden">
+        <img src={media.split2Img} alt="Bespoke Advisory" class="w-full h-full object-cover" loading="lazy" />
+      </div>
+      <div class="lg:col-span-5 order-1 lg:order-2 space-y-4">
+        <h3 class="text-3xl sm:text-4xl font-bold tracking-tight">Bespoke Advisory</h3>
+        <p class="text-neutral-600 text-base">Direct analysts. Clear scope. NDA upfront.</p>
+        <a href="/advisory" class="inline-block text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
+          Scope a mandate →
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <h3 class="text-3xl sm:text-4xl font-bold tracking-tight">Risk & Exposure</h3>
+        <p class="text-neutral-600 text-base">Spot bottlenecks before capital commits.</p>
+        <a href="/advisory" class="inline-block text-sm font-semibold underline underline-offset-4 hover:text-neutral-600">
+          Request assessment →
+        </a>
+      </div>
+      <div class="lg:col-span-7 aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden">
+        <img src={media.split3Img} alt="Risk and Exposure" class="w-full h-full object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-black py-28 md:py-36 px-6 text-center">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08]">
+        Read the shift. Move before the market prices it.
+      </h2>
+      <div>
+        <a
+          href="/advisory"
+          class="inline-block px-8 py-4 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition"
+        >
+          Book a briefing
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-neutral-900 text-black py-24 px-6 overflow-hidden">
+    <img
+      src={media.bannerImg}
+      alt="Boardroom intelligence"
+      class="absolute inset-0 w-full h-full object-cover opacity-80"
+      loading="lazy"
+    />
+    <div class="relative max-w-7xl mx-auto">
+      <div class="max-w-md bg-white p-10 rounded-2xl shadow-xl space-y-4">
+        <h3 class="text-2xl font-bold tracking-tight">Need a regional brief?</h3>
+        <p class="text-sm text-neutral-600">Jurisdiction, asset class, decision window.</p>
+        <a
+          href="/advisory"
+          class="inline-block px-6 py-2.5 rounded-full border border-black text-black text-sm font-semibold hover:bg-black hover:text-white transition"
+        >
+          Contact us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-black text-white py-20 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+      <p class="text-5xl sm:text-7xl font-bold tracking-tight text-neutral-500">
+        Read ahead.
+      </p>
+      <a
+        href="/advisory"
+        class="px-7 py-3.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-neutral-200 transition"
+      >
+        Start a conversation
+      </a>
+    </div>
+  </section>
 </Layout>
