@@ -8,116 +8,65 @@ import Layout from '~/layouts/PageLayout.astro';
 const metadata = {
   title: 'What We Do — Open Andes',
 };
+
+const media = {
+  heroGif: '/media/corridor-loop.gif',
+  monitorGif: '/media/monitor-preview.gif',
+  briefingImg: '/media/briefing-deck.webp',
+};
 ---
 
 <Layout metadata={metadata}>
   <Hero
     tagline="What We Do"
-    title="Applied geopolitical research and strategic advisory for the Pacific corridor"
-    subtitle="We turn Latin America and Asia supply chain shifts, critical minerals, and maritime infrastructure into decision-grade intelligence."
+    title="Pacific corridor intelligence for B2B decisions"
+    subtitle="Briefings, risk mapping, and corridor tracking."
     actions={[
-      { variant: 'primary', text: 'Read LatAm–Asia Monitor', href: '/monitor' },
-      { variant: 'secondary', text: 'Request a briefing', href: '/contact' },
+      { variant: 'primary', text: 'Book a briefing', href: '/contact' },
+      { variant: 'secondary', text: 'Monitor', href: '/monitor' },
     ]}
+    image={{ src: media.heroGif, alt: 'Corridor trade flow animation' }}
   />
 
   <Features2
-    title="Core practice areas"
-    subtitle="Targeted research and advisory built for boards, operators, and policy teams."
+    title="B2B lines"
     columns={3}
     items={[
-      {
-        title: 'LatAm–Asia Monitor',
-        description: 'Recurring series tracking Pacific ports, Andean corridors, trade routes, and Asian capital exposure.',
-        icon: 'tabler:ship',
-      },
-      {
-        title: 'Critical Minerals & Energy',
-        description: 'Mapping lithium, copper, fertilizer, and grid bottlenecks across Chile, Argentina, Bolivia, and Peru.',
-        icon: 'tabler:bolt',
-      },
-      {
-        title: 'Executive Briefings',
-        description: 'Closed-door country and sector assessments calibrated for investment committees and leadership teams.',
-        icon: 'tabler:briefcase',
-      },
-      {
-        title: 'Regulatory & Subnational Risk',
-        description: 'Tracking permitting friction, community claims, and policy reversals before capital commits.',
-        icon: 'tabler:shield-check',
-      },
-      {
-        title: 'Digital & Cable Infrastructure',
-        description: 'Analyzing submarine cables, data sovereignty, and cross-border connectivity in the South Pacific.',
-        icon: 'tabler:network',
-      },
-      {
-        title: 'Next Voices Research',
-        description: 'Commissioned essays and regional dispatches from emerging analysts across the Andes and partner hubs.',
-        icon: 'tabler:file-text',
-      },
+      { title: 'LatAm–Asia Monitor', description: 'Ports, routes, capital.', icon: 'tabler:ship' },
+      { title: 'Briefings', description: 'Board & IC memos.', icon: 'tabler:briefcase' },
+      { title: 'Risk & Permitting', description: 'Assets, policy, timelines.', icon: 'tabler:shield-check' },
     ]}
   />
 
   <Content
     isReversed
     items={[
-      {
-        title: 'Primary-source synthesis',
-        description: 'We cross-reference port data, concession filings, and local policy records instead of recycling wire headlines.',
-        icon: 'tabler:database',
-      },
-      {
-        title: 'Commercial & territorial lens',
-        description: 'Every brief links macro rivalry to concrete assets, chokepoints, and timelines.',
-        icon: 'tabler:map-pin',
-      },
-      {
-        title: 'Direct analyst access',
-        description: 'Engagements run through working researchers across mesas rather than generic account layers.',
-        icon: 'tabler:users',
-      },
+      { title: 'Primary data', description: 'Filings and port logs.', icon: 'tabler:database' },
+      { title: 'Direct analysts', description: 'No account layers.', icon: 'tabler:users' },
     ]}
+    image={{ src: media.monitorGif, alt: 'Monitor visual loop' }}
   >
     <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">How We Work</h3>
+      <h3 class="text-2xl font-bold dark:text-white">How we deliver</h3>
     </Fragment>
   </Content>
 
   <Content
     isAfterContent
     items={[
-      {
-        title: 'Earlier exposure visibility',
-        description: 'Spot corridor bottlenecks, tariff shifts, and stakeholder disputes before they price into contracts.',
-        icon: 'tabler:radar',
-      },
-      {
-        title: 'Board-ready deliverables',
-        description: 'Concise memos, scenario matrices, and Q&A sessions structured for fast alignment.',
-        icon: 'tabler:presentation',
-      },
-      {
-        title: 'Clear exclusivity terms',
-        description: 'Defined publication windows and confidentiality boundaries agreed upfront.',
-        icon: 'tabler:lock',
-      },
+      { title: 'Earlier signals', description: 'Before pricing hits.', icon: 'tabler:radar' },
+      { title: 'Clear scope', description: 'NDA & exclusivity upfront.', icon: 'tabler:lock' },
     ]}
+    image={{ src: media.briefingImg, alt: 'Executive briefing visual' }}
   >
     <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Client Value</h3>
+      <h3 class="text-2xl font-bold dark:text-white">Client value</h3>
     </Fragment>
   </Content>
 
   <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Scope an advisory mandate',
-        href: '/contact',
-      },
-    ]}
-    title="Commission a briefing or corridor assessment"
-    subtitle="Share your jurisdiction, asset class, and decision window to set up an initial call."
+    title="Scope a mandate"
+    subtitle="Jurisdiction, asset, window."
+    actions={[{ variant: 'primary', text: 'Contact', href: '/contact' }]}
   />
 </Layout>
