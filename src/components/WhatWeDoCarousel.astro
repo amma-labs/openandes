@@ -1,0 +1,213 @@
+---
+export interface CarouselItem {
+  id: string;
+  tag: string;
+  title: string;
+  summary: string;
+  deliverable: string;
+  deliverableLabel?: string;
+  image?: string;
+  imageAlt?: string;
+  ctaLabel: string;
+  ctaHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  isBrief?: boolean;
+}
+
+interface Props {
+  items: CarouselItem[];
+  prevLabel?: string;
+  nextLabel?: string;
+  goToLabelPrefix?: string;
+  defaultDeliverableLabel?: string;
+}
+
+const {
+  items,
+  prevLabel = "Anterior",
+  nextLabel = "Siguiente",
+  goToLabelPrefix = "Ir a",
+  defaultDeliverableLabel = "Entregable",
+} = Astro.props;
+---
+
+<section
+  class="relative w-full py-12 bg-[#f5f5f7] overflow-hidden select-none"
+  data-oa-carousel
+  aria-roledescription="carousel"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+    <button
+      type="button"
+      data-oa-prev
+      aria-label={prevLabel}
+      class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#111318] text-white shadow-md hover:bg-[#1344e7] transition-colors cursor-pointer absolute left-6 top-1/2 -translate-y-1/2 z-20"
+    >
+      ←
+    </button>
+
+    <button
+      type="button"
+      data-oa-next
+      aria-label={nextLabel}
+      class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#111318] text-white shadow-md hover:bg-[#1344e7] transition-colors cursor-pointer absolute right-6 top-1/2 -translate-y-1/2 z-20"
+    >
+      →
+    </button>
+
+    <div
+      data-oa-track
+      class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {items.map((item, idx) => (
+        <article
+          data-oa-slide
+          data-index={idx}
+          id={item.isBrief ? "brief" : undefined}
+          class="snap-center shrink-0 w-[88%] sm:w-[68%] md:w-[54%] lg:w-[48%] rounded-2xl bg-white border border-neutral-200/80 shadow-sm overflow-hidden flex flex-col transition-all duration-300 opacity-50 blur-[1.5px] scale-[0.96] [&.is-active]:opacity-100 [&.is-active]:blur-0 [&.is-active]:scale-100 [&.is-active]:shadow-lg"
+        >
+          <div class="aspect-[16/9] w-full bg-[#111318] relative overflow-hidden">
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.imageAlt ?? item.title}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            ) : (
+              <div class="w-full h-full flex items-end p-6 bg-gradient-to-tr from-[#111318] via-[#182238] to-[#1344e7]/40 text-white">
+                <span class="text-xs uppercase tracking-widest text-neutral-300">
+                  {item.tag}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between gap-6">
+            <div class="space-y-3">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#1344e7]">
+                {item.tag}
+              </p>
+              <h3 class="text-2xl font-semibold tracking-tight text-neutral-950">
+                {item.title}
+              </h3>
+              <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+                {item.summary}
+              </p>
+              <p class="text-xs text-neutral-500 pt-1">
+                <strong class="font-semibold text-neutral-800">
+                  {item.deliverableLabel ?? defaultDeliverableLabel}:
+                </strong>{" "}
+                {item.deliverable}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href={item.ctaHref}
+                class="inline-flex items-center justify-center rounded-lg bg-[#111318] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1344e7] transition-colors"
+              >
+                {item.ctaLabel}
+              </a>
+
+              {item.secondaryHref && item.secondaryLabel && (
+                <a
+                  href={item.secondaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center text-sm font-semibold text-neutral-900 underline underline-offset-4 hover:text-[#1344e7]"
+                >
+                  {item.secondaryLabel}
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-6 flex items-center justify-center gap-4">
+      <button
+        type="button"
+        data-oa-prev
+        aria-label={prevLabel}
+        class="md:hidden w-9 h-9 rounded-full bg-[#111318] text-white text-sm"
+      >
+        ←
+      </button>
+
+      <div class="flex items-center gap-2" data-oa-dots>
+        {items.map((item, idx) => (
+          <button
+            type="button"
+            data-oa-dot={idx}
+            aria-label={`${goToLabelPrefix} ${item.title}`}
+            class="h-2.5 w-2.5 rounded-full bg-neutral-300 transition-all [&.is-active]:w-7 [&.is-active]:bg-[#1344e7]"
+          />
+        ))}
+      </div>
+
+      <button
+        type="button"
+        data-oa-next
+        aria-label={nextLabel}
+        class="md:hidden w-9 h-9 rounded-full bg-[#111318] text-white text-sm"
+      >
+        →
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-oa-carousel]").forEach((root) => {
+    const track = root.querySelector("[data-oa-track]");
+    const slides = Array.from(root.querySelectorAll("[data-oa-slide]"));
+    const dots = Array.from(root.querySelectorAll("[data-oa-dot]"));
+    const prevBtns = root.querySelectorAll("[data-oa-prev]");
+    const nextBtns = root.querySelectorAll("[data-oa-next]");
+    if (!track || slides.length === 0) return;
+
+    let activeIndex = 0;
+
+    const setActive = (index) => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === activeIndex));
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === activeIndex));
+    };
+
+    const goTo = (index) => {
+      const clamped = (index + slides.length) % slides.length;
+      const target = slides[clamped];
+      const offset = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
+      setActive(clamped);
+    };
+
+    prevBtns.forEach((btn) => btn.addEventListener("click", () => goTo(activeIndex - 1)));
+    nextBtns.forEach((btn) => btn.addEventListener("click", () => goTo(activeIndex + 1)));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+
+    let scrollTimer;
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, i) => {
+          const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+          const dist = Math.abs(center - slideCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = i;
+          }
+        });
+        setActive(closest);
+      }, 80);
+    });
+
+    setActive(0);
+  });
+</script>
