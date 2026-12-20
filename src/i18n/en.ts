@@ -15,7 +15,6 @@ export const en = {
     whatWeDo: 'What We Do',
     topics: 'Topics',
     experts: 'Who We Are',
-    advisory: 'Advisory',
     publications: 'Publications',
     articles: 'Articles',
     research: 'Research',

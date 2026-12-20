@@ -16,7 +16,6 @@ export const es = {
     whatWeDo: 'Qué hacemos',
     topics: 'Temas',
     experts: 'Quiénes somos',
-    advisory: 'Asesoría',
     publications: 'Publicaciones',
     articles: 'Artículos',
     research: 'Investigaciones',
