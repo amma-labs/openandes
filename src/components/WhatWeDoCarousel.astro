@@ -58,7 +58,7 @@ const {
 
     <div
       data-oa-track
-      class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory px-[10%] sm:px-[18%] md:px-[24%] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {items.map((item, idx) => (
         <article
@@ -198,9 +198,11 @@ const {
       if (!track || slides.length === 0) return;
 
       let activeIndex = 0;
+      let programmaticTimer = 0;
+      let isProgrammatic = false;
 
       const setActive = (index) => {
-        activeIndex = (index + slides.length) % slides.length;
+        activeIndex = Math.max(0, Math.min(slides.length - 1, index));
         slides.forEach((s, i) => {
           s.dataset.active = i === activeIndex ? "true" : "false";
         });
@@ -209,22 +211,53 @@ const {
         });
       };
 
+      const getMaxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
       const goTo = (index) => {
         const clamped = (index + slides.length) % slides.length;
         const target = slides[clamped];
-        const offset = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
-        track.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
+        const rawOffset = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
+        const maxScroll = getMaxScroll();
+        const finalOffset = clamped === slides.length - 1
+          ? maxScroll
+          : Math.max(0, Math.min(maxScroll, rawOffset));
+
+        isProgrammatic = true;
         setActive(clamped);
+        track.scrollTo({ left: finalOffset, behavior: "smooth" });
+
+        window.clearTimeout(programmaticTimer);
+        programmaticTimer = window.setTimeout(() => {
+          isProgrammatic = false;
+          syncFromScroll();
+        }, 420);
       };
 
-      prevBtns.forEach((btn) => btn.addEventListener("click", () => goTo(activeIndex - 1)));
-      nextBtns.forEach((btn) => btn.addEventListener("click", () => goTo(activeIndex + 1)));
-      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+      prevBtns.forEach((btn) =>
+        btn.addEventListener("click", () => goTo(activeIndex - 1))
+      );
+      nextBtns.forEach((btn) =>
+        btn.addEventListener("click", () => goTo(activeIndex + 1))
+      );
+      dots.forEach((dot, i) =>
+        dot.addEventListener("click", () => goTo(i))
+      );
 
       let rafId = 0;
       const syncFromScroll = () => {
+        if (isProgrammatic) return;
         cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(() => {
+          const maxScroll = getMaxScroll();
+          if (maxScroll > 0 && Math.abs(track.scrollLeft - maxScroll) <= 4) {
+            setActive(slides.length - 1);
+            return;
+          }
+          if (track.scrollLeft <= 4) {
+            setActive(0);
+            return;
+          }
+
           const center = track.scrollLeft + track.clientWidth / 2;
           let closest = 0;
           let minDist = Infinity;
