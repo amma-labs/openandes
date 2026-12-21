@@ -147,7 +147,7 @@ const media = {
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <!-- 01 -->
-        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--1" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card1} alt="Inteligencia de activos" class="w-full h-full object-cover opacity-85" loading="lazy" />
@@ -167,7 +167,7 @@ const media = {
         </div>
 
         <!-- 02 -->
-        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--2" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card2} alt="Riesgo compuesto con trazabilidad dura" class="w-full h-full object-cover opacity-85" loading="lazy" />
@@ -187,7 +187,7 @@ const media = {
         </div>
 
         <!-- 03 -->
-        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--3" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card3} alt="Confidencialidad y compartimentación B2B" class="w-full h-full object-cover opacity-85" loading="lazy" />
@@ -207,7 +207,7 @@ const media = {
         </div>
 
         <!-- 04 -->
-        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+        <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--4" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card4} alt="Horizonte de decisión y falsabilidad" class="w-full h-full object-cover opacity-85" loading="lazy" />
@@ -243,3 +243,35 @@ const media = {
     </div>
   </section>
 </Layout>
+
+<style is:inline>
+  .oa-sys-card {
+    position: relative;
+    overflow: hidden;
+    background-color: #05070c;
+  }
+  .oa-sys-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-repeat: repeat;
+    background-size: var(--oa-pat-size, 32px 32px);
+    background-image: var(--oa-pat);
+  }
+  .oa-sys-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.04), rgba(5, 7, 12, 0.72) 72%);
+  }
+  .oa-sys-card > * {
+    position: relative;
+    z-index: 1;
+  }
+  .oa-sys-card--1 { --oa-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M36 0H0v36' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E"); --oa-pat-size: 36px 36px; }
+  .oa-sys-card--2 { --oa-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M0 32L32 0M-8 8L8-8M24 40L40 24' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'/%3E%3C/svg%3E"); --oa-pat-size: 32px 32px; }
+  .oa-sys-card--3 { --oa-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23ffffff' fill-opacity='0.08'/%3E%3C/svg%3E"); --oa-pat-size: 24px 24px; }
+  .oa-sys-card--4 { --oa-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E"); --oa-pat-size: 64px 64px; }
+</style>
