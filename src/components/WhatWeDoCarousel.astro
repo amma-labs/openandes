@@ -13,6 +13,7 @@ export interface CarouselItem {
   secondaryLabel?: string;
   secondaryHref?: string;
   isBrief?: boolean;
+  hideCta?: boolean;
 }
 
 interface Props {
@@ -104,6 +105,7 @@ const {
               </p>
             </div>
 
+            {!item.hideCta && (
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href={item.ctaHref}
@@ -123,6 +125,7 @@ const {
                 </a>
               )}
             </div>
+            )}
           </div>
         </article>
       ))}
