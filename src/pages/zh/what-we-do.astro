@@ -3,7 +3,7 @@ import WhatWeDoCarousel, { type CarouselItem } from "~/components/WhatWeDoCarous
 import Layout from '~/layouts/PageLayout.astro';
 
 const metadata = {
-  title: 'What We Do — Open Andes',
+  title: '业务范围 — Open Andes',
 };
 
 const media = {
@@ -38,27 +38,26 @@ const media = {
       <div class="lg:col-span-6 space-y-6">
         <p class="text-xs uppercase tracking-[0.2em] text-neutral-400">Open Andes</p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
-          The Pacific corridor’s strategic authority.
+          太平洋走廊的战略权威。
         </h1>
         <div class="flex flex-wrap gap-4 pt-2">
           <a
             href="#brief"
             class="px-7 py-3.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-neutral-200 transition"
           >
-            Book a briefing
+            预约简报
           </a>
           <a
             href="/monitor"
             class="px-7 py-3.5 rounded-full border border-neutral-600 text-white text-sm font-semibold hover:border-white transition"
           >
-            Explore Monitor
+            探索 Monitor
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  
   <WhatWeDoCarousel
     items={[
   {
@@ -107,42 +106,44 @@ const media = {
     "hideCta": true
   }
 ]}
-    prevLabel="Previous"
-    nextLabel="Next"
-    goToLabelPrefix="Go to"
-    defaultDeliverableLabel="Deliverable"
+    prevLabel="上一页"
+    nextLabel="下一页"
+    goToLabelPrefix="前往第"
+    defaultDeliverableLabel="交付成果"
   />
-<section class="relative overflow-hidden w-full bg-white text-black py-28 md:py-36 px-6 text-center">
-  <video
-    src="/videos/patterns.mp4"
-    autoplay
-    loop
-    muted
-    playsinline
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 w-full h-full object-cover z-0"
-  ></video>
-  <div class="pointer-events-none absolute inset-0 bg-white/75 z-0"></div>
-<div class="relative z-10">
-    <div class="max-w-4xl mx-auto space-y-8">
-      <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08]">
-        Read the shift. Move before the market prices it.
-      </h2>
-      <div>
-        <a
-          href="#brief"
-          class="inline-block px-8 py-4 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition"
-        >
-          Book a briefing
-        </a>
+
+  <section class="relative overflow-hidden w-full bg-white text-black py-28 md:py-36 px-6 text-center">
+    <video
+      src="/videos/patterns.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 w-full h-full object-cover z-0"
+    ></video>
+    <div class="pointer-events-none absolute inset-0 bg-white/75 z-0"></div>
+    <div class="relative z-10">
+      <div class="max-w-4xl mx-auto space-y-8">
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08]">
+          洞察变局，在市场定价之前行动。
+        </h2>
+        <div>
+          <a
+            href="#brief"
+            class="inline-block px-8 py-4 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition"
+          >
+            预约简报
+          </a>
+        </div>
       </div>
     </div>
-  </div></section>
+  </section>
 
   <section class="bg-white text-black pt-6 pb-12 md:pt-6 pb-12 px-6">
     <div class="max-w-7xl mx-auto">
       <div class="max-w-none mb-12">
-        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight sm:whitespace-nowrap">The System. <em class="italic font-normal">Our methodology</em></h2>
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight sm:whitespace-nowrap">体系架构。<em class="italic font-normal">我们的方法论</em></h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -150,17 +151,17 @@ const media = {
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--1" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
-              <img src={media.card1} alt="Asset and transactional intelligence" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <img src={media.card1} alt="资产与交易情报" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
                 <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">01</p>
-                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">Asset & transactional intelligence.</h3>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">资产与交易情报。</h3>
               </div>
             </div>
             <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
-              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">01 · TRANSACTIONAL INTELLIGENCE</p>
-              <h3 class="text-2xl font-bold mb-3">Asset intelligence</h3>
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">01 · 交易情报</p>
+              <h3 class="text-2xl font-bold mb-3">资产情报</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
-                We translate geopolitics and chokepoints into CAPEX, M&A, permitting, and corridor due diligence (port-to-farm / mine-to-port) across Southern Cone and Brazilian ports, critical minerals, and fertilizers.
+                我们将地缘政治与咽喉节点转化为南锥体及巴西港口、关键矿产与化肥领域的 CAPEX、并购、审批与走廊尽职调查（港到农场 / 矿到港）。
               </p>
             </div>
           </div>
@@ -170,17 +171,17 @@ const media = {
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--2" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
-              <img src={media.card2} alt="Hard-traceability compound risk" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <img src={media.card2} alt="具备硬核可追溯性的复合风险" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
                 <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">02</p>
                 <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">具备硬核可追溯性的复合风险。</h3>
               </div>
             </div>
             <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
-              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">02 · PRIMARY EVIDENCE</p>
-              <h3 class="text-2xl font-bold mb-3">Traceable risk</h3>
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">02 · 一手证据</p>
+              <h3 class="text-2xl font-bold mb-3">可追溯风险</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
-                We cross-check infrastructure, ownership, and regulatory/environmental frameworks against primary sources (customs, UN Comtrade, IFA, Cochilco/Minem, filings) with peer validation.
+                结合同行交叉验证，将基础设施、股权结构与监管/环境框架与一手信源（海关、UN Comtrade、IFA、Cochilco/Minem、公开申报）进行核对。
               </p>
             </div>
           </div>
@@ -190,17 +191,17 @@ const media = {
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--3" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
-              <img src={media.card3} alt="B2B confidentiality" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <img src={media.card3} alt="B2B 保密机制" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
                 <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">03</p>
-                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">Compartmentalized B2B confidentiality.</h3>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">分舱式 B2B 保密机制。</h3>
               </div>
             </div>
             <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
-              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">03 · PRIVATE ARCHITECTURE</p>
-              <h3 class="text-2xl font-bold mb-3">B2B confidentiality</h3>
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">03 · 私有架构</p>
+              <h3 class="text-2xl font-bold mb-3">B2B 保密机制</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
-                We separate compartmentalized inputs from private B2B delivery (LatAm-Asia Monitor) and institutional output (Strategic Review, NDA, Executive Take), protecting theses and off-takers.
+                将分舱输入的素材与私域 B2B 交付（LatAm-Asia Monitor）及机构输出（Strategic Review、NDA、Executive Take）隔离，保护投资论点与承购方。
               </p>
             </div>
           </div>
@@ -210,17 +211,17 @@ const media = {
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--4" onclick="this.classList.toggle('is-flipped')">
           <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
-              <img src={media.card4} alt="Decision horizon and falsifiability" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <img src={media.card4} alt="决策周期与可证伪性" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
                 <p class="text-xs font-bold tracking-widest text-neutral-300 mb-2">04</p>
-                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">Decision horizon & falsifiability.</h3>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">决策周期与可证伪性。</h3>
               </div>
             </div>
             <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
-              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">04 · INVESTMENT COMMITTEE</p>
-              <h3 class="text-2xl font-bold mb-3">Decision horizon</h3>
+              <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">04 · 投资委员会</p>
+              <h3 class="text-2xl font-bold mb-3">决策周期</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
-                We combine power asymmetry, material inertia, and explicit falsification triggers so investment committees can price exposure and trade-offs before capital commits.
+                整合权力不对称性、物质惯性与明确的证伪触发条件，帮助投资委员会在动用资本前定价风险敞口与权衡取舍。
               </p>
             </div>
           </div>
@@ -238,7 +239,7 @@ const media = {
         href="#brief"
         class="px-7 py-3.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-neutral-200 transition"
       >
-        Start a conversation
+        发起沟通
       </a>
     </div>
   </section>
