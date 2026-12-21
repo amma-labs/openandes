@@ -71,7 +71,34 @@ const textDirection = configTextDirection ?? 'ltr';
     <slot />
 
     <Intersect />
-  </body>
+  
+<script is:inline>
+  const bootOaVideos = () => {
+    document.querySelectorAll("video").forEach((video) => {
+      video.muted = true;
+      video.playsInline = true;
+      if (video.dataset.oaSrc && video.getAttribute("src") !== video.dataset.oaSrc) {
+        video.setAttribute("src", video.dataset.oaSrc);
+      }
+      if (video.readyState < 2) {
+        video.load();
+      }
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootOaVideos, { once: true });
+  } else {
+    bootOaVideos();
+  }
+  document.addEventListener("astro:page-load", bootOaVideos);
+</script>
+
+</body>
 </html>
 <style>
   html {
