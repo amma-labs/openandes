@@ -149,7 +149,7 @@ const media = {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <!-- 01 -->
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--1" onclick="this.classList.toggle('is-flipped')">
-          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)] oa-sys-back--1">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card1} alt="资产与交易情报" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
@@ -157,7 +157,7 @@ const media = {
                 <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">资产与交易情报。</h3>
               </div>
             </div>
-            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+            <div class="absolute inset-0 rounded-2xl text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800 oa-sys-back--2">
               <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">01 · 交易情报</p>
               <h3 class="text-2xl font-bold mb-3">资产情报</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
@@ -169,7 +169,7 @@ const media = {
 
         <!-- 02 -->
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--2" onclick="this.classList.toggle('is-flipped')">
-          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)] oa-sys-back--3">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card2} alt="具备硬核可追溯性的复合风险" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
@@ -177,7 +177,7 @@ const media = {
                 <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">具备硬核可追溯性的复合风险。</h3>
               </div>
             </div>
-            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+            <div class="absolute inset-0 rounded-2xl text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800 oa-sys-back--4">
               <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">02 · 一手证据</p>
               <h3 class="text-2xl font-bold mb-3">可追溯风险</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
@@ -189,7 +189,7 @@ const media = {
 
         <!-- 03 -->
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--3" onclick="this.classList.toggle('is-flipped')">
-          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)] oa-sys-back--4">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card3} alt="B2B 保密机制" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
@@ -197,7 +197,7 @@ const media = {
                 <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">分舱式 B2B 保密机制。</h3>
               </div>
             </div>
-            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+            <div class="absolute inset-0 rounded-2xl text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800 oa-sys-back--4">
               <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">03 · 私有架构</p>
               <h3 class="text-2xl font-bold mb-3">B2B 保密机制</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
@@ -209,7 +209,7 @@ const media = {
 
         <!-- 04 -->
         <div class="group [perspective:1200px] aspect-[16/10] cursor-pointer oa-sys-card oa-sys-card--4" onclick="this.classList.toggle('is-flipped')">
-          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)] oa-sys-back--4">
             <div class="absolute inset-0 rounded-2xl overflow-hidden bg-neutral-900 [backface-visibility:hidden]">
               <img src={media.card4} alt="决策周期与可证伪性" class="w-full h-full object-cover opacity-85" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
@@ -217,7 +217,7 @@ const media = {
                 <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">决策周期与可证伪性。</h3>
               </div>
             </div>
-            <div class="absolute inset-0 rounded-2xl bg-black text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800">
+            <div class="absolute inset-0 rounded-2xl text-white p-8 flex flex-col justify-center [transform:rotateY(180deg)] [backface-visibility:hidden] border border-neutral-800 oa-sys-back--4">
               <p class="text-xs font-bold tracking-widest text-neutral-400 mb-3">04 · 投资委员会</p>
               <h3 class="text-2xl font-bold mb-3">决策周期</h3>
               <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
@@ -276,38 +276,28 @@ const media = {
   .oa-sys-card--3 { --oa-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23ffffff' fill-opacity='0.08'/%3E%3C/svg%3E"); --oa-pat-size: 24px 24px; }
   .oa-sys-card--4 { --oa-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E"); --oa-pat-size: 64px 64px; }
 
-  /* OA_TOPICS_GRADIENTS */
-
-  .oa-sys-card--1 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, rgba(3, 6, 32, 0.92) 0%, rgba(55, 48, 163, 0.86) 55%, rgba(37, 99, 235, 0.82) 100%);
+  /* OA_SYS_BACK_GRADIENTS */
+  .oa-sys-back--1 {
+    background-image: linear-gradient(135deg, #030620 0%, #3730a3 58%, #2563eb 100%);
+    border-color: rgba(147, 197, 253, 0.25);
   }
-  .oa-sys-card--2 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, rgba(3, 6, 32, 0.92) 0%, rgba(2, 132, 199, 0.86) 55%, rgba(13, 148, 136, 0.82) 100%);
+  .oa-sys-back--2 {
+    background-image: linear-gradient(135deg, #030620 0%, #0284c7 58%, #0d9488 100%);
+    border-color: rgba(94, 234, 212, 0.25);
   }
-  .oa-sys-card--3 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, rgba(3, 6, 32, 0.92) 0%, rgba(5, 150, 105, 0.84) 52%, rgba(217, 119, 6, 0.82) 100%);
+  .oa-sys-back--3 {
+    background-image: linear-gradient(135deg, #030620 0%, #059669 54%, #d97706 100%);
+    border-color: rgba(253, 211, 77, 0.25);
   }
-  .oa-sys-card--4 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, rgba(3, 6, 32, 0.92) 0%, rgba(190, 24, 93, 0.84) 55%, rgba(126, 34, 206, 0.84) 100%);
+  .oa-sys-back--4 {
+    background-image: linear-gradient(135deg, #030620 0%, #be185d 58%, #7e22ce 100%);
+    border-color: rgba(244, 114, 182, 0.25);
   }
-  .oa-sys-card--1::before,
-  .oa-sys-card--2::before,
-  .oa-sys-card--3::before,
-  .oa-sys-card--4::before {
-    opacity: 0.9;
-    z-index: 1;
+  .oa-sys-back--1,
+  .oa-sys-back--2,
+  .oa-sys-back--3,
+  .oa-sys-back--4 {
+    color: #ffffff;
   }
-  .oa-sys-card--1::after,
-  .oa-sys-card--2::after,
-  .oa-sys-card--3::after,
-  .oa-sys-card--4::after {
-    background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.08), rgba(3, 6, 32, 0.55) 75%);
-    z-index: 1;
-  }
-
-  /* /OA_TOPICS_GRADIENTS */
+  /* /OA_SYS_BACK_GRADIENTS */
 </style>
