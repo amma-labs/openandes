@@ -1,4 +1,5 @@
 ---
+import brandIcon from '~/assets/images/openandes-icon.webp';
 import { getLangFromUrl } from '~/i18n/ui';
 const lang = getLangFromUrl(Astro);
 const homeUrl = lang === 'es' ? '/' : `/${lang}/`;
@@ -11,7 +12,7 @@ const homeUrl = lang === 'es' ? '/' : `/${lang}/`;
     style="font-family: 'Garet', 'Montserrat', sans-serif;"
   >
     <img
-      src="/images/logo.svg"
+      src={brandIcon.src}
       alt="OpenAndes"
       class="h-8 w-auto"
     />
