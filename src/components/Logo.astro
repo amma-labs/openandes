@@ -1,7 +1,5 @@
 ---
 import { getLangFromUrl } from '~/i18n/ui';
-import icon from '~/assets/favicons/icon.webp';
-
 const lang = getLangFromUrl(Astro);
 const homeUrl = lang === 'es' ? '/' : `/${lang}/`;
 ---
@@ -13,7 +11,7 @@ const homeUrl = lang === 'es' ? '/' : `/${lang}/`;
     style="font-family: 'Garet', 'Montserrat', sans-serif;"
   >
     <img
-      src={icon.src}
+      src="/android-chrome-192x192.png?v=20261221-2"
       alt="OpenAndes"
       class="h-8 w-auto"
     />
