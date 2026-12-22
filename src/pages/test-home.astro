@@ -302,7 +302,7 @@ const metadata = {
         <div class="pt-1 flex items-center justify-center gap-6 text-sm font-medium">
           {mainReport && (
             <a
-              href={`${locale === 'es' ? '' : `/${locale}`}/monitor/${getReportSlug(mainReport.id)}`}
+              href={`${locale === 'es' ? '' : `/${locale}`}/research/${getReportSlug(mainReport.id)}`}
               class="text-[#1344e7] dark:text-[#5b8def] hover:underline"
             >
               Ver reporte →
@@ -674,7 +674,7 @@ const metadata = {
 
     <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-3">
       <div class="max-w-[1440px] mx-auto px-3 sm:px-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-        <a href={locale === 'es' ? '/monitor' : `/${locale}/monitor`} class="group flex items-center justify-center p-6 sm:p-10 transition-transform duration-300 hover:scale-[1.02]">
+        <a href={locale === 'es' ? '/research' : `/${locale}/research`} class="group flex items-center justify-center p-6 sm:p-10 transition-transform duration-300 hover:scale-[1.02]">
           <img
             src="/images/home/3.webp"
             alt="3.webp"

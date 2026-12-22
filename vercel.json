@@ -59,6 +59,21 @@
       "permanent": true
     },
     {
+      "source": "/monitor/:slug*",
+      "destination": "/research/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/en/monitor/:slug*",
+      "destination": "/en/research/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/zh/monitor/:slug*",
+      "destination": "/zh/research/:slug*",
+      "permanent": true
+    },
+    {
       "source": "/eventos",
       "destination": "/events",
       "permanent": true
