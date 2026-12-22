@@ -47,6 +47,12 @@ const {
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
 
 const currentLang: Lang = getLangFromUrl(Astro);
+
+const newsletterLabels: Record<Lang, string> = {
+  es: 'Suscríbete al newsletter',
+  en: 'Subscribe to the newsletter',
+  zh: '订阅通讯',
+};
 ---
 
 <aw-header transition:persist="header">
@@ -61,7 +67,15 @@ const currentLang: Lang = getLangFromUrl(Astro);
     <div class="mx-auto w-full px-4 sm:px-6 overflow-visible" class:list={[{ 'max-w-7xl': !isFullWidth }]}>
       <!-- Fila 1: Masthead -->
       <div class="h-20 grid grid-cols-2 lg:grid-cols-3 items-center">
-        <div class="hidden lg:block" aria-hidden="true"></div>
+        <div class="hidden lg:flex items-center justify-start">
+          <a
+            href={getLocalizedPath('/#newsletter', currentLang)}
+            data-newsletter-open
+            class="inline-flex items-center border border-neutral-950 px-3 py-1 text-[13px] font-fraunces italic font-light leading-none tracking-[0.02em] text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white dark:border-white/70 dark:text-white dark:hover:bg-white dark:hover:text-neutral-950 whitespace-nowrap"
+          >
+            {newsletterLabels[currentLang]}
+          </a>
+        </div>
 
         <div class="flex justify-start lg:justify-center">
           <a
