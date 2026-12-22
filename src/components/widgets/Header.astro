@@ -58,30 +58,32 @@ const currentLang: Lang = getLangFromUrl(Astro);
     {...isSticky ? { 'data-aw-sticky-header': true } : {}}
     {...id ? { id } : {}}
   >
-    <div class="mx-auto w-full px-4 sm:px-6" class:list={[{ 'max-w-7xl': !isFullWidth }]}>
-      <!-- Fila 1: Masthead (utilidades izq + wordmark centrado + idioma/tema/menú móvil der) -->
-      <div class="h-16 grid grid-cols-2 lg:grid-cols-3 items-center">
-        <div class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-[0.14em] text-neutral-300">
-          <a href={getLocalizedPath('/research', currentLang)} data-astro-reload class="hover:text-white transition-colors">
-            Research
-          </a>
-          <a href={getLocalizedPath('/comments', currentLang)} data-astro-reload class="hover:text-white transition-colors">
-            Comments
-          </a>
-        </div>
+    <div class="mx-auto w-full px-4 sm:px-6 overflow-visible" class:list={[{ 'max-w-7xl': !isFullWidth }]}>
+      <!-- Fila 1: Masthead -->
+      <div class="h-20 grid grid-cols-2 lg:grid-cols-3 items-center">
+        <div class="hidden lg:block" aria-hidden="true"></div>
 
         <div class="flex justify-start lg:justify-center">
           <a
             href={getLocalizedPath('/', currentLang)}
             data-astro-reload
-            class="inline-flex items-center font-semibold uppercase tracking-[0.22em] text-base sm:text-xl text-white whitespace-nowrap"
+            class="inline-flex items-center font-semibold uppercase tracking-[0.24em] text-2xl sm:text-3xl text-white whitespace-nowrap"
             style="font-family: 'Garet', 'Montserrat', sans-serif;"
           >
-            <Logo class="text-white" />
+            <Logo class="text-white text-2xl sm:text-3xl" />
           </a>
         </div>
 
         <div class="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            data-open-site-search
+            aria-label="Buscar en todo el sitio"
+            class="text-neutral-300 hover:text-white focus:outline-none rounded-lg p-1.5 inline-flex items-center cursor-pointer transition-colors"
+          >
+            <Icon name="tabler:search" class="w-4 h-4 sm:w-5 sm:h-5" />
+          </button>
+
           <div class="relative inline-flex items-center group" data-lang-switcher-mobile>
             <button
               type="button"
@@ -124,15 +126,15 @@ const currentLang: Lang = getLangFromUrl(Astro);
         </div>
       </div>
 
-      <!-- Fila 2: Navegación principal (solo escritorio, enmarcada entre dos líneas) -->
+      <!-- Fila 2: Navegación principal (sin overflow-x-auto para no cortar submenús) -->
       <nav
-        class="hidden lg:flex h-12 items-center justify-start gap-6 border-t border-b border-white/15 text-sm text-neutral-200 overflow-x-auto overflow-y-visible"
+        class="hidden lg:flex h-12 items-center justify-start gap-6 border-t border-b border-white/15 text-sm text-neutral-200 visible overflow-visible"
         aria-label="Main navigation"
       >
-        <ul class="flex flex-row items-center gap-6 whitespace-nowrap">
+        <ul class="flex flex-row items-center gap-7 whitespace-nowrap">
           {
             links.map(({ text, href, links: subLinks }) => (
-              <li class={subLinks?.length ? 'dropdown relative' : 'relative'}>
+              <li class={subLinks?.length ? 'dropdown group relative' : 'relative'}>
                 {subLinks?.length ? (
                   <>
                     <button
@@ -142,20 +144,22 @@ const currentLang: Lang = getLangFromUrl(Astro);
                       {text}
                       <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 opacity-80" />
                     </button>
-                    <ul class="dropdown-menu hidden lg:absolute left-0 top-full z-50 min-w-[200px] rounded-md border border-white/12 bg-[#030620] py-1.5 shadow-lg">
-                      {subLinks.map(({ text: subText, href: subHref }) => (
-                        <li>
-                          <a
-                            href={subHref}
-                            class:list={[
-                              'block px-4 py-2 text-sm text-neutral-200 hover:bg-white/10 hover:text-white transition-colors',
-                              { 'font-semibold text-white': subHref === currentPath },
-                            ]}
-                          >
-                            {subText}
-                          </a>
-                        </li>
-                      ))}
+                    <ul class="dropdown-menu hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-1 z-50 min-w-[220px]">
+                      <div class="rounded-md border border-white/12 bg-[#030620] py-1.5 shadow-xl">
+                        {subLinks.map(({ text: subText, href: subHref }) => (
+                          <li>
+                            <a
+                              href={subHref}
+                              class:list={[
+                                'block px-4 py-2 text-sm text-neutral-200 hover:bg-white/10 hover:text-white transition-colors',
+                                { 'font-semibold text-white': subHref === currentPath },
+                              ]}
+                            >
+                              {subText}
+                            </a>
+                          </li>
+                        ))}
+                      </div>
                     </ul>
                   </>
                 ) : (
@@ -175,6 +179,27 @@ const currentLang: Lang = getLangFromUrl(Astro);
         </ul>
       </nav>
     </div>
+
+    <!-- Buscador rápido del sitio (Ctrl/Cmd+K o clic en lupa) -->
+    <dialog
+      id="oa-search-dialog"
+      class="m-auto w-full max-w-xl rounded-xl border border-white/15 bg-[#030620] p-0 text-white shadow-2xl backdrop:bg-black/70"
+    >
+      <form method="dialog" class="p-4 border-b border-white/12 flex items-center gap-3">
+        <Icon name="tabler:search" class="w-5 h-5 text-neutral-400 shrink-0" />
+        <input
+          id="oa-search-input"
+          type="search"
+          placeholder="Buscar análisis, comentarios, temas..."
+          class="w-full bg-transparent text-sm text-white placeholder:text-neutral-400 focus:outline-none"
+          autocomplete="off"
+        />
+        <button type="submit" class="text-xs font-mono-tech uppercase text-neutral-400 hover:text-white cursor-pointer">
+          ESC
+        </button>
+      </form>
+      <div id="oa-search-results" class="max-h-80 overflow-y-auto divide-y divide-white/10 text-sm"></div>
+    </dialog>
   </header>
 </aw-header>
 
