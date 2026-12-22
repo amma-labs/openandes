@@ -31,7 +31,7 @@ const posts = (
         ...post,
         slug,
         locale: allFiles[wanted] ? locale : 'es',
-        url: locale === 'es' ? `/analisis/${slug}` : `/${locale}/analisis/${slug}`,
+        url: locale === 'es' ? `/analysis/${slug}` : `/${locale}/analysis/${slug}`,
       };
     })
   )
@@ -61,7 +61,7 @@ const miradas = await Promise.all(
       return {
         ...post,
         slug,
-        url: locale === 'es' ? `/comentarios/${slug}` : `/${locale}/comentarios/${slug}`,
+        url: locale === 'es' ? `/comments/${slug}` : `/${locale}/comments/${slug}`,
       };
     })
 );
@@ -98,7 +98,7 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <div class="font-sans text-[#111827] dark:text-[#f3f4f6]">
+  <div class="font-sans text-neutral-950 dark:text-white">
 
     <!-- ============================================ -->
     <!-- HERO / MAIN GRID                             -->
@@ -108,11 +108,11 @@ const metadata = {
 
         <article class="lg:col-span-8 flex flex-col gap-4 font-sans text-center items-center lg:max-w-[700px] lg:mx-auto">
           <div class="flex items-center gap-3">
-            <span class="inline-block bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-400 font-mono-tech font-bold text-xs uppercase px-2.5 py-1 rounded w-max tracking-wide">
+            <span class="inline-block bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200 font-mono-tech font-bold text-xs uppercase px-2.5 py-1 rounded w-max tracking-wide">
               {mainPost ? mainPost.frontmatter?.category || t.categoryFallback : t.categoryFallback}
             </span>
             {mainPost?.frontmatter?.pubDate && (
-              <span class="text-xs font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-tight">
+              <span class="text-xs font-mono-tech font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-tight">
                 {new Date(mainPost.frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', {
                   year: 'numeric',
                   month: 'long',
@@ -143,48 +143,48 @@ const metadata = {
           </a>
 
           <a href={mainPost?.url || '#'} class="hover:underline">
-            <h1 class="text-3xl sm:text-4xl font-fraunces font-normal tracking-tight text-slate-900 dark:text-white leading-tight">
+            <h1 class="text-3xl sm:text-4xl font-fraunces font-normal tracking-tight text-neutral-950 dark:text-white leading-tight">
               {mainPost?.frontmatter?.title || t.titleFallback}
             </h1>
           </a>
 
           <a href={mainPost?.url || '#'} class="block hover:opacity-90">
-            <p class="font-fraunces font-normal text-xl text-slate-700 dark:text-slate-300 leading-relaxed italic">
+            <p class="font-fraunces font-normal text-xl text-neutral-700 dark:text-neutral-300 leading-relaxed italic">
               {mainPost?.frontmatter?.subtitle || mainPost?.frontmatter?.excerpt || ""}
             </p>
           </a>
 
-          <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+          <div class="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400">
             {mainPost?.frontmatter?.author && (
               <span class="font-medium uppercase tracking-wide">{mainPost.frontmatter.author.toUpperCase()}</span>
             )}
           </div>
         </article>
 
-        <aside class="lg:col-span-4 flex flex-col justify-between lg:border-l lg:border-[#e5e7eb] lg:dark:border-[#2a2a2a] lg:pl-8 font-sans h-full">
+        <aside class="lg:col-span-4 flex flex-col justify-between lg:border-l lg:border-neutral-200 lg:dark:border-white/12 lg:pl-8 font-sans h-full">
           <div class="flex flex-col justify-between h-full gap-5">
             {(tsmcHeroPost ? visiblePosts.slice(0, 4) : visiblePosts.slice(1, 5)).map((post, index, arr) => {
               const frontmatter = post.frontmatter || {};
               const dateStr = frontmatter.pubDate ? new Date(frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', { day: "numeric", month: "short", year: "numeric" }) : "";
               return (
-                <article class={`grid grid-cols-12 gap-3 ${index < arr.length - 1 ? "pb-4 border-b border-[#e5e7eb] dark:border-[#2a2a2a]" : ""} items-center`}>
+                <article class={`grid grid-cols-12 gap-3 ${index < arr.length - 1 ? "pb-4 border-b border-neutral-200 dark:border-white/12" : ""} items-center`}>
                   <div class="col-span-8 flex flex-col gap-1">
-                    <span class="inline-block bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-400 font-mono-tech font-bold text-[10px] uppercase px-2 py-0.5 rounded w-max">
+                    <span class="inline-block bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200 font-mono-tech font-bold text-[10px] uppercase px-2 py-0.5 rounded w-max">
                       {frontmatter.category || t.categoryFallback}
                     </span>
                     <a href={post.url} class="hover:underline">
-                      <h3 class="text-xl font-display font-medium text-slate-900 dark:text-white leading-snug">
+                      <h3 class="text-xl font-display font-medium text-neutral-950 dark:text-white leading-snug">
                         {frontmatter.title || t.noTitle}
                       </h3>
                     </a>
                     {frontmatter.author && (
-                      <p class="text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">{frontmatter.author.toUpperCase()}</p>
+                      <p class="text-xs text-neutral-600 dark:text-neutral-400 font-medium uppercase tracking-wide">{frontmatter.author.toUpperCase()}</p>
                     )}
-                    <div class="text-[10px] font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-tight mt-0.5">
+                    <div class="text-[10px] font-mono-tech font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-tight mt-0.5">
                       {dateStr}
                     </div>
                   </div>
-                  <div class="col-span-4 overflow-hidden rounded">
+                  <div class="col-span-4 overflow-hidden rounded-lg">
                     <a href={post.url}>
                       <img src={frontmatter.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa"} alt={frontmatter.title || t.articleFallback} class="w-full h-20 object-cover hover:scale-105 transition-transform duration-300" />
                     </a>
@@ -201,23 +201,23 @@ const metadata = {
     <!-- ============================================ -->
     <!-- ANÁLISIS & INFORMES TÁCTICOS                 -->
     <!-- ============================================ -->
-    <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl border-b border-[#e5e7eb] dark:border-[#2a2a2a] font-sans">
+    <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl border-b border-neutral-200 dark:border-white/12 font-sans">
       <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold text-[#111827] dark:text-[#f3f4f6]">
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-neutral-950 dark:text-white">
           {t.commentsBriefsTitle}
         </h2>
       </div>
 
       {featuredComentario && (
         <a href={featuredComentario.url} class="block group mb-10">
-          <article class="rounded-2xl overflow-hidden border border-[#e5e7eb] dark:border-[#2a2a2a] bg-[#ffffff] dark:bg-white/5">
+          <article class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-white/12 bg-white dark:bg-white/[0.03]">
             <div class="grid grid-cols-1 lg:grid-cols-2">
               <div class="p-6 sm:p-8 flex flex-col justify-center gap-3">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="bg-[#1344e7] text-white font-mono-tech font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-widest">
+                  <span class="bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-mono-tech font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-widest">
                     {featuredComentario.frontmatter?.badge || 'EXPERT TAKE'}
                   </span>
-                  <span class="text-[10px] font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-widest">
+                  <span class="text-[10px] font-mono-tech font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-widest">
                     {featuredComentario.frontmatter?.pubDate
                       ? new Date(featuredComentario.frontmatter.pubDate).toLocaleDateString(
                           locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN',
@@ -226,15 +226,15 @@ const metadata = {
                       : ''}
                   </span>
                 </div>
-                <h3 class="font-sans text-2xl sm:text-3xl font-bold text-[#111827] dark:text-[#f3f4f6] leading-tight tracking-tight">
+                <h3 class="font-sans text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white leading-tight tracking-tight">
                   {featuredComentario.frontmatter?.title}
                 </h3>
                 {(featuredComentario.frontmatter?.subtitle || featuredComentario.frontmatter?.excerpt) && (
-                  <p class="font-fraunces font-normal italic text-lg text-slate-800 dark:text-slate-300 leading-relaxed">
+                  <p class="font-fraunces font-normal italic text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     {featuredComentario.frontmatter?.subtitle || featuredComentario.frontmatter?.excerpt}
                   </p>
                 )}
-                <p class="text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">
+                <p class="text-xs text-neutral-600 dark:text-neutral-400 font-medium uppercase tracking-wide">
                   {(featuredComentario.frontmatter?.author || '').toUpperCase()}
                 </p>
               </div>
@@ -264,15 +264,15 @@ const metadata = {
 
       <!-- Brief principal: Informe #2 -->
       {mainReport && (
-        <a href={`${locale === 'es' ? '' : `/${locale}`}/monitor/${getReportSlug(mainReport.id)}`} class="block group mb-10">
-          <article class="rounded-2xl overflow-hidden border border-[#e5e7eb] dark:border-[#2a2a2a] bg-[#e2f3ff]/50 dark:bg-white/5">
+        <a href={`${locale === 'es' ? '' : `/${locale}`}/research/${getReportSlug(mainReport.id)}`} class="block group mb-10">
+          <article class="rounded-2xl overflow-hidden border border-neutral-200 dark:border-white/12 bg-neutral-50 dark:bg-white/[0.03]">
             <div class="grid grid-cols-1 lg:grid-cols-4">
               <div class="lg:col-span-1 p-6 sm:p-8 flex flex-col justify-center gap-3">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="bg-[#1344e7] text-white font-mono-tech font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-widest">{t.reportBadge}</span>
-                  <span class="text-[10px] font-mono-tech font-bold text-[#1344e7] dark:text-[#5b8def] uppercase tracking-widest">{t.researchBadge}</span>
+                  <span class="bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-mono-tech font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-widest">{t.reportBadge}</span>
+                  <span class="text-[10px] font-mono-tech font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-widest">{t.researchBadge}</span>
                 </div>
-                <p class="font-fraunces font-normal italic text-lg text-slate-800 dark:text-slate-300 leading-relaxed">
+                <p class="font-fraunces font-normal italic text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
                   {mainReport.data.subtitle || mainReport.data.summary || ''}
                 </p>
               </div>
@@ -298,20 +298,20 @@ const metadata = {
               )
             : '';
           return (
-            <article class="flex flex-col gap-3 p-4 rounded-lg bg-[#e2f3ff]/50 dark:bg-white/5 border border-[#e5e7eb] dark:border-[#2a2a2a] hover:opacity-100 transition-opacity">
+            <article class="flex flex-col gap-3 p-4 rounded-2xl bg-neutral-50 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/12 hover:opacity-100 transition-opacity">
               <a href={brief.url}>
-                <div class="overflow-hidden rounded h-40 bg-slate-200 dark:bg-slate-800">
+                <div class="overflow-hidden rounded-xl h-40 bg-neutral-100 dark:bg-neutral-900">
                   <img src={fm.image} alt={fm.title || ''} class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
               </a>
               <div class="flex items-center justify-between text-xs">
-                <span class="bg-[#1344e7] text-white font-mono-tech font-bold px-2 py-0.5 rounded uppercase">{fm.badge || t.miradas2050}</span>
-                <span class="text-[#1344e7] dark:text-[#5b8def] font-mono-tech font-bold">{displayDate}</span>
+                <span class="bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-mono-tech font-bold px-2 py-0.5 rounded uppercase">{fm.badge || t.miradas2050}</span>
+                <span class="text-neutral-600 dark:text-neutral-300 font-mono-tech font-bold">{displayDate}</span>
               </div>
               <a href={brief.url} class="hover:underline">
-                <h3 class="text-lg font-display font-medium text-slate-800 dark:text-slate-200 leading-tight">{fm.title || ''}</h3>
+                <h3 class="text-lg font-display font-medium text-neutral-900 dark:text-neutral-100 leading-tight">{fm.title || ''}</h3>
               </a>
-              <p class="text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">{(fm.author || '').toUpperCase()}</p>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 font-medium uppercase tracking-wide">{(fm.author || '').toUpperCase()}</p>
             </article>
           );
         })}
