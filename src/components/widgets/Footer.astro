@@ -51,8 +51,21 @@ const t = useTranslations(lang);
         </div>
       </div>
 
-      <div class="col-span-12 lg:col-span-7 lg:border-l lg:border-neutral-200 lg:dark:border-white/12 lg:pl-8">
-        <p class="font-fraunces italic text-sm sm:text-base leading-relaxed text-neutral-600 dark:text-neutral-400">{t.footer.missionStatement}</p>
+      <div class="col-span-12 lg:col-span-7 lg:border-l lg:border-neutral-200 lg:dark:border-white/12 lg:pl-8 flex flex-col justify-between gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p class="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-500 dark:text-neutral-400" style="font-family: 'Garet', sans-serif;">
+            #tomorrowing
+          </p>
+          <a
+            href="mailto:contacto@openandes.org?subject=Contacto%20Open%20Andes"
+            class="px-6 py-3 rounded-full bg-neutral-950 dark:bg-white text-white dark:text-[#030620] text-sm font-semibold hover:opacity-90 transition whitespace-nowrap w-fit"
+          >
+            {lang === 'en' ? 'Start a conversation' : lang === 'zh' ? '开始对话' : 'Iniciar conversación'}
+          </a>
+        </div>
+        <p class="font-fraunces italic text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          {t.footer.missionStatement}
+        </p>
       </div>
 
     </div>
