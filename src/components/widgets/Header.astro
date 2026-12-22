@@ -192,7 +192,7 @@ const currentLang: Lang = getLangFromUrl(Astro);
     transition: transform 0.3s ease;
   }
 
-  @media (min-width: 1280px) {
+  @media (min-width: 1024px) {
     .nav-underline:hover::after {
       transform: scaleX(1);
     }
@@ -213,7 +213,8 @@ const currentLang: Lang = getLangFromUrl(Astro);
     connectedCallback() {
       const header = this.querySelector<HTMLElement>("#header");
       const toggle = this.querySelector<HTMLElement>("[data-aw-toggle-menu]");
-      const nav = this.querySelector<HTMLElement>("#header nav");
+      const desktopNav = this.querySelector<HTMLElement>("#header nav[aria-label=\"Main navigation\"]");
+      const nav = this.querySelector<HTMLElement>("[data-aw-mobile-nav]") ?? desktopNav;
 
       this.updateActiveLinks();
       document.addEventListener("astro:page-load", this.onPageLoad);
@@ -222,15 +223,15 @@ const currentLang: Lang = getLangFromUrl(Astro);
         toggle?.classList.remove("expanded");
         toggle?.setAttribute("aria-expanded", "false");
         document.body.classList.remove("overflow-hidden");
-        header?.classList.remove("h-screen", "expanded", "bg-page");
+        header?.classList.remove("expanded", "bg-page");
         nav?.classList.add("hidden");
+        nav?.querySelectorAll("details[open]").forEach((d) => d.removeAttribute("open"));
       };
 
       toggle?.addEventListener("click", () => {
         const expanded = toggle.classList.toggle("expanded");
         toggle.setAttribute("aria-expanded", String(expanded));
         document.body.classList.toggle("overflow-hidden", expanded);
-        header?.classList.toggle("h-screen");
         header?.classList.toggle("expanded");
         header?.classList.toggle("bg-page");
         nav?.classList.toggle("hidden");
@@ -243,7 +244,7 @@ const currentLang: Lang = getLangFromUrl(Astro);
         if (link) link.blur();
       });
 
-      this.mql = window.matchMedia("(min-width: 1280px)");
+      this.mql = window.matchMedia("(min-width: 1024px)");
       this.onMqlChange = (e: MediaQueryListEvent) => {
         if (e.matches) {
           closeMenu();
