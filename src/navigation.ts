@@ -34,8 +34,8 @@ export function headerData(lang: Lang = 'es'): HeaderData {
       {
         text: t.nav.publications,
         links: [
-          { text: t.nav.articles, href: localizedPath('/analisis', lang) },
-          { text: t.nav.commentary, href: localizedPath('/comentarios', lang) },
+          { text: t.nav.articles, href: localizedPath('/analysis', lang) },
+          { text: t.nav.commentary, href: localizedPath('/comments', lang) },
           { text: t.nav.research, href: localizedPath('/research', lang) },
         ],
       },

@@ -132,6 +132,66 @@
       "source": "/zh/expertos/:slug*",
       "destination": "/zh/about/:slug*",
       "permanent": true
+    },
+    {
+      "source": "/analisis",
+      "destination": "/analysis",
+      "permanent": true
+    },
+    {
+      "source": "/analisis/:slug*",
+      "destination": "/analysis/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/en/analisis",
+      "destination": "/en/analysis",
+      "permanent": true
+    },
+    {
+      "source": "/en/analisis/:slug*",
+      "destination": "/en/analysis/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/zh/analisis",
+      "destination": "/zh/analysis",
+      "permanent": true
+    },
+    {
+      "source": "/zh/analisis/:slug*",
+      "destination": "/zh/analysis/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/comentarios",
+      "destination": "/comments",
+      "permanent": true
+    },
+    {
+      "source": "/comentarios/:slug*",
+      "destination": "/comments/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/en/comentarios",
+      "destination": "/en/comments",
+      "permanent": true
+    },
+    {
+      "source": "/en/comentarios/:slug*",
+      "destination": "/en/comments/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/zh/comentarios",
+      "destination": "/zh/comments",
+      "permanent": true
+    },
+    {
+      "source": "/zh/comentarios/:slug*",
+      "destination": "/zh/comments/:slug*",
+      "permanent": true
     }
   ]
 }
