@@ -178,7 +178,7 @@ export const en = {
       tagline: 'Executive Sessions',
       heroTitle: 'Executive Roundtables & Strategic Intelligence',
       heroSubtitle:
-        'Closed-door sessions and applied analysis on geopolitical risk, supply chains, and tech disruptions for decision-makers.',
+        'Closed-door sessions and applied analysis on geopolitical risk, supply chains, and technological shifts for decision-makers.',
       ctaAgenda2050Lab: 'Session Schedule',
       statsTitle: 'Executive Session Track Record',
       statsSubtitle:
@@ -188,29 +188,29 @@ export const en = {
       statManagement: 'Centralized Access',
       contentGeopoliticsTitle: 'Long-Term Governance and Strategic Risk',
       contentGeopoliticsDesc:
-        'Anticipating regulatory shifts, geoeconomic friction, and corporate blind spots for executive decisions.',
+        'Tracking regulatory shifts, strategic realignments, and corporate blind spots for board and committee decisions.',
       contentTrainingTitle: 'Infrastructure, Near Space and Corridors',
       contentTrainingDesc:
         'Logistics resilience, orbital connectivity, critical minerals, and continuity of strategic assets.',
       lab2050Title: 'Core Tracks',
       lab2050Desc:
-        'Beyond the Future themes translated into strategic exposure, regulation, and business continuity.',
+        'Beyond the Future themes translated into capital exposure, regulation, and business continuity.',
       contentForesightTitle: 'AI, Brain Data and Tech Frontiers',
       contentForesightDesc:
         'Operational, privacy, and competitive implications of autonomous systems and neurotechnology.',
       contentInnovationTitle: 'Synthetic Biology, Longevity and Supply Chains',
       contentInnovationDesc:
-        'Shifts in inputs, health, agribusiness, and business models driven by new biotech capabilities.',
+        'Shifts in inputs, health, agribusiness, and operating models driven by biotech capabilities.',
       faqsTitle: 'Frequently Asked Questions',
       faq1Title: 'How are access and schedules managed?',
       faq1Desc:
         'All invitations, RSVPs, and session calendars are managed centrally through Luma.',
       faq2Title: 'What is the format of these sessions?',
       faq2Desc:
-        'We prioritize closed-door roundtables for executives and decision-makers, alongside strategic briefings on risk and emerging trends.',
+        'Closed-door roundtables for executives and decision-makers, paired with focused briefings on risk and structural trends.',
       faq3Title: 'How can I request a private session or partnership?',
       faq3Desc:
-        'Reach out via our contact form to schedule a tailored briefing or co-host a sector roundtable.',
+        'Write directly to contacto@openandes.org to schedule a tailored briefing or co-host a sector roundtable.',
       ctaTitle: 'Executive Schedule',
       ctaSubtitle:
         'Review upcoming sessions and request access to our closed-door strategic roundtables.',

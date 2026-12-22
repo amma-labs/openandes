@@ -176,45 +176,45 @@ export const zh = {
     },
     eventos: {
       metaTitle: '活动 — Open Andes',
-      tagline: '高管会议',
+      tagline: '高管闭门会',
       heroTitle: '高管圆桌与战略情报',
       heroSubtitle:
-        '面向决策者的闭门会议与应用分析，聚焦地缘政治风险、供应链韧性与技术变革。',
+        '面向决策者的闭门会谈与应用研判，聚焦地缘政治风险、供应链韧性与技术演进。',
       ctaAgenda2050Lab: '会议日程',
-      statsTitle: '高管会议历程',
+      statsTitle: '高管会议记录',
       statsSubtitle:
         'Open Andes 2025-2026 周期闭门圆桌、战略简报与专题工作会议记录。',
-      statEvents: '高管会议',
-      statLabs: '核心战略方向',
-      statManagement: '统一管理',
+      statEvents: '高管场次',
+      statLabs: '核心议题',
+      statManagement: '集中席位管理',
       contentGeopoliticsTitle: '长期治理与战略风险',
       contentGeopoliticsDesc:
-        '预判监管变化、地缘经济摩擦与企业决策盲点。',
+        '追踪监管转向、地缘格局调整与决策盲点，服务董事会与投委会研判。',
       contentTrainingTitle: '基础设施、近地空间与走廊',
       contentTrainingDesc:
-        '供应链韧性、轨道互联、关键矿产与战略资产连续性。',
-      lab2050Title: '核心议题方向',
+        '物流韧性、轨道互联、关键矿产与战略资产连续性。',
+      lab2050Title: '核心议题',
       lab2050Desc:
-        '将 Beyond the Future 主题转化为战略敞口、监管演进与业务连续性洞察。',
+        '将 Beyond the Future 议题转化为资本敞口、监管演进与业务连续性判断。',
       contentForesightTitle: '人工智能、脑数据与科技前沿',
       contentForesightDesc:
-        '自主系统与神经技术在运营、隐私和竞争层面的影响。',
+        '自主系统与神经技术在运营、隐私与竞争层面的影响。',
       contentInnovationTitle: '合成生物学、长寿科技与产业链',
       contentInnovationDesc:
-        '生物技术突破对原材料、医疗健康、农业与商业模式的重塑。',
+        '生物技术演进对原材料、医疗健康、农业与商业模式的影响。',
       faqsTitle: '常见问题',
       faq1Title: '如何管理参会与日程？',
       faq1Desc:
-        '所有邀请、确认与会议日程均通过 Luma 统一管理。',
+        '所有邀请、确认与会期安排均通过 Luma 统一管理。',
       faq2Title: '会议采用什么形式？',
       faq2Desc:
-        '以面向高管和决策者的闭门圆桌为主，辅以聚焦风险与趋势的战略简报。',
-      faq3Title: '如何申请专场会议或合作？',
+        '以面向高管与决策者的闭门圆桌为主，辅以聚焦风险与结构性趋势的简报。',
+      faq3Title: '如何申请专场简报或合作？',
       faq3Desc:
-        '请通过联系表单沟通，以安排定制简报或联合举办行业圆桌。',
+        '请直接致信 contacto@openandes.org，预约定制简报或联合举办行业圆桌。',
       ctaTitle: '高管日程',
       ctaSubtitle:
-        '查看近期会议并申请参与我们的闭门战略圆桌。',
+        '查阅近期场次并申请参与闭门战略圆桌。',
     },
   },
 } satisfies UIStrings;
