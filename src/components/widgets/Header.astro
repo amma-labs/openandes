@@ -7,7 +7,7 @@ import Button from '~/components/ui/Button.astro';
 
 import { trimSlash, getAsset } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
-import { getLangFromUrl, getLocalizedPath, languages, type Lang } from '~/i18n/ui';
+import { getLangFromUrl, getLocalizedPath, languages, useTranslations, type Lang } from '~/i18n/ui';
 
 interface Link {
   text?: string;
@@ -47,6 +47,7 @@ const {
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
 
 const currentLang: Lang = getLangFromUrl(Astro);
+const t = useTranslations(currentLang);
 
 const newsletterLabels: Record<Lang, string> = {
   es: 'Suscríbete al newsletter',
