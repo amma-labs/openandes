@@ -17,7 +17,7 @@ export const en = {
     experts: 'Who We Are',
     publications: 'Publications',
     articles: 'Articles',
-    research: 'Research',
+    research: 'Reports',
     analysis: 'Analysis',
     commentary: 'Commentary',
     events: 'Events',
@@ -114,14 +114,14 @@ export const en = {
 
   pages: {
     monitor: {
-      metaDesc: 'Monitor of Open Andes research on LatAm-Asia geoeconomics, logistics and finance.',
-      metaTitle: 'LatAm-Asia Research — OpenAndes',
-      tagline: 'Research',
-      heroTitle: 'LatAm-Asia',
+      metaDesc: 'Open Andes reports on LatAm-Asia geoeconomics, logistics, and finance.',
+      metaTitle: 'Reports — Open Andes',
+      tagline: 'Reports',
+      heroTitle: 'Reports',
       heroDesc:
-        'is an applied research initiative by Open Andes dedicated to the geoeconomic, logistical, and financial analysis of relations between Latin America and the Indo-Pacific Basin.',
+        'Applied research reports by Open Andes on geoeconomics, logistics, and finance across the LatAm-Asia corridor.',
       previousReports: 'Previous reports',
-      emptyState: 'No publications yet.',
+      emptyState: 'No publications available yet.',
     },
     notFound: {
       metaTitle: 'Error 404',

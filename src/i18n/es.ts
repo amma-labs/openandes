@@ -18,7 +18,7 @@ export const es = {
     experts: 'Quiénes somos',
     publications: 'Publicaciones',
     articles: 'Artículos',
-    research: 'Investigaciones',
+    research: 'Informes',
     analysis: 'Análisis',
     commentary: 'Comentarios',
     events: 'Eventos',
@@ -116,12 +116,12 @@ export const es = {
 
   pages: {
     monitor: {
-      metaDesc: 'Monitor de investigaciones de Open Andes sobre geoeconomía, logística y finanzas LatAm-Asia.',
-      metaTitle: 'Investigación LatAm-Asia — OpenAndes',
-      tagline: 'Investigación',
-      heroTitle: 'LatAm-Asia',
+      metaDesc: 'Informes de Open Andes sobre geoeconomía, logística y finanzas LatAm-Asia.',
+      metaTitle: 'Informes — Open Andes',
+      tagline: 'Informes',
+      heroTitle: 'Informes',
       heroDesc:
-        'es una iniciativa de investigación aplicada de Open Andes dedicada al análisis geoeconómico, logístico y financiero de las relaciones entre América Latina y la Cuenca del Indo-Pacífico.',
+        'Informes de investigación aplicada de Open Andes sobre geoeconomía, logística y finanzas en el corredor LatAm-Asia.',
       previousReports: 'Informes anteriores',
       emptyState: 'No hay publicaciones aún.',
     },

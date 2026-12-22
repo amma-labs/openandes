@@ -18,7 +18,7 @@ export const zh = {
     experts: '关于我们',
     publications: '出版物',
     articles: '文章',
-    research: '研究',
+    research: '报告',
     analysis: '分析',
     commentary: '评论',
     events: '活动',
@@ -115,14 +115,14 @@ export const zh = {
 
   pages: {
     monitor: {
-      metaDesc: 'Open Andes 关于拉美-亚洲地缘经济、物流和金融研究的监测。',
-      metaTitle: '拉丁美洲—亚洲研究 — OpenAndes',
-      tagline: '研究',
-      heroTitle: '拉丁美洲—亚洲',
+      metaDesc: 'Open Andes 关于拉美—亚洲地缘经济、物流与金融的研究报告。',
+      metaTitle: '报告 — Open Andes',
+      tagline: '报告',
+      heroTitle: '报告',
       heroDesc:
-        '是 Open Andes 应用研究计划，专注于拉丁美洲与印度洋—太平洋盆地关系的地缘经济、物流与金融分析。',
+        'Open Andes 围绕拉美—亚洲走廊地缘经济、物流与金融发布的应用研究报告。',
       previousReports: '往期报告',
-      emptyState: '暂无出版物。',
+      emptyState: '暂无发布内容。',
     },
     notFound: {
       metaTitle: '错误 404',
