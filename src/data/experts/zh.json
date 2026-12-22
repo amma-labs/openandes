@@ -181,5 +181,25 @@
       "email": "",
       "image": "/images/experts-profile/lourdes-delgado.webp"
     }
-  ]
+  ],
+  "institutional": {
+    "eyebrow": "关于我们",
+    "sectionHeading": "定位、宗旨与使命。",
+    "identityLabel": "定位",
+    "identity": "面向董事会、基金、物流运营商与工业企业的去中心化地缘政治、地缘经济与前瞻情报网络。",
+    "purposeLabel": "宗旨",
+    "purpose": "将基础设施、贸易、监管与领土变量转化为可核验的高管判断，支撑资本配置、扩张与企业风险管理。",
+    "missionLabel": "使命",
+    "mission": "围绕关键供应链、矿山到港口物流、海事治理及拉美与亚太竞争提供应用情报、高管简报与风险评估，以可追溯证据支撑商业与战略决策。",
+    "visionLabel": "愿景",
+    "vision": "在南太平洋建立具有长期公信力的 B2B 情报合作标杆，不随短期周期或风向摇摆。",
+    "principleLabel": "机构原则",
+    "principle": "保持分析独立、信源严谨、多方协同与克制的编辑标准，以分析师与顾问网络作为决策层的执行支撑。",
+    "directoryHeading": "专家与分析师团队。",
+    "ctaPrimaryLabel": "查看业务",
+    "ctaPrimaryHref": "/zh/what-we-do",
+    "ctaSecondaryLabel": "发起交流",
+    "ctaSecondaryHref": "/zh/what-we-do#brief",
+    "footerMark": "#tomorrowing"
+  }
 }

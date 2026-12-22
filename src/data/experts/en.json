@@ -181,5 +181,25 @@
       "email": "",
       "image": "/images/experts-profile/lourdes-delgado.webp"
     }
-  ]
+  ],
+  "institutional": {
+    "eyebrow": "Who We Are",
+    "sectionHeading": "Identity, purpose, and mandate.",
+    "identityLabel": "Identity",
+    "identity": "A decentralized geopolitical, geoeconomic, and foresight intelligence network built for boards, funds, logistics operators, and industrial firms.",
+    "purposeLabel": "Purpose",
+    "purpose": "Turn infrastructure, trade, regulatory, and territorial variables into verifiable executive judgment for capital allocation, expansion, and corporate risk management.",
+    "missionLabel": "Mission",
+    "mission": "Deliver applied intelligence, executive briefings, and risk assessments on critical supply chains, mine-to-port logistics, maritime governance, and Latin America–Asia competition, backed by traceable evidence.",
+    "visionLabel": "Vision",
+    "vision": "Establish Open Andes as a benchmark B2B intelligence partner in the South Pacific, maintaining analytical authority over time without chasing cycles or trends.",
+    "principleLabel": "Institutional principle",
+    "principle": "Analytical independence, source rigor, multi-actor coordination, and editorial restraint, with our analyst and advisor network serving as operational backing for leadership.",
+    "directoryHeading": "Team and analysts.",
+    "ctaPrimaryLabel": "See what we do",
+    "ctaPrimaryHref": "/en/what-we-do",
+    "ctaSecondaryLabel": "Start a conversation",
+    "ctaSecondaryHref": "/en/what-we-do#brief",
+    "footerMark": "#tomorrowing"
+  }
 }
