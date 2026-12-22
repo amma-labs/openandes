@@ -116,10 +116,9 @@ export const en = {
     monitor: {
       metaDesc: 'Open Andes reports on LatAm-Asia geoeconomics, logistics, and finance.',
       metaTitle: 'Reports — Open Andes',
-      tagline: 'Reports',
       heroTitle: 'Reports',
       heroDesc:
-        'Applied research reports by Open Andes on geoeconomics, logistics, and finance across the LatAm-Asia corridor.',
+        'Applied research desks by Open Andes on geoeconomics, logistics, and finance across the LatAm-Asia corridor.',
       previousReports: 'Previous reports',
       emptyState: 'No publications available yet.',
     },

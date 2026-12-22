@@ -117,10 +117,9 @@ export const zh = {
     monitor: {
       metaDesc: 'Open Andes 关于拉美—亚洲地缘经济、物流与金融的研究报告。',
       metaTitle: '报告 — Open Andes',
-      tagline: '报告',
       heroTitle: '报告',
       heroDesc:
-        'Open Andes 围绕拉美—亚洲走廊地缘经济、物流与金融发布的应用研究报告。',
+        'Open Andes 围绕拉美—亚洲走廊地缘经济、物流与金融设立的应用研究专席。',
       previousReports: '往期报告',
       emptyState: '暂无发布内容。',
     },
