@@ -95,6 +95,29 @@ const metadata = {
   description: t.metaDesc,
   ignoreTitleTemplate: true,
 };
+const expertsDataModule = (await import(`../data/experts/${locale}.json`).catch(
+  () => import('../data/experts/es.json')
+)) as { default?: { experts?: Array<Record<string, any>> } };
+const allExperts = expertsDataModule.default?.experts || [];
+
+const targetNames = [
+  'Joaquín Vigueras',
+  'Anthony Medina Rivas Plata',
+  'Esteban Silva Navarro',
+  'Nahuel Agustín Bento',
+  'Lautaro Ezequiel Pittier',
+  'Álvaro Recabal Cervantes',
+];
+
+const keywordsByName: Record<string, string[]> = {
+  'Joaquín Vigueras': ['Estrategia & Operaciones', 'Riesgo', 'Escenarios', 'Mercados emergentes'],
+  'Anthony Medina Rivas Plata': ['Relaciones internacionales', 'Historia económica', 'Gobernanza', 'Políticas públicas'],
+  'Esteban Silva Navarro': ['Estudios migratorios', 'Relaciones internacionales', 'Prospectiva'],
+  'Nahuel Agustín Bento': ['Derechos fundamentales', 'Derecho internacional', 'Estado y poder económico'],
+  'Lautaro Ezequiel Pittier': ['Derecho constitucional', 'Derechos humanos', 'Asuntos jurídicos'],
+  'Álvaro Recabal Cervantes': ['Estrategia militar', 'Geopolítica', 'Conflictos armados'],
+};
+
 const featuredTeam = targetNames
   .map((targetName) => allExperts.find((m) => m.name === targetName))
   .filter((m): m is Record<string, any> => Boolean(m))
@@ -102,99 +125,6 @@ const featuredTeam = targetNames
     ...m,
     keywords: keywordsByName[m.name] || [],
   }));
-
-const methodSteps = [
-  { num: '01', title: 'Señal en terreno', desc: 'Puertos, corredores, regulación y territorio antes de que sea titular.' },
-  { num: '02', title: 'Cruce comercial y político', desc: 'Impacto en costos, cadenas, capital y reglas entre América, Asia y Europa.' },
-  { num: '03', title: 'Escenarios explícitos', desc: 'Rutas y supuestos claros para no operar a ciegas.' },
-  { num: '04', title: 'Decisión B2B', desc: 'Riesgos, ventanas y movimientos concretos para directorio y gerencia.' },
-];
-
-const chartCopy =
-  locale === 'es'
-    ? {
-        c1Eyebrow: 'TIEMPO DE TRÁNSITO · PACÍFICO SUR → ASIA',
-        c1Badge: 'CORREDOR DIRECTO CHANCAY–SHANGHÁI',
-        c1Title: 'El corredor directo recorta unos 10 días hacia Shanghái',
-        c1Subtitle: 'Tiempo de tránsito marítimo estimado, Pacífico Sur–Asia (en días)',
-        c1Subhead: 'Tránsito directo Chancay–Shanghái vs. ruta tradicional*',
-        c1Desc: 'Estimación comparativa de días de viaje entre rutas',
-        c1Unit: 'días',
-        c1Row1: 'Ruta tradicional',
-        c1Val1: '~33 días',
-        c1Row2: 'Chancay–Shanghái',
-        c1Val2: '23 días',
-        c1Callout: '~10 días menos de navegación',
-        c1Note: '*Reducción estimada de costos logísticos >20% en corredor directo; 502.646 TEU movilizados en Chancay al primer año comercial (a may. 2026).',
-        c1Source: 'Monitor LatAm–Asia, Open Andes',
-
-        c2Title: 'La concentración es mayor en refinación que en extracción',
-        c2Subtitle: 'Participación de los tres principales actores globales en litio, 2024 (en %)',
-        c2Subhead: 'Concentración top-3 global: minería frente a refinación*',
-        c2Desc: 'Porcentaje de capacidad/producción concentrado en los tres primeros países/operadores',
-        c2Row1: 'Extracción (minería)',
-        c2Val1: '77%',
-        c2Row2: 'Refinación global',
-        c2Val2: '96%',
-        c2Callout: '+19 puntos de concentración en refinación',
-        c2Note: '*Contexto regional: 38,3% de reservas de litio y 32,5% de cobre en América Latina (OCDE 2026); ~20% promedio refinado en la región sobre lo extraído (2025).',
-        c2Source: 'IEA · OCDE · Open Andes',
-
-        c3Title: 'USD 13.030M comprometidos en el eje andino-pacífico',
-        c3Subtitle: 'Inversión neta anunciada por firmas chinas en Perú y Chile, 2025–2026 (en miles de millones de USD)',
-        c3Subhead: 'Capital comprometido y horizonte regulatorio de referencia*',
-        c3Desc: 'Escala comparativa sobre el total acumulado de USD 13.030M (USD 13,03 mil millones)',
-        c3Row1: 'Perú y Chile (2025–2026)',
-        c3Val1: 'USD 13.030M',
-        c3Callout: 'Marco RIGI: 30 años (> USD 200M) · Desvíos de 10–14 días (+USD 1,2–1,8M/viaje)',
-        c3Note: '*Inversión neta comprometida por firmas chinas en Perú y Chile (2025–2026); estabilidad legal, cambiaria y fiscal a 30 años bajo RIGI en proyectos > USD 200M.',
-        c3Source: 'Monitor LatAm–Asia · Open Andes',
-      }
-    : {
-        c1Eyebrow: 'TRANSIT TIME · SOUTH PACIFIC → ASIA',
-        c1Badge: 'CHANCAY–SHANGHAI DIRECT CORRIDOR',
-        c1Title: 'Direct corridor cuts roughly 10 days to Shanghai',
-        c1Subtitle: 'Estimated maritime transit time, South Pacific–Asia (in days)',
-        c1Subhead: 'Chancay–Shanghai direct corridor vs. traditional route*',
-        c1Desc: 'Comparative estimate of sailing days across routes',
-        c1Unit: 'days',
-        c1Row1: 'Traditional route',
-        c1Val1: '~33 days',
-        c1Row2: 'Chancay–Shanghai',
-        c1Val2: '23 days',
-        c1Callout: '~10 fewer days at sea',
-        c1Note: '*Estimated logistics cost reduction >20% on direct corridor; 502,646 TEU handled at Chancay in its first commercial year (as of May 2026).',
-        c1Source: 'Monitor LatAm–Asia, Open Andes',
-
-        c2Title: 'Concentration is higher in refining than in mining',
-        c2Subtitle: 'Share of top three global players in lithium, 2024 (in %)',
-        c2Subhead: 'Top-3 global concentration: mining vs. refining*',
-        c2Desc: 'Share of capacity/output concentrated in the top three countries/operators',
-        c2Row1: 'Mining (extraction)',
-        c2Val1: '77%',
-        c2Row2: 'Global refining',
-        c2Val2: '96%',
-        c2Callout: '+19 percentage points of concentration in refining',
-        c2Note: '*Regional context: 38.3% of lithium reserves and 32.5% of copper reserves in Latin America (OECD 2026); ~20% average share refined regionally out of mined output (2025).',
-        c2Source: 'IEA · OECD · Open Andes',
-
-        c3Title: 'USD 13,030M committed across the Andean-Pacific axis',
-        c3Subtitle: 'Net investment announced by Chinese firms in Peru and Chile, 2025–2026 (USD billions)',
-        c3Subhead: 'Committed capital and regulatory reference horizon*',
-        c3Desc: 'Comparative scale against USD 13,030M total (USD 13.03 billion)',
-        c3Row1: 'Peru & Chile (2025–2026)',
-        c3Val1: 'USD 13,030M',
-        c3Callout: 'RIGI regime: 30 years (> USD 200M) · 10–14 day detours (+USD 1.2–1.8M/voyage)',
-        c3Note: '*Net investment committed by Chinese firms in Peru and Chile (2025–2026); 30-year legal, FX and tax stability under RIGI for projects > USD 200M.',
-        c3Source: 'Monitor LatAm–Asia · Open Andes',
-      };
-
-const metadata = {
-  title: `[TEST APPLE B2B] ${dict.meta.siteTitle}`,
-  description: t.metaDesc,
-  ignoreTitleTemplate: true,
-};
-
 ---
 
 <Layout metadata={metadata}>
