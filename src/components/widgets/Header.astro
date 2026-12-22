@@ -75,14 +75,6 @@ const currentLang: Lang = getLangFromUrl(Astro);
         </div>
 
         <div class="flex items-center justify-end gap-2">
-          <button
-            type="button"
-            data-open-site-search
-            aria-label="Buscar en todo el sitio"
-            class="text-neutral-300 hover:text-white focus:outline-none rounded-lg p-1.5 inline-flex items-center cursor-pointer transition-colors"
-          >
-            <Icon name="tabler:search" class="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
 
           <div class="relative inline-flex items-center group" data-lang-switcher-mobile>
             <button
@@ -179,27 +171,6 @@ const currentLang: Lang = getLangFromUrl(Astro);
         </ul>
       </nav>
     </div>
-
-    <!-- Buscador rápido del sitio (Ctrl/Cmd+K o clic en lupa) -->
-    <dialog
-      id="oa-search-dialog"
-      class="m-auto w-full max-w-xl rounded-xl border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#030620] p-0 text-neutral-950 dark:text-white shadow-2xl backdrop:bg-black/70"
-    >
-      <form method="dialog" class="p-4 border-b border-white/12 flex items-center gap-3">
-        <Icon name="tabler:search" class="w-5 h-5 text-neutral-400 shrink-0" />
-        <input
-          id="oa-search-input"
-          type="search"
-          placeholder="Buscar análisis, comentarios, temas..."
-          class="w-full bg-transparent text-sm text-white placeholder:text-neutral-400 focus:outline-none"
-          autocomplete="off"
-        />
-        <button type="submit" class="text-xs font-mono-tech uppercase text-neutral-400 hover:text-white cursor-pointer">
-          ESC
-        </button>
-      </form>
-      <div id="oa-search-results" class="max-h-80 overflow-y-auto divide-y divide-white/10 text-sm"></div>
-    </dialog>
   </header>
 </aw-header>
 
