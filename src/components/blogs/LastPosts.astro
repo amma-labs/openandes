@@ -84,7 +84,7 @@ const lastFuturesLab = getLastPost(futuresLabPosts);
 <div class="space-y-8 mt-8">
 
   <!-- 2050 Futures Lab -->
-  <article class="p-6 sm:p-8 bg-[#ffffff] dark:bg-white/5 rounded-lg border border-[#e5e7eb] dark:border-[#2a2a2a]">
+  <article class="p-6 sm:p-8 bg-[#ffffff] dark:bg-white/5 rounded-lg border border-neutral-200 dark:border-white/12">
     <div class="flex items-center gap-2 mb-5">
       <img
         src="https://substackcdn.com/image/fetch/$s_!qnb5!,w_48,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7d01f6a5-7f87-497b-aa94-bd8d7a6b956f_270x270.png"
@@ -94,9 +94,9 @@ const lastFuturesLab = getLastPost(futuresLabPosts);
       <h3 class="text-xl font-bold text-[#111827] dark:text-[#f3f4f6]">2050 Futures Lab</h3>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-5 border-t border-[#e5e7eb] dark:border-[#2a2a2a]">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-5 border-t border-neutral-200 dark:border-white/12">
 
-      <div class="lg:order-last lg:border-l lg:border-[#e5e7eb] lg:dark:border-[#2a2a2a] lg:pl-8">
+      <div class="lg:order-last lg:border-l lg:border-neutral-200 lg:dark:border-white/12 lg:pl-8">
         {lastFuturesLab ? (
           <>
             {lastFuturesLab.image && (
@@ -118,7 +118,7 @@ const lastFuturesLab = getLastPost(futuresLabPosts);
               href={lastFuturesLab.link}
               target="_blank"
               rel="noopener"
-              class="font-semibold text-[#1344e7] dark:text-[#5b8def] hover:underline text-base leading-snug block"
+              class="font-semibold text-neutral-700 dark:text-neutral-300 hover:underline text-base leading-snug block"
             >
               {lastFuturesLab.title}
             </a>

@@ -43,7 +43,7 @@ const {
       type="button"
       data-oa-prev
       aria-label={prevLabel}
-      class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#111318] text-white shadow-md hover:bg-[#1344e7] transition-colors cursor-pointer absolute left-6 top-1/2 -translate-y-1/2 z-20"
+      class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#111318] text-white shadow-md hover:bg-neutral-800 dark:hover:bg-neutral-700 transition-colors cursor-pointer absolute left-6 top-1/2 -translate-y-1/2 z-20"
     >
       ←
     </button>
@@ -52,7 +52,7 @@ const {
       type="button"
       data-oa-next
       aria-label={nextLabel}
-      class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#111318] text-white shadow-md hover:bg-[#1344e7] transition-colors cursor-pointer absolute right-6 top-1/2 -translate-y-1/2 z-20"
+      class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#111318] text-white shadow-md hover:bg-neutral-800 dark:hover:bg-neutral-700 transition-colors cursor-pointer absolute right-6 top-1/2 -translate-y-1/2 z-20"
     >
       →
     </button>
@@ -78,7 +78,7 @@ const {
                 class="w-full h-full object-cover"
               />
             ) : (
-              <div class="w-full h-full flex items-end p-6 bg-gradient-to-tr from-[#111318] via-[#182238] to-[#1344e7]/40 text-white">
+              <div class="w-full h-full flex items-end p-6 bg-gradient-to-tr from-[#111318] via-[#182238] to-[#030620]/80 text-white">
                 <span class="text-xs uppercase tracking-widest text-neutral-300">
                   {item.tag}
                 </span>
@@ -88,7 +88,7 @@ const {
 
           <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between gap-6">
             <div class="space-y-3">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#1344e7]">
+              <p class="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
                 {item.tag}
               </p>
               <h3 class="text-2xl font-semibold tracking-tight text-neutral-950">
@@ -109,7 +109,7 @@ const {
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href={item.ctaHref}
-                class="inline-flex items-center justify-center rounded-lg bg-[#111318] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1344e7] transition-colors"
+                class="inline-flex items-center justify-center rounded-lg bg-[#111318] px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 dark:hover:bg-neutral-700 transition-colors"
               >
                 {item.ctaLabel}
               </a>
@@ -119,7 +119,7 @@ const {
                   href={item.secondaryHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center text-sm font-semibold text-neutral-900 underline underline-offset-4 hover:text-[#1344e7]"
+                  class="inline-flex items-center text-sm font-semibold text-neutral-900 underline underline-offset-4 hover:text-neutral-600"
                 >
                   {item.secondaryLabel}
                 </a>
@@ -183,7 +183,7 @@ const {
 
   .oa-dot[data-active="true"] {
     width: 1.75rem;
-    background-color: #1344e7;
+    background-color: currentColor;
   }
 </style>
 
