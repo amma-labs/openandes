@@ -170,6 +170,58 @@ const currentLang: Lang = getLangFromUrl(Astro);
           }
         </ul>
       </nav>
+
+      <!-- Menú móvil vertical desplegable -->
+      <nav
+        data-aw-mobile-nav
+        class="lg:hidden hidden w-full flex-col border-t border-neutral-200 dark:border-white/15 bg-white dark:bg-[#030620] px-5 py-4 max-h-[calc(100vh-5rem)] overflow-y-auto"
+        aria-label="Mobile navigation"
+      >
+        <ul class="flex flex-col w-full divide-y divide-neutral-200/70 dark:divide-white/10 text-base font-medium text-neutral-900 dark:text-neutral-100">
+          {
+            links.map(({ text, href, links: subLinks }) => (
+              <li class="w-full py-2.5">
+                {subLinks?.length ? (
+                  <details class="group w-full">
+                    <summary class="flex w-full items-center justify-between py-1 cursor-pointer list-none hover:text-neutral-950 dark:hover:text-white">
+                      <span>{text}</span>
+                      <Icon
+                        name="tabler:chevron-down"
+                        class="w-4 h-4 transition-transform group-open:rotate-180 opacity-80"
+                      />
+                    </summary>
+                    <ul class="mt-2 ml-3 flex flex-col border-l border-neutral-200 dark:border-white/15 pl-3 space-y-1.5">
+                      {subLinks.map(({ text: subText, href: subHref }) => (
+                        <li>
+                          <a
+                            href={subHref}
+                            class:list={[
+                              'block py-1.5 text-sm text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-colors',
+                              { 'font-semibold text-neutral-950 dark:text-white': subHref === currentPath },
+                            ]}
+                          >
+                            {subText}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : (
+                  <a
+                    href={href}
+                    class:list={[
+                      'block w-full py-1.5 hover:text-neutral-950 dark:hover:text-white transition-colors',
+                      { 'font-semibold text-neutral-950 dark:text-white': href === currentPath },
+                    ]}
+                  >
+                    {text}
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </header>
 </aw-header>
@@ -237,7 +289,11 @@ const currentLang: Lang = getLangFromUrl(Astro);
         nav?.classList.toggle("hidden");
       });
 
-      nav?.addEventListener("click", closeMenu);
+      nav?.addEventListener("click", (e: Event) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest("summary")) return;
+        if (target?.closest("a")) closeMenu();
+      });
 
       nav?.addEventListener("click", (e: Event) => {
         const link = (e.target as HTMLElement)?.closest<HTMLElement>(".dropdown-menu a");
