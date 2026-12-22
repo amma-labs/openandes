@@ -83,9 +83,6 @@ const metadata = {
                         playsinline
                         class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
-                      <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-neutral-950 border border-neutral-200 px-3 py-1 rounded">
-                        {post.frontmatter?.badge || t.miradasBadge}
-                      </span>
                     ) : (
                       <img
                         src={image}
@@ -94,6 +91,9 @@ const metadata = {
                         loading="lazy"
                       />
                     )}
+                    <span class="pointer-events-none absolute top-3 left-3 z-10 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-neutral-950 border border-neutral-200 px-3 py-1 rounded shadow-sm">
+                      {post.frontmatter?.badge || post.frontmatter?.category || t.miradasBadge}
+                    </span>
                   </div>
                   <div class="p-6 space-y-3">
                     <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
