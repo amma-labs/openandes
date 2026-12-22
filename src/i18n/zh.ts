@@ -60,7 +60,7 @@ export const zh = {
     coordinationLabel: '区域协调：',
     coordinationCities: '智利圣地亚哥 · 秘鲁利马',
     missionStatement:
-      '回望过去，展望未来，我们以信心立足当下。我们是覆盖整个美洲的风险分析、地缘经济趋势与前瞻情景的模块化节点，致力于凝聚批判性知识，以预见变化、助力决策。',
+      '回顾过去、展望未来，我们将在当下稳步前行。',
     copyright: '© 2026 OPEN ANDES. 版权所有。',
     labCredit: '2050 LAB',
     privacy: '隐私政策',

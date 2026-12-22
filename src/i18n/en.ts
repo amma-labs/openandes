@@ -59,7 +59,7 @@ export const en = {
     coordinationLabel: 'Regional Coordination:',
     coordinationCities: 'Santiago, Chile · Lima, Peru',
     missionStatement:
-      'By looking at the past and the future, we walk with confidence in the present. We are a modular node for risk analysis, geoeconomic trends, and foresight scenarios across the Americas. We articulate critical knowledge to anticipate change and enable confident decisions.',
+      'Looking at the past and the future, we will walk with confidence in the present.',
     copyright: '© 2026 OPEN ANDES. All rights reserved.',
     labCredit: '2050 LAB',
     privacy: 'Privacy',
