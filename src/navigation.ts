@@ -39,7 +39,7 @@ export function headerData(lang: Lang = 'es'): HeaderData {
           { text: t.nav.research, href: localizedPath('/research', lang) },
         ],
       },
-      { text: t.nav.events, href: localizedPath('/eventos', lang) },
+      { text: t.nav.events, href: localizedPath('/events', lang) },
     ],
   };
 }

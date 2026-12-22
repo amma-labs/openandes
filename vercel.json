@@ -72,6 +72,36 @@
       "source": "/zh/monitor/:slug*",
       "destination": "/zh/research/:slug*",
       "permanent": true
+    },
+    {
+      "source": "/eventos",
+      "destination": "/events",
+      "permanent": true
+    },
+    {
+      "source": "/eventos/:slug*",
+      "destination": "/events/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/en/eventos",
+      "destination": "/en/events",
+      "permanent": true
+    },
+    {
+      "source": "/en/eventos/:slug*",
+      "destination": "/en/events/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/zh/eventos",
+      "destination": "/zh/events",
+      "permanent": true
+    },
+    {
+      "source": "/zh/eventos/:slug*",
+      "destination": "/zh/events/:slug*",
+      "permanent": true
     }
   ]
 }
