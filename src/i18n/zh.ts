@@ -175,45 +175,45 @@ export const zh = {
     },
     eventos: {
       metaTitle: '活动 — Open Andes',
-      tagline: '高管闭门会',
-      heroTitle: '高管圆桌与战略情报',
+      tagline: '机构日程',
+      heroTitle: '圆桌与简报',
       heroSubtitle:
-        '面向决策者的闭门会谈与应用研判，聚焦地缘政治风险、供应链韧性与技术演进。',
-      ctaAgenda2050Lab: '会议日程',
-      statsTitle: '高管会议记录',
+        '面向董事会与决策者的工作会议，聚焦地缘政治风险、供应链与技术演进。',
+      ctaAgenda2050Lab: '查看日程',
+      statsTitle: '场次记录',
       statsSubtitle:
-        'Open Andes 2025-2026 周期闭门圆桌、战略简报与专题工作会议记录。',
-      statEvents: '高管场次',
-      statLabs: '核心议题',
+        'Open Andes 2025-2026 周期简报、圆桌与专题工作会议记录。',
+      statEvents: '场次',
+      statLabs: '跨周期主轴',
       statManagement: '集中席位管理',
       contentGeopoliticsTitle: '长期治理与战略风险',
       contentGeopoliticsDesc:
-        '追踪监管转向、地缘格局调整与决策盲点，服务董事会与投委会研判。',
+        '追踪监管转向、格局调整与决策盲点，服务董事会与投委会研判。',
       contentTrainingTitle: '基础设施、近地空间与走廊',
       contentTrainingDesc:
-        '物流韧性、轨道互联、关键矿产与战略资产连续性。',
-      lab2050Title: '核心议题',
+        '物流韧性、轨道互联、关键矿产与资产连续性。',
+      lab2050Title: '工作主轴',
       lab2050Desc:
-        '将 Beyond the Future 议题转化为资本敞口、监管演进与业务连续性判断。',
+        '适用于各期项目的 Open Andes 跨周期分析框架，覆盖资本敞口、监管与运营连续性。',
       contentForesightTitle: '人工智能、脑数据与科技前沿',
       contentForesightDesc:
         '自主系统与神经技术在运营、隐私与竞争层面的影响。',
       contentInnovationTitle: '合成生物学、长寿科技与产业链',
       contentInnovationDesc:
-        '生物技术演进对原材料、医疗健康、农业与商业模式的影响。',
+        '生物技术演进对原材料、医疗健康、农业与运营模式的影响。',
       faqsTitle: '常见问题',
       faq1Title: '如何管理参会与日程？',
       faq1Desc:
-        '所有邀请、确认与会期安排均通过 Luma 统一管理。',
+        '邀请、确认与会期安排均通过 Luma 统一管理。',
       faq2Title: '会议采用什么形式？',
       faq2Desc:
-        '以面向高管与决策者的闭门圆桌为主，辅以聚焦风险与结构性趋势的简报。',
+        '以聚焦风险敞口、连续性与环境研判的简报及工作圆桌为主。',
       faq3Title: '如何申请专场简报或合作？',
       faq3Desc:
-        '请直接致信 contacto@openandes.org，预约定制简报或联合举办行业圆桌。',
-      ctaTitle: '高管日程',
+        '请直接致信 contacto@openandes.org，预约定制简报或行业圆桌。',
+      ctaTitle: '近期日程',
       ctaSubtitle:
-        '查阅近期场次并申请参与闭门战略圆桌。',
+        '查阅当前日程并申请参与后续场次。',
     },
   },
 } satisfies UIStrings;

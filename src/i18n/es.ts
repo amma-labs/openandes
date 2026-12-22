@@ -177,45 +177,45 @@ export const es = {
     },
     eventos: {
       metaTitle: 'Eventos — Open Andes',
-      tagline: 'Sesiones Ejecutivas',
-      heroTitle: 'Mesas Ejecutivas e Inteligencia Estratégica',
+      tagline: 'Agenda institucional',
+      heroTitle: 'Mesas y encuentros',
       heroSubtitle:
-        'Sesiones cerradas y análisis aplicado sobre riesgo geopolítico, cadenas de suministro y disrupciones tecnológicas para tomadores de decisión.',
-      ctaAgenda2050Lab: 'Agenda de Sesiones',
-      statsTitle: 'Trayectoria en Sesiones Ejecutivas',
+        'Instancias de trabajo sobre riesgo geopolítico, cadenas de suministro y cambios tecnológicos para comités directivos.',
+      ctaAgenda2050Lab: 'Ver agenda',
+      statsTitle: 'Registro de convocatorias',
       statsSubtitle:
-        'Ciclo 2025-2026 de mesas cerradas, briefings estratégicos y sesiones de trabajo de Open Andes.',
-      statEvents: 'Sesiones Ejecutivas',
-      statLabs: 'Ejes Estratégicos',
-      statManagement: 'Gestión Centralizada',
-      contentGeopoliticsTitle: 'Gobernanza de Largo Plazo y Riesgo Estratégico',
+        'Ciclo 2025-2026 de encuentros, briefings y mesas de trabajo convocadas por Open Andes.',
+      statEvents: 'Convocatorias',
+      statLabs: 'Ejes transversales',
+      statManagement: 'Acceso centralizado',
+      contentGeopoliticsTitle: 'Gobernanza de largo plazo y riesgo estratégico',
       contentGeopoliticsDesc:
-        'Anticipación de marcos regulatorios, tensiones geoeconómicas y puntos ciegos corporativos para la toma de decisiones.',
-      contentTrainingTitle: 'Infraestructura, Espacio Cercano y Corredores',
+        'Lectura de cambios regulatorios, reacomodos de poder y puntos ciegos para decisiones de directorio.',
+      contentTrainingTitle: 'Infraestructura, espacio cercano y corredores',
       contentTrainingDesc:
-        'Resiliencia logística, conectividad orbital, minerales críticos y continuidad de activos estratégicos.',
-      lab2050Title: 'Ejes de Trabajo',
+        'Resiliencia logística, conectividad orbital, minerales críticos y continuidad de activos.',
+      lab2050Title: 'Ejes de trabajo',
       lab2050Desc:
-        'Fronteras de Beyond the Future traducidas a exposición estratégica, regulación y continuidad de negocio.',
-      contentForesightTitle: 'IA, Datos Cerebrales y Frontera Tecnológica',
+        'Marco transversal de Open Andes aplicado a exposición de capital, regulación y continuidad operativa en todos los ciclos.',
+      contentForesightTitle: 'IA, datos cerebrales y fronteras tecnológicas',
       contentForesightDesc:
-        'Implicancias operativas, de privacidad y de competencia de los sistemas autónomos y la neurotecnología.',
-      contentInnovationTitle: 'Biología Sintética, Longevidad y Cadenas Productivas',
+        'Implicancias operativas, de privacidad y competitivas de sistemas autónomos y neurotecnología.',
+      contentInnovationTitle: 'Biología sintética, longevidad y cadenas de suministro',
       contentInnovationDesc:
-        'Transformación de insumos, salud, agroindustria y modelos de negocio frente a nuevas capacidades biotecnológicas.',
-      faqsTitle: 'Preguntas Frecuentes',
-      faq1Title: '¿Cómo se gestiona el acceso y la agenda?',
+        'Cambios en insumos, salud, agroindustria y modelos operativos impulsados por biotecnología.',
+      faqsTitle: 'Preguntas frecuentes',
+      faq1Title: '¿Cómo se gestionan el acceso y la agenda?',
       faq1Desc:
-        'Todas las invitaciones, confirmaciones y calendarios de sesiones se administran de forma centralizada en Luma.',
-      faq2Title: '¿Cuál es el formato de los encuentros?',
+        'Las invitaciones, confirmaciones y fechas se administran de forma centralizada en Luma.',
+      faq2Title: '¿Qué formato tienen estas instancias?',
       faq2Desc:
-        'Priorizamos mesas redondas cerradas para directivos y tomadores de decisión, complementadas con briefings estratégicos sobre riesgo y tendencias.',
+        'Mesas de trabajo y briefings enfocados en riesgo estructural, continuidad y lectura de entorno.',
       faq3Title: '¿Cómo solicitar una sesión privada o alianza?',
       faq3Desc:
-        'Puedes escribirnos a través del formulario de contacto para coordinar un briefing a medida o co-organizar una mesa sectorial.',
-      ctaTitle: 'Agenda Ejecutiva',
+        'Escríbenos a contacto@openandes.org para coordinar un briefing a medida o una mesa sectorial.',
+      ctaTitle: 'Próximas fechas',
       ctaSubtitle:
-        'Consulta las próximas sesiones y solicita acceso a nuestras mesas cerradas de análisis estratégico.',
+        'Consulta el calendario vigente y solicita cupo para las próximas convocatorias.',
     },
   },
 };

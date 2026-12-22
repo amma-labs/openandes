@@ -174,26 +174,26 @@ export const en = {
     },
     eventos: {
       metaTitle: 'Events — Open Andes',
-      tagline: 'Executive Sessions',
-      heroTitle: 'Executive Roundtables & Strategic Intelligence',
+      tagline: 'Institutional Calendar',
+      heroTitle: 'Roundtables & Briefings',
       heroSubtitle:
-        'Closed-door sessions and applied analysis on geopolitical risk, supply chains, and technological shifts for decision-makers.',
-      ctaAgenda2050Lab: 'Session Schedule',
-      statsTitle: 'Executive Session Track Record',
+        'Working sessions on geopolitical risk, supply chains, and technological shifts for boards and decision-makers.',
+      ctaAgenda2050Lab: 'View Schedule',
+      statsTitle: 'Session Track Record',
       statsSubtitle:
-        '2025-2026 cycle of closed-door roundtables, strategic briefings, and working sessions by Open Andes.',
-      statEvents: 'Executive Sessions',
-      statLabs: 'Strategic Tracks',
+        '2025-2026 cycle of briefings, roundtables, and working sessions convened by Open Andes.',
+      statEvents: 'Sessions',
+      statLabs: 'Cross-Cutting Axes',
       statManagement: 'Centralized Access',
       contentGeopoliticsTitle: 'Long-Term Governance and Strategic Risk',
       contentGeopoliticsDesc:
-        'Tracking regulatory shifts, strategic realignments, and corporate blind spots for board and committee decisions.',
+        'Tracking regulatory shifts, strategic realignments, and blind spots for board and committee decisions.',
       contentTrainingTitle: 'Infrastructure, Near Space and Corridors',
       contentTrainingDesc:
-        'Logistics resilience, orbital connectivity, critical minerals, and continuity of strategic assets.',
-      lab2050Title: 'Core Tracks',
+        'Logistics resilience, orbital connectivity, critical minerals, and asset continuity.',
+      lab2050Title: 'Working Axes',
       lab2050Desc:
-        'Beyond the Future themes translated into capital exposure, regulation, and business continuity.',
+        'Open Andes cross-cutting framework applied to capital exposure, regulation, and operational continuity across all cycles.',
       contentForesightTitle: 'AI, Brain Data and Tech Frontiers',
       contentForesightDesc:
         'Operational, privacy, and competitive implications of autonomous systems and neurotechnology.',
@@ -203,16 +203,16 @@ export const en = {
       faqsTitle: 'Frequently Asked Questions',
       faq1Title: 'How are access and schedules managed?',
       faq1Desc:
-        'All invitations, RSVPs, and session calendars are managed centrally through Luma.',
-      faq2Title: 'What is the format of these sessions?',
+        'Invitations, RSVPs, and calendars are managed centrally through Luma.',
+      faq2Title: 'What format do these sessions follow?',
       faq2Desc:
-        'Closed-door roundtables for executives and decision-makers, paired with focused briefings on risk and structural trends.',
-      faq3Title: 'How can I request a private session or partnership?',
+        'Focused briefings and working roundtables centered on structural risk, continuity, and market context.',
+      faq3Title: 'How can I request a private briefing or partnership?',
       faq3Desc:
-        'Write directly to contacto@openandes.org to schedule a tailored briefing or co-host a sector roundtable.',
-      ctaTitle: 'Executive Schedule',
+        'Write directly to contacto@openandes.org to schedule a tailored briefing or sector roundtable.',
+      ctaTitle: 'Upcoming Dates',
       ctaSubtitle:
-        'Review upcoming sessions and request access to our closed-door strategic roundtables.',
+        'Review the current calendar and request access to upcoming sessions.',
     },
   },
 } satisfies UIStrings;
