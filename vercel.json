@@ -42,6 +42,36 @@
       "source": "/zh/analisis/la-otra-cara-de-la-transicion-energetica",
       "destination": "/zh/analisis/energy-transition-other-side",
       "permanent": true
+    },
+    {
+      "source": "/monitor",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/monitor/:slug*",
+      "destination": "/research/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/en/monitor",
+      "destination": "/en/research",
+      "permanent": true
+    },
+    {
+      "source": "/en/monitor/:slug*",
+      "destination": "/en/research/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/zh/monitor",
+      "destination": "/zh/research",
+      "permanent": true
+    },
+    {
+      "source": "/zh/monitor/:slug*",
+      "destination": "/zh/research/:slug*",
+      "permanent": true
     }
   ]
 }

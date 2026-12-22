@@ -25,7 +25,7 @@ const getSlug = (id: string) => id.replace(/\.(md|mdx)$/, '').replace(/^(es|en|z
 
 const getUrl = (id: string) => {
   const slug = getSlug(id);
-  return lang === 'es' ? `/monitor/${slug}` : `/${lang}/monitor/${slug}`;
+  return lang === 'es' ? `/research/${slug}` : `/${lang}/research/${slug}`;
 };
 ---
 
