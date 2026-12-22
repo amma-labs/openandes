@@ -39,9 +39,9 @@ const metadata = {
 
 <PageLayout metadata={metadata}>
   <!-- HERO -->
-  <section class="bg-[#ffffff] dark:bg-[#030712] border-b border-[#e5e7eb] dark:border-[#2a2a2a]">
+  <section class="bg-white dark:bg-[#030620] border-b border-neutral-200 dark:border-white/12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech font-bold uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def] mb-6">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech font-bold uppercase tracking-widest text-neutral-700 dark:text-neutral-300 mb-6">
         {data.program && <span>{data.program}</span>}
         {data.type && <><span>•</span><span>{data.type}</span></>}
         {data.date && <><span>•</span><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></>}
@@ -69,7 +69,7 @@ const metadata = {
                 <a
                   href={href}
                   hreflang={l}
-                  class="text-xs px-3 py-1 rounded-full border border-[#1344e7] text-[#1344e7] dark:text-[#5b8def] dark:border-[#5b8def] hover:bg-[#1344e7] hover:text-white transition-colors font-mono-tech"
+                  class="text-xs px-3 py-1 rounded border border-neutral-300 dark:border-white/20 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 transition-colors font-mono-tech"
                 >
                   {languages[l]}
                 </a>
@@ -86,7 +86,7 @@ const metadata = {
 
       <!-- AUTORES -->
       {(data.researchLeaders.length > 0 || data.associateResearchers.length > 0) && (
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm border-t border-[#e5e7eb] dark:border-[#2a2a2a] pt-8 max-w-4xl">
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm border-t border-neutral-200 dark:border-white/12 pt-8 max-w-4xl">
           {data.researchLeaders.length > 0 && (
             <div>
               <h4 class="text-xs font-mono-tech font-bold uppercase tracking-widest text-[#4b5563] dark:text-[#4b5563] mb-3">
@@ -99,7 +99,7 @@ const metadata = {
                       <img
                         src={leaderImages[name]}
                         alt={name}
-                        class="w-10 h-10 rounded-full object-cover border border-[#e5e7eb] dark:border-[#2a2a2a]"
+                        class="w-10 h-10 rounded-full object-cover border border-neutral-200 dark:border-white/12"
                       />
                     )}
                     <span class="font-normal text-[#111827] dark:text-[#f3f4f6]">{name}</span>
@@ -142,7 +142,7 @@ const metadata = {
                     <li class={h.depth === 2 ? "pl-3" : ""}>
                       <a
                         href={`#${h.slug}`}
-                        class="block text-[#4b5563] dark:text-[#4b5563] hover:text-[#1344e7] dark:hover:text-[#5b8def] transition-colors leading-snug"
+                        class="block text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-colors leading-snug"
                       >
                         {h.text}
                       </a>
@@ -159,8 +159,8 @@ const metadata = {
 
             <!-- KEY TAKEAWAYS -->
             {data.keyTakeaways && data.keyTakeaways.length > 0 && (
-              <aside class="mb-10 rounded-lg border-l-4 border-[#1344e7] dark:border-[#1344e7] bg-[#e2f3ff]/50 dark:bg-white/5 p-6">
-                <h3 class="text-xs font-mono-tech font-bold uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def] mb-3">
+              <aside class="mb-10 rounded-lg border-l-4 border-neutral-900 dark:border-white/40 bg-neutral-50 dark:bg-white/[0.03] p-6">
+                <h3 class="text-xs font-mono-tech font-bold uppercase tracking-widest text-neutral-700 dark:text-neutral-300 mb-3">
                   Puntos Clave
                 </h3>
                 <ul class="space-y-2 text-sm text-[#111827] dark:text-[#f3f4f6] leading-relaxed list-disc pl-5">
@@ -173,10 +173,10 @@ const metadata = {
 
             <!-- STATS -->
             {data.stats && data.stats.length > 0 && (
-              <div class="my-10 grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-[#e5e7eb] dark:border-[#2a2a2a] text-center">
+              <div class="my-10 grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-neutral-200 dark:border-white/12 text-center">
                 {data.stats.map((s) => (
                   <div>
-                    <span class="block text-3xl font-bold text-[#1344e7] dark:text-[#5b8def] font-fraunces">{s.value}</span>
+                    <span class="block text-3xl font-bold text-neutral-700 dark:text-neutral-300 font-fraunces">{s.value}</span>
                     <span class="mt-1 block text-xs font-mono-tech font-bold text-[#4b5563] dark:text-[#4b5563] uppercase tracking-wider leading-tight">{s.label}</span>
                   </div>
                 ))}
@@ -185,8 +185,8 @@ const metadata = {
 
             <!-- ACKNOWLEDGMENT -->
             {data.acknowledgment && (
-              <aside class="my-10 rounded-lg border border-[#e5e7eb] dark:border-[#2a2a2a] bg-[#ffffff] dark:bg-white/5 p-6 text-sm">
-                <h3 class="text-xs font-mono-tech font-bold uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def] mb-3">
+              <aside class="my-10 rounded-lg border border-neutral-200 dark:border-white/12 bg-white dark:bg-white/[0.03] p-6 text-sm">
+                <h3 class="text-xs font-mono-tech font-bold uppercase tracking-widest text-neutral-700 dark:text-neutral-300 mb-3">
                   Reconocimiento Institucional
                 </h3>
                 <p class="text-[#111827] dark:text-[#f3f4f6] leading-relaxed" set:html={data.acknowledgment.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>')} />
@@ -197,7 +197,7 @@ const metadata = {
             {data.tags.length > 0 && (
               <div class="mb-10 flex flex-wrap gap-2">
                 {data.tags.map((tag) => (
-                  <span class="text-xs px-3 py-1 rounded-full bg-[#e2f3ff]/70 dark:bg-white/5 border border-[#e5e7eb] dark:border-[#2a2a2a] text-[#1344e7] dark:text-[#5b8def] font-mono-tech">
+                  <span class="text-xs px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/12 text-neutral-800 dark:text-neutral-200 font-mono-tech">
                     {tag}
                   </span>
                 ))}
@@ -205,7 +205,7 @@ const metadata = {
             )}
 
             <!-- CONTENIDO MDX -->
-            <div class="prose prose-lg prose-p:text-[20px] prose-p:text-[#0a0705] dark:prose-p:text-[#f3f4f6] prose-p:font-light max-w-none font-fraunces text-[#111827] dark:text-[#f3f4f6] prose-headings:font-fraunces prose-headings:text-[#111827] dark:prose-headings:text-[#f3f4f6] prose-sup:text-xs prose-sup:font-mono-tech prose-sup:text-[#1344e7] dark:prose-sup:text-[#5b8def] prose-strong:text-[#111827] dark:prose-strong:text-[#f3f4f6] prose-a:text-[#1344e7] dark:prose-a:text-[#7fb3e0] prose-a:no-underline hover:prose-a:underline prose-blockquote:text-[#4b5563] dark:prose-blockquote:text-[#4b5563] prose-blockquote:border-l-[#1344e7] prose-code:text-[#1344e7] dark:prose-code:text-[#7fb3e0] prose-table:text-[#111827] dark:prose-table:text-[#f3f4f6]">
+            <div class="prose prose-lg prose-p:text-[20px] prose-p:text-[#0a0705] dark:prose-p:text-[#f3f4f6] prose-p:font-light max-w-none font-fraunces text-[#111827] dark:text-[#f3f4f6] prose-headings:font-fraunces prose-headings:text-[#111827] dark:prose-headings:text-[#f3f4f6] prose-sup:text-xs prose-sup:font-mono-tech prose-sup:text-neutral-600 dark:prose-sup:text-neutral-400 prose-strong:text-[#111827] dark:prose-strong:text-[#f3f4f6] prose-a:text-neutral-950 dark:text-white dark:prose-a:text-neutral-200 prose-a:no-underline hover:prose-a:underline prose-blockquote:text-neutral-700 dark:prose-blockquote:text-neutral-300 prose-blockquote:border-l-neutral-900 dark:prose-blockquote:border-l-white/40 prose-code:text-neutral-900 dark:prose-code:text-neutral-200 prose-table:text-[#111827] dark:prose-table:text-[#f3f4f6]">
               <slot />
             </div>
 
