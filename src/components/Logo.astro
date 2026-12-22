@@ -1,21 +1,15 @@
 ---
-import brandIcon from '~/assets/images/openandes-icon.webp';
-import { getLangFromUrl } from '~/i18n/ui';
-const lang = getLangFromUrl(Astro);
-const homeUrl = lang === 'es' ? '/' : `/${lang}/`;
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
 ---
-
-<a class="flex items-center shrink-0" href={homeUrl}>
-  <span
-    translate="no"
-    class="notranslate inline-flex items-center gap-2 font-bold text-2xl tracking-wider text-[#0c2461] dark:text-[#f5f5f7] uppercase"
-    style="font-family: 'Garet', 'Montserrat', sans-serif;"
-  >
-    <img
-      src={brandIcon.src}
-      alt="OpenAndes"
-      class="h-8 w-auto"
-    />
-    OPEN ANDES
-  </span>
-</a>
+<span
+  class:list={[
+    'inline-flex items-center font-semibold uppercase tracking-[0.22em] text-neutral-950 dark:text-white select-none whitespace-nowrap',
+    className,
+  ]}
+  style="font-family: 'Garet', 'Montserrat', sans-serif;"
+>
+  Open Andes
+</span>
