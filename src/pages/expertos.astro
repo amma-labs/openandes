@@ -9,17 +9,15 @@ const data = allData[`/src/data/experts/${lang}.json`] ?? allData['/src/data/exp
 
 const inst = data.institutional ?? {
   eyebrow: data.heroBadge ?? 'Quiénes somos',
-  sectionHeading: 'Identidad, propósito y mandato.',
-  identityLabel: 'Identidad',
+  sectionHeading: 'Quiénes somos',
+  identityLabel: 'Anticipación',
   identity: '',
-  purposeLabel: 'Propósito',
+  purposeLabel: 'Enfoque',
   purpose: '',
   missionLabel: 'Misión',
   mission: '',
   visionLabel: 'Visión',
   vision: '',
-  principleLabel: 'Principio institucional',
-  principle: '',
   directoryHeading: 'Equipo y analistas.',
   ctaPrimaryLabel: 'Ver qué hacemos',
   ctaPrimaryHref: '/what-we-do',
@@ -82,11 +80,11 @@ const experts = data.experts as Array<{
     </div>
   </section>
 
-  <!-- Marco institucional B2B en blanco editorial -->
-  <section class="bg-white text-black py-20 px-6 border-b border-neutral-200">
+  <!-- Marco institucional B2B reactivo al tema -->
+  <section class="bg-white dark:bg-[#030620] text-black dark:text-white py-20 px-6 border-b border-neutral-200 dark:border-white/10 transition-colors">
     <div class="max-w-7xl mx-auto space-y-12">
       <div class="max-w-3xl">
-        <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 mb-3" style="font-family: 'Garet', sans-serif;">
+        <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-3" style="font-family: 'Garet', sans-serif;">
           {inst.eyebrow}
         </p>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style="font-family: 'Garet', sans-serif;">
@@ -95,33 +93,28 @@ const experts = data.experts as Array<{
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="p-8 rounded-2xl bg-neutral-950 text-white border border-neutral-800 space-y-3">
+        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
           <p class="text-xs font-bold tracking-widest text-neutral-400">01 · {inst.identityLabel}</p>
           <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.identity}</p>
         </div>
-        <div class="p-8 rounded-2xl bg-neutral-950 text-white border border-neutral-800 space-y-3">
+        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
           <p class="text-xs font-bold tracking-widest text-neutral-400">02 · {inst.purposeLabel}</p>
           <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.purpose}</p>
         </div>
-        <div class="p-8 rounded-2xl bg-neutral-950 text-white border border-neutral-800 space-y-3">
+        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
           <p class="text-xs font-bold tracking-widest text-neutral-400">03 · {inst.missionLabel}</p>
           <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.mission}</p>
         </div>
-        <div class="p-8 rounded-2xl bg-neutral-950 text-white border border-neutral-800 space-y-3">
+        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
           <p class="text-xs font-bold tracking-widest text-neutral-400">04 · {inst.visionLabel}</p>
           <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.vision}</p>
         </div>
       </div>
-
-      <div class="p-8 rounded-2xl border border-neutral-300 bg-neutral-50">
-        <p class="text-xs font-bold tracking-widest text-neutral-500 mb-2">{inst.principleLabel}</p>
-        <p class="text-base sm:text-lg text-neutral-800 leading-relaxed">{inst.principle}</p>
-      </div>
     </div>
   </section>
 
-  <!-- Directorio de expertos -->
-  <section class="bg-white text-black py-20 px-6">
+  <!-- Directorio de expertos reactivo al tema -->
+  <section class="bg-white dark:bg-[#030620] text-black dark:text-white py-20 px-6 transition-colors">
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-wrap items-baseline justify-between gap-4 mb-12">
         <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style="font-family: 'Garet', sans-serif;">
@@ -129,7 +122,7 @@ const experts = data.experts as Array<{
         </h2>
         <a
           href={inst.ctaPrimaryHref}
-          class="text-sm font-semibold text-black underline underline-offset-4 hover:text-neutral-600 transition"
+          class="text-sm font-semibold underline underline-offset-4 text-neutral-800 dark:text-neutral-200 hover:text-black dark:hover:text-white transition"
         >
           {inst.ctaPrimaryLabel}
         </a>
@@ -137,9 +130,9 @@ const experts = data.experts as Array<{
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {experts.map((expert) => (
-          <article class="p-6 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-900 transition-colors">
+          <article class="p-6 rounded-2xl border border-neutral-200 dark:border-white/12 bg-white dark:bg-white/[0.03] hover:border-neutral-900 dark:hover:border-white/35 transition-colors">
             <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-20 h-20 rounded-full border border-neutral-200 bg-neutral-100 flex items-center justify-center text-2xl font-bold text-neutral-900 overflow-hidden">
+              <div class="flex-shrink-0 w-20 h-20 rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-white/10 flex items-center justify-center text-2xl font-bold text-neutral-900 dark:text-white overflow-hidden">
                 {expert.image ? (
                   <img
                     src={expert.image}
@@ -154,27 +147,31 @@ const experts = data.experts as Array<{
                 )}
               </div>
               <div class="flex-1 min-w-0">
-                <h3 class="text-xl font-bold text-neutral-950" style="font-family: 'Garet', sans-serif;">
+                <h3 class="text-xl font-bold text-neutral-950 dark:text-white" style="font-family: 'Garet', sans-serif;">
                   {expert.name}
                 </h3>
-                <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1">
+                <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">
                   {expert.role}
                 </p>
-                <p class="text-sm text-neutral-700">
+                <p class="text-sm text-neutral-700 dark:text-neutral-300">
                   {expert.spec}
                 </p>
-                <details class="mt-3">
-                  <summary class="text-xs font-medium text-neutral-600 hover:text-black cursor-pointer transition-colors">
-                    {data.profileToggle}
+
+                <details class="oa-bio-details mt-4">
+                  <summary class="oa-bio-summary inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-800 dark:text-neutral-200 hover:text-black dark:hover:text-white cursor-pointer select-none list-none">
+                    <span class="oa-bio-plus inline-flex items-center justify-center w-5 h-5 rounded-full border border-neutral-300 dark:border-white/25 text-sm leading-none transition-transform duration-200" aria-hidden="true">+</span>
+                    <span>{data.profileToggle}</span>
                   </summary>
-                  <p class="mt-2 text-sm text-neutral-700 leading-relaxed">
-                    {expert.bio}
-                  </p>
-                  {expert.email && (
-                    <a href={`mailto:${expert.email}`} class="inline-block mt-2 text-xs font-medium text-neutral-900 underline underline-offset-2">
-                      {expert.email}
-                    </a>
-                  )}
+                  <div class="oa-bio-panel mt-3 pt-3 border-t border-neutral-200/80 dark:border-white/10 space-y-2">
+                    <p class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                      {expert.bio}
+                    </p>
+                    {expert.email && (
+                      <a href={`mailto:${expert.email}`} class="inline-block text-xs font-medium text-neutral-900 dark:text-white underline underline-offset-2">
+                        {expert.email}
+                      </a>
+                    )}
+                  </div>
                 </details>
               </div>
             </div>
@@ -199,3 +196,28 @@ const experts = data.experts as Array<{
     </div>
   </section>
 </Layout>
+
+<style is:inline>
+  .oa-bio-summary::-webkit-details-marker {
+    display: none;
+  }
+  .oa-bio-details[open] .oa-bio-plus {
+    transform: rotate(45deg) scale(1.12);
+    background-color: #1344e7;
+    border-color: #1344e7;
+    color: #ffffff;
+  }
+  .oa-bio-details[open] .oa-bio-panel {
+    animation: oaBioExpand 0.22s ease-out;
+  }
+  @keyframes oaBioExpand {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
