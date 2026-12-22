@@ -49,10 +49,10 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
 const currentLang: Lang = getLangFromUrl(Astro);
 const t = useTranslations(currentLang);
 
-const newsletterLabels: Record<Lang, string> = {
-  es: 'Suscríbete al newsletter',
-  en: 'Subscribe to the newsletter',
-  zh: '订阅通讯',
+const newsletterLabels: Record<Lang, [string, string]> = {
+  es: ['Suscríbase al', 'Newsletter'],
+  en: ['Subscribe to the', 'Newsletter'],
+  zh: ['订阅', '通讯'],
 };
 ---
 
@@ -68,14 +68,51 @@ const newsletterLabels: Record<Lang, string> = {
     <div class="mx-auto w-full px-4 sm:px-6 overflow-visible" class:list={[{ 'max-w-7xl': !isFullWidth }]}>
       <!-- Fila 1: Masthead -->
       <div class="h-20 grid grid-cols-2 lg:grid-cols-3 items-center">
-        <div class="hidden lg:flex items-center justify-start">
-          <a
-            href={getLocalizedPath('/#newsletter', currentLang)}
-            data-newsletter-open
-            class="inline-flex items-center border border-neutral-950 px-3 py-1 text-[13px] font-fraunces italic font-light leading-none tracking-[0.02em] text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white dark:border-white/70 dark:text-white dark:hover:bg-white dark:hover:text-neutral-950 whitespace-nowrap"
-          >
-            {newsletterLabels[currentLang]}
-          </a>
+        <div class="hidden lg:flex items-center justify-start relative">
+          <details class="relative" data-header-newsletter>
+            <summary
+              class="list-none cursor-pointer inline-flex flex-col items-start justify-center border border-neutral-950 px-3 py-1.5 text-[12px] font-fraunces italic font-light leading-[1.15] tracking-[0.02em] text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white dark:border-white/70 dark:text-white dark:hover:bg-white dark:hover:text-neutral-950 whitespace-nowrap select-none [&::-webkit-details-marker]:hidden"
+            >
+              <span>{newsletterLabels[currentLang][0]}</span>
+              <span>{newsletterLabels[currentLang][1]}</span>
+            </summary>
+
+            <div
+              data-header-newsletter-panel
+              class="absolute left-0 top-full mt-2 z-50 w-80 border border-neutral-950 bg-white p-4 text-neutral-950 shadow-xl dark:border-white/25 dark:bg-[#030620] dark:text-white"
+            >
+              <p class="text-xs text-neutral-700 dark:text-neutral-300 mb-3 font-sans">{t.footer.newsletterCta}</p>
+              <form
+                class="flex flex-col gap-2.5"
+                data-header-newsletter-form
+                data-i18n={JSON.stringify({
+                  button: t.footer.newsletterButton,
+                  sending: t.footer.newsletterSending,
+                  success: t.footer.newsletterSuccess,
+                  already: t.footer.newsletterAlreadySubscribed,
+                  invalid: t.footer.newsletterInvalid,
+                  error: t.footer.newsletterError,
+                  connectionError: t.footer.newsletterConnectionError,
+                })}
+              >
+                <label class="sr-only" for="header-newsletter-email">Email</label>
+                <input
+                  id="header-newsletter-email"
+                  type="email"
+                  required
+                  placeholder={t.footer.newsletterPlaceholder}
+                  class="w-full border border-neutral-300 bg-white px-3 py-1.5 text-xs text-neutral-950 focus:border-neutral-950 focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-white dark:focus:border-white"
+                />
+                <button
+                  type="submit"
+                  class="w-full bg-neutral-950 px-3 py-1.5 text-xs font-mono-tech uppercase tracking-wider text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer"
+                >
+                  {t.footer.newsletterButton}
+                </button>
+                <div class="min-h-[1rem] text-[11px] font-sans" data-header-newsletter-msg aria-live="polite"></div>
+              </form>
+            </div>
+          </details>
         </div>
 
         <div class="flex justify-start lg:justify-center">
@@ -368,3 +405,78 @@ const newsletterLabels: Record<Lang, string> = {
   }
 </script>
 
+<script is:inline>
+  (() => {
+    const initHeaderNewsletter = () => {
+      const details = document.querySelector('[data-header-newsletter]');
+      if (!details || details.dataset.bound === '1') return;
+      details.dataset.bound = '1';
+
+      const form = details.querySelector('[data-header-newsletter-form]');
+      const input = details.querySelector('input[type="email"]');
+      const msg = details.querySelector('[data-header-newsletter-msg]');
+      const btn = details.querySelector('button[type="submit"]');
+      if (!form || !input || !msg || !btn) return;
+
+      const i18n = JSON.parse(form.dataset.i18n || '{}');
+      const defaultBtnText = i18n.button || btn.textContent;
+
+      document.addEventListener('click', (e) => {
+        if (details.hasAttribute('open') && !details.contains(e.target)) {
+          details.removeAttribute('open');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && details.hasAttribute('open')) {
+          details.removeAttribute('open');
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = input.value.trim();
+
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          msg.textContent = i18n.invalid || 'Correo inválido';
+          msg.className = 'min-h-[1rem] text-[11px] font-sans text-red-600 dark:text-red-400';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = i18n.sending || 'Enviando…';
+        msg.textContent = '';
+
+        try {
+          const response = await fetch('/api/newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+          const data = await response.json().catch(() => ({}));
+
+          if (response.status === 409) {
+            msg.textContent = data.error || i18n.already || 'Ya suscrito';
+            msg.className = 'min-h-[1rem] text-[11px] font-sans text-yellow-600 dark:text-yellow-400';
+          } else if (response.ok) {
+            msg.textContent = data.message || i18n.success || 'Listo.';
+            msg.className = 'min-h-[1rem] text-[11px] font-sans text-green-600 dark:text-green-400';
+            input.value = '';
+          } else {
+            msg.textContent = data.error || i18n.error || 'Error';
+            msg.className = 'min-h-[1rem] text-[11px] font-sans text-red-600 dark:text-red-400';
+          }
+        } catch {
+          msg.textContent = i18n.connectionError || 'Error de conexión';
+          msg.className = 'min-h-[1rem] text-[11px] font-sans text-red-600 dark:text-red-400';
+        }
+
+        btn.disabled = false;
+        btn.textContent = defaultBtnText;
+      });
+    };
+
+    initHeaderNewsletter();
+    document.addEventListener('astro:page-load', initHeaderNewsletter);
+  })();
+</script>
