@@ -11,7 +11,7 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const posts = import.meta.glob('../../../data/post/en/*.{md,mdx}');
-  const miradas = import.meta.glob('../../../data/comentarios/en/*.{md,mdx}');
+  const miradas = import.meta.glob('../../../data/comments/en/*.{md,mdx}');
 const reports = import.meta.glob('../../../content/reports/en/*.{md,mdx}');
 
   const allTags = new Set<string>();
@@ -37,7 +37,7 @@ const { tag } = Astro.props;
 const normalizedTag = tag.toLowerCase();
 
 const postsMods = import.meta.glob('../../../data/post/en/*.{md,mdx}');
-const miradasMods = import.meta.glob('../../../data/comentarios/en/*.{md,mdx}');
+const miradasMods = import.meta.glob('../../../data/comments/en/*.{md,mdx}');
 const reportsMods = import.meta.glob('../../../content/reports/en/*.{md,mdx}');
 
 const items = [];
@@ -56,7 +56,7 @@ for (const path in postsMods) {
       pubDate: mod.frontmatter?.pubDate,
       image: mod.frontmatter?.image,
       category: mod.frontmatter?.category,
-      url: `/en/analisis/${m[2]}`,
+      url: `/en/analysis/${m[2]}`,
     });
   }
 }
@@ -75,7 +75,7 @@ for (const path in miradasMods) {
       pubDate: mod.frontmatter?.pubDate,
       image: mod.frontmatter?.image,
       category: mod.frontmatter?.category,
-      url: `/en/comentarios/${m[2]}`,
+      url: `/en/comments/${m[2]}`,
     });
   }
 }
@@ -95,7 +95,7 @@ for (const path in reportsMods) {
       pubDate: mod.frontmatter?.pubDate,
       image: mod.frontmatter?.image,
       category: mod.frontmatter?.category,
-      url: `/en/monitor/${m[2]}`,
+      url: `/en/research/${m[2]}`,
     });
   }
 }
