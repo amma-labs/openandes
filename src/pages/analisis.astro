@@ -83,6 +83,11 @@ const metadata = {
                     class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                     loading="lazy"
                   />
+                  {leadPost.frontmatter?.category && (
+                    <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-neutral-950 border border-neutral-200 px-3 py-1 rounded">
+                      {leadPost.frontmatter.category}
+                    </span>
+                  )}
                 </div>
                 <div class="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
                   <div class="space-y-4">
@@ -122,6 +127,9 @@ const metadata = {
                           class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                           loading="lazy"
                         />
+                        <span class="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-neutral-950 border border-neutral-200 px-3 py-1 rounded">
+                          {post.frontmatter?.category || t.categoryFallback}
+                        </span>
                       </div>
                       <div class="p-6 space-y-3">
                         <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
