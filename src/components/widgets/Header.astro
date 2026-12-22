@@ -53,7 +53,7 @@ const currentLang: Lang = getLangFromUrl(Astro);
   <header
     class:list={[
       { sticky: isSticky, relative: !isSticky, dark: isDark },
-      'top-0 z-40 flex-none mx-auto w-full bg-[#030620] text-white border-b border-white/12 transition-[opacity] ease-in-out',
+      'top-0 z-40 flex-none mx-auto w-full bg-white dark:bg-[#030620] text-neutral-950 dark:text-white border-b border-neutral-200 dark:border-white/12 transition-[opacity] ease-in-out',
     ]}
     {...isSticky ? { 'data-aw-sticky-header': true } : {}}
     {...id ? { id } : {}}
@@ -94,7 +94,7 @@ const currentLang: Lang = getLangFromUrl(Astro);
               {currentLang}
               <Icon name="tabler:chevron-down" class="w-3 h-3 pointer-events-none text-neutral-400" />
             </button>
-            <ul class="absolute right-0 top-full mt-1 hidden group-hover:block group-focus-within:block z-50 min-w-[120px] rounded-md border border-white/12 bg-[#030620] shadow-lg py-1">
+            <ul class="absolute right-0 top-full mt-1 hidden group-hover:block group-focus-within:block z-50 min-w-[120px] rounded-md border border-neutral-200 dark:border-white/12 bg-white dark:bg-[#030620] shadow-lg py-1">
               {Object.entries(languages).map(([code, label]) => (
                 <li>
                   <a
@@ -128,7 +128,7 @@ const currentLang: Lang = getLangFromUrl(Astro);
 
       <!-- Fila 2: Navegación principal (sin overflow-x-auto para no cortar submenús) -->
       <nav
-        class="hidden lg:flex h-12 items-center justify-start gap-6 border-t border-b border-white/15 text-sm text-neutral-200 visible overflow-visible"
+        class="hidden lg:flex h-12 items-center justify-start gap-6 border-t border-b border-neutral-200 dark:border-white/15 text-sm text-neutral-800 dark:text-neutral-200 visible overflow-visible"
         aria-label="Main navigation"
       >
         <ul class="flex flex-row items-center gap-7 whitespace-nowrap">
@@ -145,13 +145,13 @@ const currentLang: Lang = getLangFromUrl(Astro);
                       <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 opacity-80" />
                     </button>
                     <ul class="dropdown-menu hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-1 z-50 min-w-[220px]">
-                      <div class="rounded-md border border-white/12 bg-[#030620] py-1.5 shadow-xl">
+                      <div class="rounded-md border border-neutral-200 dark:border-white/12 bg-white dark:bg-[#030620] py-1.5 shadow-xl">
                         {subLinks.map(({ text: subText, href: subHref }) => (
                           <li>
                             <a
                               href={subHref}
                               class:list={[
-                                'block px-4 py-2 text-sm text-neutral-200 hover:bg-white/10 hover:text-white transition-colors',
+                                'block px-4 py-2 text-sm text-neutral-200 hover:bg-white/10 hover:text-neutral-950 dark:hover:text-white transition-colors',
                                 { 'font-semibold text-white': subHref === currentPath },
                               ]}
                             >
@@ -166,7 +166,7 @@ const currentLang: Lang = getLangFromUrl(Astro);
                   <a
                     href={href}
                     class:list={[
-                      'py-2 inline-flex items-center hover:text-white transition-colors',
+                      'py-2 inline-flex items-center hover:text-neutral-950 dark:hover:text-white transition-colors',
                       { 'font-semibold text-white': href === currentPath },
                     ]}
                   >
@@ -183,7 +183,7 @@ const currentLang: Lang = getLangFromUrl(Astro);
     <!-- Buscador rápido del sitio (Ctrl/Cmd+K o clic en lupa) -->
     <dialog
       id="oa-search-dialog"
-      class="m-auto w-full max-w-xl rounded-xl border border-white/15 bg-[#030620] p-0 text-white shadow-2xl backdrop:bg-black/70"
+      class="m-auto w-full max-w-xl rounded-xl border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#030620] p-0 text-neutral-950 dark:text-white shadow-2xl backdrop:bg-black/70"
     >
       <form method="dialog" class="p-4 border-b border-white/12 flex items-center gap-3">
         <Icon name="tabler:search" class="w-5 h-5 text-neutral-400 shrink-0" />
