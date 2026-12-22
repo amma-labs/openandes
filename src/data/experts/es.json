@@ -6,20 +6,20 @@
   "profileToggle": "Ver perfil y trayectoria",
   "experts": [
     {
-      "name": "Benyi Barros Rojas",
-      "role": "Coordinador de Asuntos Externos",
-      "spec": "Análisis geopolítico, política internacional, diplomacia interregional y estudios asiáticos.",
-      "bio": "Politólogo por la Universidad Nacional Mayor de San Marcos, especializado en geopolítica, política internacional y estudios asiáticos. Cuenta con trayectoria en la Sociedad Peruana de Derecho Internacional (SPDI) y en el Ministerio de Relaciones Exteriores del Perú. Fundador y Director General de Fun Politik y del Centro Internacional de Estudios Asiáticos. En Open Andes coordina los asuntos externos, el relacionamiento institucional y la expansión de alianzas en el eje interregional.",
-      "email": "benyi.barros@openandes.org",
-      "image": "/images/experts-profile/benyi-barros.webp"
-    },
-    {
       "name": "Joaquín Vigueras",
       "role": "Coordinador de Operaciones & Estrategia",
       "spec": "Arquitectura de los flujos de trabajo técnicos, modelos de riesgo y operativos del centro de mando.",
       "bio": "Analista internacional especializado en inteligencia para mercados emergentes y evaluación de riesgos globales. Research Analyst en 2050 Futures Lab y exanalista financiero en Banco BICE y Banco de Chile. Experto en planificación de escenarios, seguimiento de señales y análisis político comparado para la asignación estratégica de capital y anticipación de crisis. En Open Andes coordina la agenda de programas y análisis prospectivo.",
       "email": "jvigueras@openandes.org",
       "image": "/images/experts-profile/joaquin-vigueras.webp"
+    },
+    {
+      "name": "Benyi Barros Rojas",
+      "role": "Coordinador de Asuntos Externos",
+      "spec": "Análisis geopolítico, política internacional, diplomacia interregional y estudios asiáticos.",
+      "bio": "Politólogo por la Universidad Nacional Mayor de San Marcos, especializado en geopolítica, política internacional y estudios asiáticos. Cuenta con trayectoria en la Sociedad Peruana de Derecho Internacional (SPDI) y en el Ministerio de Relaciones Exteriores del Perú. Fundador y Director General de Fun Politik y del Centro Internacional de Estudios Asiáticos. En Open Andes coordina los asuntos externos, el relacionamiento institucional y la expansión de alianzas en el eje interregional.",
+      "email": "benyi.barros@openandes.org",
+      "image": "/images/experts-profile/benyi-barros.webp"
     },
     {
       "name": "Lita Picasso Ramírez",
