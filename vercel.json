@@ -102,6 +102,36 @@
       "source": "/zh/eventos/:slug*",
       "destination": "/zh/events/:slug*",
       "permanent": true
+    },
+    {
+      "source": "/expertos",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/expertos/:slug*",
+      "destination": "/about/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/en/expertos",
+      "destination": "/en/about",
+      "permanent": true
+    },
+    {
+      "source": "/en/expertos/:slug*",
+      "destination": "/en/about/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/zh/expertos",
+      "destination": "/zh/about",
+      "permanent": true
+    },
+    {
+      "source": "/zh/expertos/:slug*",
+      "destination": "/zh/about/:slug*",
+      "permanent": true
     }
   ]
 }
