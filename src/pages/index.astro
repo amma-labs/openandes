@@ -361,7 +361,7 @@ const featuredTeam = targetNames
         <div class="space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-2">
-              <h2 class="font-sans text-3xl sm:text-4xl font-normal tracking-tight text-[#1d1d1f] dark:text-white">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">
                 Coordinación e investigadores sénior.
               </h2>
             </div>
@@ -436,23 +436,7 @@ const featuredTeam = targetNames
         </div>
 
         <div class="pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p class="font-mono-tech text-xs uppercase tracking-widest text-[#1344e7] dark:text-[#5b8def]">
-              EVIDENCIA Y DOCUMENTOS
-            </p>
-            <p class="text-sm text-[#6e6e73] dark:text-slate-300 mt-1">
-              Informes, análisis y comentarios completos disponibles en el sitio.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-5 text-sm font-medium">
-            <a href={locale === 'es' ? '/monitor' : `/${locale}/monitor`} class="text-[#1344e7] dark:text-[#5b8def] hover:underline">
-              Monitor →
-            </a>
-            <a href={locale === 'es' ? '/analisis' : `/${locale}/analisis`} class="text-[#1344e7] dark:text-[#5b8def] hover:underline">
-              Análisis ({visiblePosts.length} recientes) →
-            </a>
-          </div>
-        </div>
+          
       </div>
     </section>
 
