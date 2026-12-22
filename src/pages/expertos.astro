@@ -159,7 +159,7 @@ const experts = data.experts as Array<{
 
                 <details class="oa-bio-details mt-4">
                   <summary class="oa-bio-summary inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-800 dark:text-neutral-200 hover:text-black dark:hover:text-white cursor-pointer select-none list-none">
-                    <span class="oa-bio-plus inline-flex items-center justify-center w-5 h-5 rounded-full border border-neutral-300 dark:border-white/25 text-sm leading-none transition-transform duration-200" aria-hidden="true">+</span>
+                    <span class="oa-bio-plus inline-flex items-center justify-center text-lg font-bold leading-none transition-transform duration-200" aria-hidden="true">+</span>
                     <span>{data.profileToggle}</span>
                   </summary>
                   <div class="oa-bio-panel mt-3 pt-3 border-t border-neutral-200/80 dark:border-white/10 space-y-2">
@@ -201,11 +201,14 @@ const experts = data.experts as Array<{
   .oa-bio-summary::-webkit-details-marker {
     display: none;
   }
+  .oa-bio-summary::-webkit-details-marker,
+  .oa-bio-summary::marker {
+    content: "";
+    display: none;
+  }
   .oa-bio-details[open] .oa-bio-plus {
-    transform: rotate(45deg) scale(1.12);
-    background-color: #1344e7;
-    border-color: #1344e7;
-    color: #ffffff;
+    transform: rotate(45deg) scale(1.25);
+    color: #1344e7;
   }
   .oa-bio-details[open] .oa-bio-panel {
     animation: oaBioExpand 0.22s ease-out;
