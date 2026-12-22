@@ -197,7 +197,7 @@
     "ctaPrimaryLabel": "See what we do",
     "ctaPrimaryHref": "/en/what-we-do",
     "ctaSecondaryLabel": "Start a conversation",
-    "ctaSecondaryHref": "/en/what-we-do#brief",
+    "ctaSecondaryHref": "mailto:contacto@openandes.org?subject=Open%20Andes%20Inquiry",
     "footerMark": "#tomorrowing",
     "sectionEyebrow": "Mandate",
     "flipHint": "View detail"

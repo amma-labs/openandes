@@ -197,7 +197,7 @@
     "ctaPrimaryLabel": "查看业务",
     "ctaPrimaryHref": "/zh/what-we-do",
     "ctaSecondaryLabel": "发起交流",
-    "ctaSecondaryHref": "/zh/what-we-do#brief",
+    "ctaSecondaryHref": "mailto:contacto@openandes.org?subject=Open%20Andes%20%E5%92%A8%E8%AF%A2",
     "footerMark": "#tomorrowing",
     "sectionEyebrow": "定位",
     "flipHint": "查看详情"
