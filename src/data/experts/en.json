@@ -198,6 +198,8 @@
     "ctaPrimaryHref": "/en/what-we-do",
     "ctaSecondaryLabel": "Start a conversation",
     "ctaSecondaryHref": "/en/what-we-do#brief",
-    "footerMark": "#tomorrowing"
+    "footerMark": "#tomorrowing",
+    "sectionEyebrow": "Mandate",
+    "flipHint": "View detail"
   }
 }

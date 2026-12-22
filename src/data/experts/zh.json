@@ -198,6 +198,8 @@
     "ctaPrimaryHref": "/zh/what-we-do",
     "ctaSecondaryLabel": "发起交流",
     "ctaSecondaryHref": "/zh/what-we-do#brief",
-    "footerMark": "#tomorrowing"
+    "footerMark": "#tomorrowing",
+    "sectionEyebrow": "定位",
+    "flipHint": "查看详情"
   }
 }

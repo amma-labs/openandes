@@ -198,6 +198,8 @@
     "ctaPrimaryHref": "/what-we-do",
     "ctaSecondaryLabel": "Iniciar conversación",
     "ctaSecondaryHref": "/what-we-do#brief",
-    "footerMark": "#tomorrowing"
+    "footerMark": "#tomorrowing",
+    "sectionEyebrow": "Mandato",
+    "flipHint": "Ver detalle"
   }
 }

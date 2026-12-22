@@ -80,34 +80,117 @@ const experts = data.experts as Array<{
     </div>
   </section>
 
-  <!-- Marco institucional B2B reactivo al tema -->
+  <!-- Marco institucional B2B: 4 tarjetas flip en fila -->
   <section class="bg-white dark:bg-[#030620] text-black dark:text-white py-20 px-6 border-b border-neutral-200 dark:border-white/10 transition-colors">
-    <div class="max-w-7xl mx-auto space-y-12">
+    <div class="max-w-7xl mx-auto space-y-10">
       <div class="max-w-3xl">
-        <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-3" style="font-family: 'Garet', sans-serif;">
-          {inst.eyebrow}
+        <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2" style="font-family: 'Garet', sans-serif;">
+          {inst.sectionEyebrow ?? 'Mandato'}
         </p>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style="font-family: 'Garet', sans-serif;">
-          {inst.sectionHeading}
+          {inst.sectionHeading ?? inst.eyebrow}
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
-          <p class="text-xs font-bold tracking-widest text-neutral-400">01 · {inst.identityLabel}</p>
-          <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.identity}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 01 -->
+        <div
+          role="button"
+          tabindex="0"
+          class="group [perspective:1200px] aspect-[4/5] cursor-pointer oa-sys-card"
+          onclick="this.classList.toggle('is-flipped')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}"
+        >
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden oa-sys-face--1 [backface-visibility:hidden] p-6 flex flex-col justify-between">
+              <p class="text-xs font-bold tracking-widest text-neutral-300">01</p>
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-white leading-snug" style="font-family: 'Garet', sans-serif;">
+                  {inst.identityLabel}
+                </h3>
+                <p class="text-xs uppercase tracking-widest text-white/70">{inst.flipHint ?? 'Ver detalle'}</p>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl text-white p-6 flex flex-col justify-center oa-sys-face--1 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+              <p class="text-[11px] font-bold tracking-widest text-neutral-300 mb-2">01 · {inst.identityLabel}</p>
+              <p class="text-sm text-white/95 leading-relaxed">{inst.identity}</p>
+            </div>
+          </div>
         </div>
-        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
-          <p class="text-xs font-bold tracking-widest text-neutral-400">02 · {inst.purposeLabel}</p>
-          <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.purpose}</p>
+
+        <!-- 02 -->
+        <div
+          role="button"
+          tabindex="0"
+          class="group [perspective:1200px] aspect-[4/5] cursor-pointer oa-sys-card"
+          onclick="this.classList.toggle('is-flipped')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}"
+        >
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden oa-sys-face--2 [backface-visibility:hidden] p-6 flex flex-col justify-between">
+              <p class="text-xs font-bold tracking-widest text-neutral-300">02</p>
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-white leading-snug" style="font-family: 'Garet', sans-serif;">
+                  {inst.purposeLabel}
+                </h3>
+                <p class="text-xs uppercase tracking-widest text-white/70">{inst.flipHint ?? 'Ver detalle'}</p>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl text-white p-6 flex flex-col justify-center oa-sys-face--2 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+              <p class="text-[11px] font-bold tracking-widest text-neutral-300 mb-2">02 · {inst.purposeLabel}</p>
+              <p class="text-sm text-white/95 leading-relaxed">{inst.purpose}</p>
+            </div>
+          </div>
         </div>
-        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
-          <p class="text-xs font-bold tracking-widest text-neutral-400">03 · {inst.missionLabel}</p>
-          <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.mission}</p>
+
+        <!-- 03 -->
+        <div
+          role="button"
+          tabindex="0"
+          class="group [perspective:1200px] aspect-[4/5] cursor-pointer oa-sys-card"
+          onclick="this.classList.toggle('is-flipped')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}"
+        >
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden oa-sys-face--3 [backface-visibility:hidden] p-6 flex flex-col justify-between">
+              <p class="text-xs font-bold tracking-widest text-neutral-300">03</p>
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-white leading-snug" style="font-family: 'Garet', sans-serif;">
+                  {inst.missionLabel}
+                </h3>
+                <p class="text-xs uppercase tracking-widest text-white/70">{inst.flipHint ?? 'Ver detalle'}</p>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl text-white p-6 flex flex-col justify-center oa-sys-face--3 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+              <p class="text-[11px] font-bold tracking-widest text-neutral-300 mb-2">03 · {inst.missionLabel}</p>
+              <p class="text-sm text-white/95 leading-relaxed">{inst.mission}</p>
+            </div>
+          </div>
         </div>
-        <div class="p-8 rounded-2xl bg-neutral-950 dark:bg-white/[0.04] text-white border border-neutral-800 dark:border-white/12 space-y-3">
-          <p class="text-xs font-bold tracking-widest text-neutral-400">04 · {inst.visionLabel}</p>
-          <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">{inst.vision}</p>
+
+        <!-- 04 -->
+        <div
+          role="button"
+          tabindex="0"
+          class="group [perspective:1200px] aspect-[4/5] cursor-pointer oa-sys-card"
+          onclick="this.classList.toggle('is-flipped')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}"
+        >
+          <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-[.is-flipped]:[transform:rotateY(180deg)]">
+            <div class="absolute inset-0 rounded-2xl overflow-hidden oa-sys-face--4 [backface-visibility:hidden] p-6 flex flex-col justify-between">
+              <p class="text-xs font-bold tracking-widest text-neutral-300">04</p>
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-white leading-snug" style="font-family: 'Garet', sans-serif;">
+                  {inst.visionLabel}
+                </h3>
+                <p class="text-xs uppercase tracking-widest text-white/70">{inst.flipHint ?? 'Ver detalle'}</p>
+              </div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl text-white p-6 flex flex-col justify-center oa-sys-face--4 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+              <p class="text-[11px] font-bold tracking-widest text-neutral-300 mb-2">04 · {inst.visionLabel}</p>
+              <p class="text-sm text-white/95 leading-relaxed">{inst.vision}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -223,4 +306,29 @@ const experts = data.experts as Array<{
       transform: translateY(0);
     }
   }
+
+  .oa-sys-card {
+    background: transparent !important;
+  }
+  .oa-sys-face--1 {
+    background-color: #030620;
+    background-image: linear-gradient(135deg, #030620 0%, #3730a3 58%, #2563eb 100%);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+  }
+  .oa-sys-face--2 {
+    background-color: #030620;
+    background-image: linear-gradient(135deg, #030620 0%, #0284c7 58%, #0d9488 100%);
+    border: 1px solid rgba(94, 234, 212, 0.22);
+  }
+  .oa-sys-face--3 {
+    background-color: #030620;
+    background-image: linear-gradient(135deg, #030620 0%, #059669 54%, #d97706 100%);
+    border: 1px solid rgba(253, 211, 77, 0.22);
+  }
+  .oa-sys-face--4 {
+    background-color: #030620;
+    background-image: linear-gradient(135deg, #030620 0%, #be185d 58%, #7e22ce 100%);
+    border: 1px solid rgba(244, 114, 182, 0.22);
+  }
 </style>
+
