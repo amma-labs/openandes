@@ -3,6 +3,8 @@ export interface Author {
   bio: string;
   bio_en?: string;
   bio_zh?: string;
+  slug?: string;
+  role?: string;
 }
 
 export const authors: Record<string, Author> = {

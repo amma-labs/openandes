@@ -1,5 +1,6 @@
 ---
 export { getStaticPaths } from '../comentarios/[...slug].astro';
 import Page from '../comentarios/[...slug].astro';
+const slug = Astro.params.slug ?? '';
 ---
-<Page />
+<Page locale="es" slug={slug} />

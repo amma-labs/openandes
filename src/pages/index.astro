@@ -77,7 +77,7 @@ const tsmcHeroPost = miradas.find((m: any) => m.slug === 'capital-humano-nairobi
 const mainPost = tsmcHeroPost || visiblePosts[0] || null;
 
 // Destacado en sección Comentarios (excluyendo el hero si ya está en mainPost)
-const featuredComentario = null;
+const featuredComentario = null as { url: string; frontmatter?: Record<string, any> } | null;
 
 // Importar reportes para el hero
 const reports = (await getCollection('reports', ({ data }) => !data.draft && data.lang === locale))
@@ -118,10 +118,11 @@ const keywordsByName: Record<string, string[]> = {
   'Álvaro Recabal Cervantes': ['Estrategia militar', 'Geopolítica', 'Conflictos armados'],
 };
 
+type FeaturedMember = Record<string, any> & { name?: string; role?: string; image?: string; keywords: string[] };
 const featuredTeam = targetNames
   .map((targetName) => allExperts.find((m) => m.name === targetName))
   .filter((m): m is Record<string, any> => Boolean(m))
-  .map((m) => ({
+  .map((m): FeaturedMember => ({
     ...m,
     keywords: keywordsByName[m.name] || [],
   }));

@@ -14,6 +14,8 @@ export interface CarouselItem {
   secondaryHref?: string;
   isBrief?: boolean;
   hideCta?: boolean;
+  eyebrow?: string;
+  href?: string;
 }
 
 interface Props {
@@ -190,33 +192,35 @@ const {
 <script>
   const initOaCarousels = () => {
     document.querySelectorAll("[data-oa-carousel]").forEach((root) => {
-      if (root.dataset.oaBound === "true") return;
-      root.dataset.oaBound = "true";
+      const rootEl = root as HTMLElement;
+      if (rootEl.dataset.oaBound === "true") return;
+      rootEl.dataset.oaBound = "true";
 
-      const track = root.querySelector("[data-oa-track]");
-      const slides = Array.from(root.querySelectorAll("[data-oa-slide]"));
-      const dots = Array.from(root.querySelectorAll("[data-oa-dot]"));
-      const prevBtns = root.querySelectorAll("[data-oa-prev]");
-      const nextBtns = root.querySelectorAll("[data-oa-next]");
-      if (!track || slides.length === 0) return;
+      const track = rootEl.querySelector("[data-oa-track]") as HTMLElement | null;
+      if (!track) return;
+      const slides = Array.from(rootEl.querySelectorAll("[data-oa-slide]")) as HTMLElement[];
+      const dots = Array.from(rootEl.querySelectorAll("[data-oa-dot]")) as HTMLElement[];
+      const prevBtns = rootEl.querySelectorAll("[data-oa-prev]");
+      const nextBtns = rootEl.querySelectorAll("[data-oa-next]");
+      if (slides.length === 0) return;
 
       let activeIndex = 0;
       let programmaticTimer = 0;
       let isProgrammatic = false;
 
-      const setActive = (index) => {
+      const setActive = (index: number) => {
         activeIndex = Math.max(0, Math.min(slides.length - 1, index));
-        slides.forEach((s, i) => {
-          s.dataset.active = i === activeIndex ? "true" : "false";
+        slides.forEach((slide, i) => {
+          slide.dataset.active = i === activeIndex ? "true" : "false";
         });
-        dots.forEach((d, i) => {
-          d.dataset.active = i === activeIndex ? "true" : "false";
+        dots.forEach((dot, i) => {
+          dot.dataset.active = i === activeIndex ? "true" : "false";
         });
       };
 
       const getMaxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
 
-      const goTo = (index) => {
+      const goTo = (index: number) => {
         const clamped = (index + slides.length) % slides.length;
         const target = slides[clamped];
         const rawOffset = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;

@@ -158,7 +158,7 @@ function moveBio() {
   if (!notesHeading) return;
   const authorBio = document.querySelector("[data-author-bio]");
   if (!authorBio) return;
-  notesHeading.parentNode.insertBefore(authorBio, notesHeading);
+  const parent = notesHeading.parentNode; if (parent) parent.insertBefore(authorBio, notesHeading);
 }
 document.addEventListener("astro:page-load", moveBio);
 </script>
