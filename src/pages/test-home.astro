@@ -233,47 +233,61 @@ const metadata = {
           Antes de mover capital, mire el mapa completo.
         </h1>
 
-        <div class="pt-4 flex items-center justify-center">
-          <a
-            href={locale === 'es' ? '/analisis/mas-alla-de-chancay' : `/${locale}/analisis/mas-alla-de-chancay`}
-            class="group flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]"
-          >
-            <img
-              src="/images/home/7.webp"
-              alt="7.webp"
-              class="w-full max-w-[340px] sm:max-w-[440px] h-auto object-contain"
-              loading="eager"
-            />
-          </a>
-        </div>
-
-        <p class="pt-4 text-base sm:text-xl text-[#6e6e73] dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Datos, corredores y escenarios para decisiones de inversión, logística y territorio.
-        </p>
-
-        <!-- ESPACIO VISUAL HERO (MAPA / VIDEO EN LOOP) -->
-        <div class="mt-12 rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-[#030620] text-white">
-          <div class="relative h-[320px] sm:h-[440px]">
-            <img
-              src="/images/posts/bolivia-uyuni-laguna-colorada.webp"
-              alt="Corredor andino y Pacífico Sur"
-              class="w-full h-full object-cover opacity-55"
-            />
-<div class="absolute bottom-5 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left">
-              <div>
-                <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#5b8def]">
-                  PLACEHOLDER VISUAL · MAPA / LOOP TERRITORIAL
-                </span>
-                <p class="text-sm sm:text-base text-slate-200 mt-1">
-                  Pacífico Sur · Corredores andinos · Cadena Latinoamérica–Asia
-                </p>
-              </div>
-              <span class="font-mono-tech text-xs text-slate-300">
-                20–25 especialistas · Santiago & Lima
-              </span>
-            </div>
+        <div class="pt-4 flex items-center justify-center" data-hero-rotator data-interval="12000">
+          <div class="relative w-full max-w-[340px] sm:max-w-[440px] h-[260px] sm:h-[320px] flex items-center justify-center overflow-hidden">
+            {[
+              { src: "/images/home/7.webp", alt: "Moái" },
+              { src: "/images/home/3.webp", alt: "Cabeza olmeca" },
+              { src: "/images/home/4.webp", alt: "Quipu" },
+            ].map((item, i) => (
+              <a
+                href={locale === 'es' ? '/analisis/mas-alla-de-chancay' : `/${locale}/analisis/mas-alla-de-chancay`}
+                data-hero-slide
+                aria-hidden={i !== 0}
+                class:list={[
+                  "group flex items-center justify-center w-full h-full transition-opacity duration-700 ease-out",
+                  i === 0 ? "opacity-100 relative" : "opacity-0 absolute inset-0 pointer-events-none",
+                ]}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  class="max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              </a>
+            ))}
           </div>
         </div>
+        <script is:inline>
+          (() => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            document.querySelectorAll("[data-hero-rotator]").forEach((root) => {
+              if (root.dataset.ready === "1") return;
+              root.dataset.ready = "1";
+              const slides = Array.from(root.querySelectorAll("[data-hero-slide]"));
+              if (slides.length < 2) return;
+              const ms = Number(root.dataset.interval) || 12000;
+              let idx = 0, timer = null;
+              const show = (n) => {
+                idx = n % slides.length;
+                slides.forEach((el, i) => {
+                  const on = i === idx;
+                  el.classList.toggle("opacity-100", on);
+                  el.classList.toggle("relative", on);
+                  el.classList.toggle("opacity-0", !on);
+                  el.classList.toggle("absolute", !on);
+                  el.classList.toggle("inset-0", !on);
+                  el.classList.toggle("pointer-events-none", !on);
+                  el.setAttribute("aria-hidden", String(!on));
+                });
+              };
+              const start = () => { clearInterval(timer); timer = setInterval(() => show(idx + 1), ms); };
+              document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : start());
+              start();
+            });
+          })();
+        </script>
       </div>
 </section>
 
