@@ -71,14 +71,13 @@ const {
           id={item.isBrief ? "brief" : undefined}
           class="oa-slide snap-center shrink-0 w-[88%] sm:w-[68%] md:w-[54%] lg:w-[48%] rounded-2xl bg-white border border-neutral-200/80 shadow-sm overflow-hidden flex flex-col"
         >
-          <div class={`aspect-[16/9] w-full relative overflow-hidden oa-slide-media oa-slide-grad--${(idx % 4) + 1}`}>
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030620]/45 via-transparent to-transparent z-[1]" />
+          <div class="aspect-[16/9] w-full bg-[#111318] relative overflow-hidden">
             {item.image ? (
               <img
                 src={item.image}
                 alt={item.imageAlt ?? item.title}
                 loading="lazy"
-                class="relative z-[2] w-full h-full object-contain p-3"
+                class="w-full h-full object-cover"
               />
             ) : (
               <div class="w-full h-full flex items-end p-6 bg-gradient-to-tr from-[#111318] via-[#182238] to-[#030620]/80 text-white">
@@ -187,23 +186,6 @@ const {
   .oa-dot[data-active="true"] {
     width: 1.75rem;
     background-color: #ffffff;
-  }
-
-  .oa-slide-grad--1 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, #030620 0%, #3730a3 58%, #2563eb 100%);
-  }
-  .oa-slide-grad--2 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, #030620 0%, #0284c7 58%, #0d9488 100%);
-  }
-  .oa-slide-grad--3 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, #030620 0%, #059669 54%, #d97706 100%);
-  }
-  .oa-slide-grad--4 {
-    background-color: #030620;
-    background-image: linear-gradient(135deg, #030620 0%, #be185d 58%, #7e22ce 100%);
   }
 </style>
 
