@@ -1,5 +1,6 @@
 ---
-export { getStaticPaths } from '../../research/[slug].astro';
+import { getStaticPathsForLang } from '../../research/[slug].astro';
 import ReportDetail from '../../research/[slug].astro';
+export const getStaticPaths = () => getStaticPathsForLang('en');
 ---
 <ReportDetail {...Astro.props} />

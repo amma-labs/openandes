@@ -5,7 +5,7 @@ import { defaultLang, getLangFromUrl, getLocalizedPath, type Lang } from '~/i18n
 
 // i18n nativo: la URL raíz sirve 'es'; /en/... y /zh/... sirven EN y ZH.
 // `prefixDefaultLocale: false` → para 'es' el segmento de idioma es `undefined`.
-export async function getStaticPaths() {
+export async function getStaticPathsForLang(targetLang?: 'es' | 'en' | 'zh') {
   const reports = await getCollection('reports', ({ data }) => !data.draft);
 
   // Indexa variantes por translationKey para saber qué idiomas existen por reporte
@@ -19,7 +19,8 @@ export async function getStaticPaths() {
   // Un path por (locale, translationKey). El slug en URL siempre es el translationKey.
   const paths = [];
   for (const [key, variants] of byKey.entries()) {
-    for (const lang of ['es', 'en', 'zh'] as const) {
+    const langs = targetLang ? [targetLang] : (['es', 'en', 'zh'] as const);
+    for (const lang of langs) {
       if (!variants[lang]) continue; // no existe esa traducción: no se genera la ruta
       paths.push({
         params: {
@@ -33,6 +34,8 @@ export async function getStaticPaths() {
   }
   return paths;
 }
+
+export const getStaticPaths = () => getStaticPathsForLang('es');
 
 const currentLang = getLangFromUrl(Astro);
 const { translationKey } = Astro.props;
