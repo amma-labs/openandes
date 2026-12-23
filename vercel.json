@@ -14,23 +14,28 @@
   ],
   "redirects": [
     {
+      "source": "/estrategia",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
       "source": "/enfoques",
       "destination": "/about",
       "permanent": true
     },
     {
       "source": "/blogs",
-      "destination": "/miradas",
+      "destination": "/comentarios",
       "permanent": true
     },
     {
       "source": "/mirada-experta",
-      "destination": "/miradas",
+      "destination": "/comentarios",
       "permanent": true
     },
     {
       "source": "/mirada-experta/:slug",
-      "destination": "/miradas/:slug",
+      "destination": "/comentarios/:slug",
       "permanent": true
     },
     {

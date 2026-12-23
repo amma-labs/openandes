@@ -129,11 +129,6 @@ export default defineConfig({
     responsiveStyles: true,
   },
 
-  redirects: {
-    '/estrategia': '/about',
-    '/miradas': '/comentarios',
-  },
-
   markdown: {
     processor: unified({
       remarkPlugins: [readingTimeRemarkPlugin],
