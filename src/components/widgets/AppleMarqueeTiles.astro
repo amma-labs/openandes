@@ -41,7 +41,7 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
             class="relative z-[1] h-full w-full object-contain p-4 sm:p-8 drop-shadow-[0_14px_28px_rgba(0,0,0,0.28)] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />
           {(tile.tag || tile.title) && (
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 sm:p-7 text-left text-white">
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end h-28 sm:h-32 bg-gradient-to-t from-[#030620]/85 via-[#030620]/40 to-transparent px-5 sm:px-7 pb-4 sm:pb-6 pt-10 text-left text-white">
               {tile.tag && (
                 <p class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/75">
                   {tile.tag}
