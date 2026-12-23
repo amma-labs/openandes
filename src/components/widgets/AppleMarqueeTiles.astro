@@ -27,11 +27,11 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
   <!-- Fila superior panorámica: avanza, centra y pausa 5s -->
   <div class="relative w-full overflow-hidden" data-oa-track-viewport="hero">
     <div class="oa-step-track flex w-max gap-4 px-4" data-oa-track>
-      {[...heroTiles, ...heroTiles].map((tile) => (
+      {[...heroTiles, ...heroTiles].map((tile, idx) => (
         <a
           href={tile.href ?? '#'}
           data-oa-tile
-          class="group relative shrink-0 w-[82vw] sm:w-[68vw] lg:w-[62vw] max-w-[980px] aspect-[16/9] overflow-hidden rounded-2xl border border-black/10 dark:border-white/12 bg-neutral-950"
+          class={`group relative shrink-0 w-[82vw] sm:w-[68vw] lg:w-[62vw] max-w-[980px] aspect-[16/9] overflow-hidden rounded-2xl border border-black/10 dark:border-white/12 oa-tile-grad--${(idx % heroTiles.length) % 4 + 1}`}
         >
           <img
             src={tile.src}
@@ -62,11 +62,11 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
   <!-- Fila inferior de tiles: ritmo escalonado un poco desfasado -->
   <div class="relative w-full overflow-hidden" data-oa-track-viewport="strip">
     <div class="oa-step-track flex w-max gap-3.5 px-4" data-oa-track>
-      {[...stripTiles, ...stripTiles].map((tile) => (
+      {[...stripTiles, ...stripTiles].map((tile, idx) => (
         <a
           href={tile.href ?? '#'}
           data-oa-tile
-          class="group relative shrink-0 w-[56vw] sm:w-[34vw] lg:w-[25vw] max-w-[360px] aspect-[16/10] overflow-hidden rounded-xl border border-black/10 dark:border-white/12 bg-neutral-900"
+          class={`group relative shrink-0 w-[56vw] sm:w-[34vw] lg:w-[25vw] max-w-[360px] aspect-[16/10] overflow-hidden rounded-xl border border-black/10 dark:border-white/12 oa-tile-grad--${(idx % stripTiles.length) % 4 + 1}`}
         >
           <img
             src={tile.src}
@@ -85,6 +85,20 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
     </div>
   </div>
 </section>
+<style>
+  .oa-tile-grad--1 {
+    background: linear-gradient(135deg, #030620 0%, #3730a3 58%, #2563eb 100%);
+  }
+  .oa-tile-grad--2 {
+    background: linear-gradient(135deg, #030620 0%, #0284c7 58%, #0d9488 100%);
+  }
+  .oa-tile-grad--3 {
+    background: linear-gradient(135deg, #030620 0%, #059669 54%, #d97706 100%);
+  }
+  .oa-tile-grad--4 {
+    background: linear-gradient(135deg, #030620 0%, #be185d 58%, #7e22ce 100%);
+  }
+</style>
 
 <script is:inline>
   (() => {
