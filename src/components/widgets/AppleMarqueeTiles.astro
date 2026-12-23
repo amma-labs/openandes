@@ -27,7 +27,7 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
   <!-- Fila superior panorámica: avanza, centra y pausa 5s -->
   <div class="relative w-full overflow-hidden" data-oa-track-viewport="hero">
     <div class="oa-step-track flex w-max gap-4 px-4" data-oa-track>
-      {[...heroTiles, ...heroTiles].map((tile, idx) => (
+      {[...heroTiles, ...heroTiles, ...heroTiles].map((tile, idx) => (
         <a
           href={tile.href ?? '#'}
           data-oa-tile
@@ -62,7 +62,7 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
   <!-- Fila inferior de tiles: ritmo escalonado un poco desfasado -->
   <div class="relative w-full overflow-hidden" data-oa-track-viewport="strip">
     <div class="oa-step-track flex w-max gap-3.5 px-4" data-oa-track>
-      {[...stripTiles, ...stripTiles].map((tile, idx) => (
+      {[...stripTiles, ...stripTiles, ...stripTiles].map((tile, idx) => (
         <a
           href={tile.href ?? '#'}
           data-oa-tile
@@ -116,10 +116,11 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
         const track = viewport.querySelector('[data-oa-track]');
         if (!track) return;
         const tiles = Array.from(track.querySelectorAll('[data-oa-tile]'));
-        const half = Math.floor(tiles.length / 2);
-        if (half < 2) return;
+        const third = Math.floor(tiles.length / 3);
+        if (third < 2) return;
 
-        let index = 0;
+        let index = third;
+        applyOffset(offsetFor(index), false);
         let paused = false;
         let timer = null;
 
@@ -148,10 +149,10 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
             index += 1;
             applyOffset(offsetFor(index), true);
 
-            if (index >= half) {
+            if (index >= third * 2) {
               setTimeout(() => {
-                index = 0;
-                applyOffset(offsetFor(0), false);
+                index = third;
+                applyOffset(offsetFor(third), false);
                 schedule(holdMs);
               }, stepMs + 40);
             } else {
