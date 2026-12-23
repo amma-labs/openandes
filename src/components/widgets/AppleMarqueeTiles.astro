@@ -11,6 +11,7 @@ export interface TileItem {
   bg?: string;
   tone?: "light" | "dark";
   fit?: "cover" | "contain";
+  frame?: "hero" | "square";
 }
 
 interface Props {
@@ -37,14 +38,14 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
         <a
           href={tile.href ?? '#'}
           data-oa-tile
-          style={tile.bg ? { backgroundColor: tile.bg } : undefined} class="group relative shrink-0 w-[82vw] sm:w-[68vw] lg:w-[62vw] max-w-[980px] aspect-[16/9] overflow-hidden rounded-2xl border border-black/10 dark:border-white/12 bg-[#0b1026]"
+          style={tile.bg ? { backgroundColor: tile.bg } : undefined} class={`group relative shrink-0 overflow-hidden rounded-2xl border border-black/10 dark:border-white/12 bg-[#0b1026] ${tile.frame === "square" ? "w-[76vw] sm:w-[44vw] lg:w-[34vw] max-w-[560px] aspect-square" : "w-[82vw] sm:w-[68vw] lg:w-[62vw] max-w-[980px] aspect-[16/9]"}`}
         >
           <img
             src={tile.src}
             alt={tile.alt}
             loading="lazy"
             decoding="async"
-            class={tile.fit === "contain" ? "h-full w-full object-contain p-4 sm:p-8 relative z-[1]" : "h-full w-full object-cover object-center relative z-[1]"} 
+            class={tile.frame === "square" || tile.fit === "contain" ? "h-full w-full object-contain p-3 sm:p-5 relative z-[1]" : "h-full w-full object-cover object-center relative z-[1]"} 
           />
           {(tile.tag || tile.title) && (
             <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-4 bg-gradient-to-t from-[#030620]/90 via-[#030620]/55 to-transparent px-5 sm:px-7 pb-4 sm:pb-6 pt-16 text-left text-white">
