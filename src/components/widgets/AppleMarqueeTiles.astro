@@ -5,6 +5,9 @@ export interface TileItem {
   tag?: string;
   title?: string;
   href?: string;
+  scope?: string;
+  metric?: string;
+  cta?: string;
   bg?: string;
   tone?: "light" | "dark";
   fit?: "cover" | "contain";
@@ -44,18 +47,34 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
             class={tile.fit === "contain" ? "h-full w-full object-contain p-4 sm:p-8 relative z-[1]" : "h-full w-full object-cover object-center relative z-[1]"} 
           />
           {(tile.tag || tile.title) && (
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end h-28 sm:h-32 bg-gradient-to-t from-[#030620]/80 via-[#030620]/35 to-transparent px-5 sm:px-7 pb-4 sm:pb-6 pt-10 text-left text-white">
-              {tile.tag && (
-                <p class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/75">
-                  {tile.tag}
-                </p>
-              )}
-              {tile.title && (
-                <p class="mt-1 font-sans text-lg sm:text-2xl font-medium tracking-tight">
-                  {tile.title}
-                </p>
-              )}
-            </div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-4 bg-gradient-to-t from-[#030620]/90 via-[#030620]/55 to-transparent px-5 sm:px-7 pb-4 sm:pb-6 pt-16 text-left text-white">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">
+                    {tile.tag && <span>{tile.tag}</span>}
+                    {tile.scope && (
+                      <>
+                        <span class="opacity-40">/</span>
+                        <span class="text-white/90">{tile.scope}</span>
+                      </>
+                    )}
+                  </div>
+                  {tile.title && (
+                    <h3 class="mt-1 text-base sm:text-xl font-semibold tracking-tight leading-snug text-white">
+                      {tile.title}
+                    </h3>
+                  )}
+                  {tile.metric && (
+                    <p class="mt-1 text-xs sm:text-sm text-white/75 truncate">
+                      {tile.metric}
+                    </p>
+                  )}
+                </div>
+                {tile.cta && (
+                  <span class="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white transition-colors group-hover:bg-white group-hover:text-[#030620]">
+                    {tile.cta}
+                  </span>
+                )}
+              </div>
           )}
         </a>
       ))}
