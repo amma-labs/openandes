@@ -73,7 +73,7 @@ miradas.sort((a: any, b: any) => {
 });
 
 // Excepción: Nairobi (George Arwa) ocupa el hero principal (mainPost)
-const tsmcHeroPost = miradas.find((m: any) => m.slug === 'capital-humano-nairobi-parte-1') || null;
+const tsmcHeroPost = miradas.find((m: any) => m.slug === 'capital-humano-nairobi-parte-2') || miradas.find((m: any) => m.slug === 'capital-humano-nairobi-parte-1') || null;
 const mainPost = tsmcHeroPost || visiblePosts[0] || null;
 
 // Destacado en sección Comentarios (excluyendo el hero si ya está en mainPost)
@@ -88,7 +88,7 @@ const getReportSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
 
 
 // Siguientes 4 para el array briefs (excluyendo el destacado)
-const briefs = miradas.filter((m: any) => m.slug !== 'capital-humano-nairobi-parte-1').slice(0, 4);
+const briefs = miradas.filter((m: any) => m.slug !== 'capital-humano-nairobi-parte-2' && m.slug !== 'capital-humano-nairobi-parte-1').slice(0, 4);
 
 const metadata = {
   title: dict.meta.siteTitle,
@@ -156,6 +156,11 @@ const featuredTeam = targetNames
           <a href={mainPost?.url || '#'} class="group block overflow-hidden rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 lg:max-w-[700px] lg:mx-auto">
             {mainPost?.frontmatter?.video ? (
               <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
                 src={mainPost.frontmatter.video}
                 poster={mainPost.frontmatter?.poster || mainPost.frontmatter?.image || "/images/tsmc-poster.webp"}
                 autoplay
