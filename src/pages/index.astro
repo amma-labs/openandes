@@ -153,30 +153,85 @@ const featuredTeam = targetNames
             )}
           </div>
 
-          <a href={mainPost?.url || '#'} class="group block overflow-hidden rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 lg:max-w-[700px] lg:mx-auto">
-            {mainPost?.frontmatter?.video ? (
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                src={mainPost.frontmatter.video}
-                poster={mainPost.frontmatter?.poster || mainPost.frontmatter?.image || "/images/tsmc-poster.webp"}
-                autoplay
-                loop
-                muted
-                playsinline
-                class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            ) : (
-              <img
-                src={mainPost?.frontmatter?.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'}
-                alt={mainPost?.frontmatter?.title || t.mainAnalysisAlt}
-                class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
-              />
+          <div class="relative group overflow-hidden rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 lg:max-w-[700px] lg:mx-auto">
+            <a href={mainPost?.url || '#'} class="block">
+              {mainPost?.frontmatter?.video ? (
+                <video
+                  id="hero-cover-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  src={mainPost.frontmatter.video}
+                  poster={mainPost.frontmatter?.poster || mainPost.frontmatter?.image || "/images/tsmc-poster.webp"}
+                  class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              ) : (
+                <img
+                  src={mainPost?.frontmatter?.image || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'}
+                  alt={mainPost?.frontmatter?.title || t.mainAnalysisAlt}
+                  class="w-full h-[360px] sm:h-[400px] lg:h-auto lg:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              )}
+            </a>
+            {mainPost?.frontmatter?.video && (
+              <button
+                type="button"
+                id="hero-video-toggle"
+                aria-label="Pausar video de portada"
+                aria-pressed="false"
+                class="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-sm bg-[#1d1d1f]/90 text-[#f5f5f7] backdrop-blur-xs transition hover:bg-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-white/70 cursor-pointer"
+              >
+                <svg id="icon-pause" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+                <svg id="icon-play" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l10-6.5-10-6.5z" />
+                </svg>
+              </button>
             )}
-          </a>
+          </div>
+          <script is:inline>
+            (() => {
+              const btn = document.getElementById('hero-video-toggle');
+              const vid = document.getElementById('hero-cover-video');
+              const pauseIcon = document.getElementById('icon-pause');
+              const playIcon = document.getElementById('icon-play');
+              if (!btn || !vid) return;
+
+              const syncState = () => {
+                const paused = vid.paused;
+                btn.setAttribute('aria-pressed', String(paused));
+                btn.setAttribute('aria-label', paused ? 'Reproducir video de portada' : 'Pausar video de portada');
+                pauseIcon?.classList.toggle('hidden', paused);
+                playIcon?.classList.toggle('hidden', !paused);
+              };
+
+              btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (vid.paused) {
+                  vid.dataset.userPaused = '0';
+                  vid.play().catch(() => {});
+                } else {
+                  vid.dataset.userPaused = '1';
+                  vid.pause();
+                }
+                syncState();
+              });
+
+              vid.addEventListener('play', () => {
+                if (vid.dataset.userPaused === '1') {
+                  vid.pause();
+                }
+                syncState();
+              });
+              vid.addEventListener('pause', syncState);
+              syncState();
+            })();
+          </script>
 
           <a href={mainPost?.url || '#'} class="hover:underline">
             <h1 class="text-3xl sm:text-4xl font-fraunces font-normal tracking-tight text-neutral-950 dark:text-white leading-tight">
