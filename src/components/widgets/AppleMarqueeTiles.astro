@@ -95,11 +95,6 @@ const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "b
               </p>
             </div>
           )}
-          {(tile.title || tile.alt) && (
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2.5 text-left bg-gradient-to-t from-[#030620]/90 via-[#030620]/50 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-              <p class="text-xl sm:text-2xl lg:text-3xl font-medium truncate">{tile.title ?? tile.alt}</p>
-            </div>
-          )}
         </div>
       ))}
     </div>
