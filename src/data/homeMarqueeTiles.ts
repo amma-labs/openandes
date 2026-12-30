@@ -23,72 +23,72 @@ export const getHeroTiles = (_lang = "es"): MarqueeTile[] => [
 const STRIP_I18N: Record<string, Record<"es" | "en" | "zh", { title: string; scope: string }>> = {
   "valle-la-carbonera-24669322472_924863d6bf_k.webp": {
     "es": {
-      "title": "Valle La Carbonera, Ecuador",
-      "scope": "Eje andino y ecosistemas"
+      "title": "La Carbonera",
+      "scope": "Eje andino"
     },
     "en": {
-      "title": "La Carbonera Valley, Ecuador",
-      "scope": "Andean & ecosystems axis"
+      "title": "La Carbonera",
+      "scope": "Andean axis"
     },
     "zh": {
-      "title": "厄瓜多尔拉卡尔博内拉谷",
-      "scope": "安第斯与生态轴"
+      "title": "拉卡尔博内拉谷",
+      "scope": "安第斯轴"
     }
   },
   "torre-carso-303-cdmx-alejandro-barba-dcecvVBsqTE-unsplash.webp": {
     "es": {
-      "title": "Torre Carso 303, Ciudad de México",
-      "scope": "Capital y arquitectura corporativa"
+      "title": "Torre Carso 303",
+      "scope": "Capital"
     },
     "en": {
-      "title": "Carso 303 Tower, Mexico City",
-      "scope": "Capital & corporate architecture"
+      "title": "Carso 303 Tower",
+      "scope": "Capital"
     },
     "zh": {
-      "title": "墨西哥城卡尔索303大厦",
-      "scope": "首都与商务建筑"
+      "title": "卡尔索303大厦",
+      "scope": "资本"
     }
   },
   "ecuador-middle-of-the-world-monument.webp": {
     "es": {
-      "title": "Monumento Mitad del Mundo, Ecuador",
-      "scope": "Geografía y proyección andina"
+      "title": "Mitad del Mundo",
+      "scope": "Geografía"
     },
     "en": {
-      "title": "Middle of the World Monument, Ecuador",
-      "scope": "Geography & Andean projection"
+      "title": "Middle of the World",
+      "scope": "Geography"
     },
     "zh": {
-      "title": "厄瓜多尔赤道纪念碑",
-      "scope": "地理与安第斯投射"
+      "title": "赤道纪念碑",
+      "scope": "地理"
     }
   },
   "santiago-chile-caio-silva-5W8fDb8f89s-unsplash.webp": {
     "es": {
-      "title": "Santiago de Chile",
-      "scope": "Cono Sur y gobernanza"
+      "title": "Santiago",
+      "scope": "Cono Sur"
     },
     "en": {
-      "title": "Santiago, Chile",
-      "scope": "Southern Cone & governance"
+      "title": "Santiago",
+      "scope": "Southern Cone"
     },
     "zh": {
-      "title": "智利圣地亚哥",
-      "scope": "南锥体与治理"
+      "title": "圣地亚哥",
+      "scope": "南锥体"
     }
   },
   "kukulcan-e-mens-hpC8h942zhk-unsplash.webp": {
     "es": {
-      "title": "Pirámide de Kukulkán, Yucatán",
-      "scope": "Mesoamérica y memoria estatal"
+      "title": "Kukulkán, Yucatán",
+      "scope": "Mesoamérica"
     },
     "en": {
-      "title": "Temple of Kukulcán, Yucatán",
-      "scope": "Mesoamerica & state memory"
+      "title": "Kukulcán, Yucatán",
+      "scope": "Mesoamerica"
     },
     "zh": {
-      "title": "尤卡坦库库尔坎金字塔",
-      "scope": "中美洲与历史记忆"
+      "title": "库库尔坎金字塔",
+      "scope": "中美洲"
     }
   },
   "quetzal_bird_zdenek-machacek-yeqt115Xkeg-unsplash.webp": {
@@ -107,156 +107,170 @@ const STRIP_I18N: Record<string, Record<"es" | "en" | "zh", { title: string; sco
   },
   "torre-latinoamerica-cdmx.webp": {
     "es": {
-      "title": "Torre Latinoamericana, Ciudad de México",
-      "scope": "Infraestructura urbana histórica"
+      "title": "Torre Latinoamericana",
+      "scope": "Infraestructura"
     },
     "en": {
-      "title": "Torre Latinoamericana, Mexico City",
-      "scope": "Historic urban infrastructure"
+      "title": "Latinoamericana Tower",
+      "scope": "Infrastructure"
     },
     "zh": {
-      "title": "墨西哥城拉丁美洲塔",
-      "scope": "历史城市基础设施"
+      "title": "拉丁美洲塔",
+      "scope": "基础设施"
     }
   },
   "garza-pacific-ocean.webp": {
     "es": {
-      "title": "Pacífico centroamericano",
-      "scope": "Rutas marítimas del Pacífico"
+      "title": "Pacífico",
+      "scope": "Rutas marítimas"
     },
     "en": {
-      "title": "Central American Pacific",
-      "scope": "Pacific maritime corridors"
+      "title": "Pacific",
+      "scope": "Maritime routes"
     },
     "zh": {
-      "title": "中美洲太平洋沿岸",
-      "scope": "太平洋航运走廊"
+      "title": "太平洋",
+      "scope": "航运走廊"
     }
   },
   "mexican-food-caballero-TH6YmxEsv24-unsplash.webp": {
     "es": {
-      "title": "Gastronomía de México",
-      "scope": "Cadenas agroalimentarias y cultura"
+      "title": "Cocina de México",
+      "scope": "Agroindustria"
     },
     "en": {
-      "title": "Mexican Gastronomy",
-      "scope": "Agri-food chains & culture"
+      "title": "Mexican Cuisine",
+      "scope": "Agri-food"
     },
     "zh": {
       "title": "墨西哥美食",
-      "scope": "农业供应链与文化"
+      "scope": "农业供应链"
     }
   },
   "dama-de-la-noche-jose-ignacio-gonzalez-pansiera-y8ii1w5DfC4-unsplash.webp": {
     "es": {
-      "title": "Dama de la noche, Uruguay",
-      "scope": "Plata y transición ecológica"
+      "title": "Dama de la noche",
+      "scope": "Transición verde"
     },
     "en": {
-      "title": "Night-Blooming Jasmine, Uruguay",
-      "scope": "Río de la Plata & ecology"
+      "title": "Night Jasmine",
+      "scope": "Green transition"
     },
     "zh": {
       "title": "乌拉圭夜来香",
-      "scope": "拉普拉塔与生态转型"
+      "scope": "生态转型"
     }
   },
   "sao-paulokaue-martins-bergamasco-Ztor7WQEnZI-unsplash.webp": {
     "es": {
-      "title": "São Paulo, Brasil",
-      "scope": "Mercados y escala financiera"
+      "title": "São Paulo",
+      "scope": "Mercados"
     },
     "en": {
-      "title": "São Paulo, Brazil",
-      "scope": "Markets & financial scale"
+      "title": "São Paulo",
+      "scope": "Markets"
     },
     "zh": {
-      "title": "巴西圣保罗",
-      "scope": "市场与金融体量"
+      "title": "圣保罗",
+      "scope": "金融市场"
     }
   },
   "floralis-generica-buenos-aires.webp": {
     "es": {
-      "title": "Floralis Genérica, Buenos Aires",
-      "scope": "Diseño cívico del Cono Sur"
+      "title": "Floralis Genérica",
+      "scope": "Diseño cívico"
     },
     "en": {
-      "title": "Floralis Genérica, Buenos Aires",
-      "scope": "Southern Cone civic design"
+      "title": "Floralis Genérica",
+      "scope": "Civic design"
     },
     "zh": {
-      "title": "布宜诺斯艾利斯金属花雕塑",
-      "scope": "南锥体公共设计"
+      "title": "金属花雕塑",
+      "scope": "公共设计"
     }
   },
   "iguazu-falls-nadine-marfurt-6l2S5R4TUnc-unsplash.webp": {
     "es": {
-      "title": "Cataratas del Iguazú",
-      "scope": "Cuencas transfronterizas y energía"
+      "title": "Iguazú",
+      "scope": "Energía hídrica"
     },
     "en": {
-      "title": "Iguazú Falls",
-      "scope": "Transboundary basins & energy"
+      "title": "Iguazú",
+      "scope": "Hydro energy"
     },
     "zh": {
       "title": "伊瓜苏瀑布",
-      "scope": "跨境流域与能源"
+      "scope": "流域能源"
     }
   },
   "bellas-artes-cdmxsamuel-reyes-cBUNvxfMShI-unsplash.webp": {
     "es": {
-      "title": "Palacio de Bellas Artes, Ciudad de México",
-      "scope": "Diplomacia cultural y Estado"
+      "title": "Bellas Artes",
+      "scope": "Diplomacia"
     },
     "en": {
-      "title": "Palacio de Bellas Artes, Mexico City",
-      "scope": "Cultural diplomacy & statecraft"
+      "title": "Bellas Artes",
+      "scope": "Diplomacy"
     },
     "zh": {
-      "title": "墨西哥城艺术宫",
-      "scope": "文化外交与国家叙事"
+      "title": "艺术宫",
+      "scope": "文化外交"
     }
   },
   "iguana-galapagos.webp": {
     "es": {
-      "title": "Iguana de las Galápagos, Ecuador",
-      "scope": "Soberanía insular y ciencia"
+      "title": "Galápagos",
+      "scope": "Ciencia insular"
     },
     "en": {
-      "title": "Galápagos Iguana, Ecuador",
-      "scope": "Insular sovereignty & science"
+      "title": "Galápagos",
+      "scope": "Insular science"
     },
     "zh": {
-      "title": "厄瓜多尔加拉帕戈斯鬣蜥",
-      "scope": "海岛主权与科学"
+      "title": "加拉帕戈斯",
+      "scope": "海岛科学"
     }
   },
   "United-Nations-Business-Center-sao-paulo.webp": {
     "es": {
-      "title": "Corredor corporativo, São Paulo",
-      "scope": "Capital institucional en Brasil"
+      "title": "Polo corporativo",
+      "scope": "Capital Brasil"
     },
     "en": {
-      "title": "Corporate Corridor, São Paulo",
-      "scope": "Institutional capital in Brazil"
+      "title": "Corporate Hub",
+      "scope": "Brazil capital"
     },
     "zh": {
-      "title": "圣保罗商务走廊",
-      "scope": "巴西机构资本"
+      "title": "商务走廊",
+      "scope": "机构资本"
     }
   },
   "mocorroy-venezuela.webp": {
     "es": {
-      "title": "Mocorroy, Venezuela",
-      "scope": "Caribe y escenarios energéticos"
+      "title": "Mocorroy",
+      "scope": "Escenarios energía"
     },
     "en": {
-      "title": "Mocorroy, Venezuela",
-      "scope": "Caribbean & energy scenarios"
+      "title": "Mocorroy",
+      "scope": "Energy scenarios"
     },
     "zh": {
-      "title": "委内瑞拉莫科罗伊",
-      "scope": "加勒比与能源情景"
+      "title": "莫科罗伊",
+      "scope": "能源情景"
+    }
+  },
+  "quetzal_bird_zdenek-machacek-yeqt115Xkeg-unsplash.jpg": {
+    "es": {
+      "title": "Quetzal, Guatemala",
+      "scope": "Biodiversidad"
+    },
+    "en": {
+      "title": "Quetzal, Guatemala",
+      "scope": "Biodiversity"
+    },
+    "zh": {
+      "title": "危地马拉绿咬鹃",
+      "scope": "生物多样性"
     }
   }
 };
