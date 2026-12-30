@@ -25,8 +25,7 @@ interface Props {
 const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "both"} = Astro.props;
 ---
 
-<section
-  class="w-full overflow-hidden bg-white dark:bg-[#030620] py-10 sm:py-14 space-y-4 select-none"
+<div class={mode === "both" ? "w-full overflow-hidden bg-white dark:bg-[#030620] py-10 sm:py-14 space-y-4 select-none" : "w-full overflow-hidden select-none"}
   aria-label="Corredores y piezas en movimiento"
   data-oa-step-marquee
   data-hold-ms={holdMs}
@@ -90,8 +89,7 @@ const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "b
 <div class="relative w-full overflow-hidden" data-oa-track-viewport="strip">
     <div class="oa-step-track flex w-max gap-3.5 px-4" data-oa-track="strip">
       {[...stripTiles, ...stripTiles, ...stripTiles].map((tile, idx) => (
-        <a
-          href={tile.href ?? '#'}
+        <div
           data-oa-tile
           style={tile.bg ? { backgroundColor: tile.bg } : undefined} class="group relative shrink-0 w-[56vw] sm:w-[34vw] lg:w-[25vw] max-w-[360px] aspect-[16/10] overflow-hidden rounded-xl border border-black/10 dark:border-white/12 bg-[#0b1026]"
         >
@@ -107,7 +105,7 @@ const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "b
               <p class="text-xs sm:text-sm font-medium truncate">{tile.title}</p>
             </div>
           )}
-        </a>
+        </div>
       ))}
     </div>
   </div>
@@ -134,7 +132,7 @@ const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "b
   }
 </style>
 
-</section>
+</div>
 <style>
   .oa-tile-grad--1 {
     background-color: #2563eb;
