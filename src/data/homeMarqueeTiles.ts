@@ -13,11 +13,11 @@ export interface MarqueeTile {
 }
 
 export const getHeroTiles = (_lang = "es"): MarqueeTile[] => [
-  {"src":"/images/home/6.webp","alt":"Minerales y corredores andinos","tag":"Corredores","title":"Minerales y corredores andinos","scope":"Pacífico Sur","cta":"Ver análisis"},
-  {"src":"/images/home/1.webp","alt":"Capital soberano y entrada","tag":"Geopolítica","title":"Capital soberano y entrada","scope":"América","cta":"Consultar"},
-  {"src":"/images/home/2.webp","alt":"Riesgo en arbitrajes y activos","tag":"Riesgo","title":"Riesgo en arbitrajes y activos","scope":"Regional","cta":"Explorar"},
-  {"src":"/images/home/3.webp","alt":"Escenarios para directorios","tag":"Prospectiva","title":"Escenarios para directorios","scope":"2035+","cta":"Briefing"},
-  {"src":"/images/home/4.webp","alt":"Coordinación regional","tag":"Operaciones","title":"Coordinación regional","scope":"Andes","cta":"Briefing"},
+  {"src":"/images/index/6.webp","alt":"Minerales y corredores andinos","tag":"Corredores","title":"Minerales y corredores andinos","scope":"Pacífico Sur","cta":"Ver análisis"},
+  {"src":"/images/index/1.webp","alt":"Capital soberano y entrada","tag":"Geopolítica","title":"Capital soberano y entrada","scope":"América","cta":"Consultar"},
+  {"src":"/images/index/2.webp","alt":"Riesgo en arbitrajes y activos","tag":"Riesgo","title":"Riesgo en arbitrajes y activos","scope":"Regional","cta":"Explorar"},
+  {"src":"/images/index/3.webp","alt":"Escenarios para directorios","tag":"Prospectiva","title":"Escenarios para directorios","scope":"2035+","cta":"Briefing"},
+  {"src":"/images/index/4.webp","alt":"Coordinación regional","tag":"Operaciones","title":"Coordinación regional","scope":"Andes","cta":"Briefing"},
 ];
 
 const STRIP_I18N: Record<string, Record<"es" | "en" | "zh", { title: string; scope: string }>> = {
@@ -262,27 +262,27 @@ const STRIP_I18N: Record<string, Record<"es" | "en" | "zh", { title: string; sco
 };
 
 const STRIP_BASE_TILES: MarqueeTile[] = [
-  { src: "/images/home/6.webp", alt: "6.webp" },
-  { src: "/images/home/1.webp", alt: "1.webp" },
-  { src: "/images/home/2.webp", alt: "2.webp" },
-  { src: "/images/home/3.webp", alt: "3.webp" },
-  { src: "/images/home/4.webp", alt: "4.webp" },
-  { src: "/images/home/bellas-artes-cdmxsamuel-reyes-cBUNvxfMShI-unsplash.webp", alt: "Palacio de Bellas Artes, Ciudad de México" },
-  { src: "/images/home/dama-de-la-noche-jose-ignacio-gonzalez-pansiera-y8ii1w5DfC4-unsplash.webp", alt: "Dama de la noche, Uruguay" },
-  { src: "/images/home/ecuador-middle-of-the-world-monument.webp", alt: "Monumento Mitad del Mundo, Ecuador" },
-  { src: "/images/home/floralis-generica-buenos-aires.webp", alt: "Floralis Genérica, Buenos Aires" },
-  { src: "/images/home/garza-pacific-ocean.webp", alt: "Pacífico centroamericano" },
-  { src: "/images/home/iguana-galapagos.webp", alt: "Iguana de las Galápagos, Ecuador" },
-  { src: "/images/home/iguazu-falls-nadine-marfurt-6l2S5R4TUnc-unsplash.webp", alt: "Cataratas del Iguazú" },
-  { src: "/images/home/kukulcan-e-mens-hpC8h942zhk-unsplash.webp", alt: "Pirámide de Kukulkán, Yucatán" },
-  { src: "/images/home/mexican-food-caballero-TH6YmxEsv24-unsplash.webp", alt: "Gastronomía de México" },
-  { src: "/images/home/mocorroy-venezuela.webp", alt: "Mocorroy, Venezuela" },
-  { src: "/images/home/santiago-chile-caio-silva-5W8fDb8f89s-unsplash.webp", alt: "Santiago de Chile" },
-  { src: "/images/home/sao-paulokaue-martins-bergamasco-Ztor7WQEnZI-unsplash.webp", alt: "São Paulo, Brasil" },
-  { src: "/images/home/torre-carso-303-cdmx-alejandro-barba-dcecvVBsqTE-unsplash.webp", alt: "Torre Carso 303, Ciudad de México" },
-  { src: "/images/home/torre-latinoamerica-cdmx.webp", alt: "Torre Latinoamericana, Ciudad de México" },
-  { src: "/images/home/United-Nations-Business-Center-sao-paulo.webp", alt: "Corredor corporativo, São Paulo" },
-  { src: "/images/home/valle-la-carbonera-24669322472_924863d6bf_k.webp", alt: "Valle La Carbonera, Ecuador" },
+  { src: "/images/index/6.webp", alt: "6.webp" },
+  { src: "/images/index/1.webp", alt: "1.webp" },
+  { src: "/images/index/2.webp", alt: "2.webp" },
+  { src: "/images/index/3.webp", alt: "3.webp" },
+  { src: "/images/index/4.webp", alt: "4.webp" },
+  { src: "/images/homeMarqueeTiles/bellas-artes-cdmxsamuel-reyes-cBUNvxfMShI-unsplash.webp", alt: "Palacio de Bellas Artes, Ciudad de México" },
+  { src: "/images/homeMarqueeTiles/dama-de-la-noche-jose-ignacio-gonzalez-pansiera-y8ii1w5DfC4-unsplash.webp", alt: "Dama de la noche, Uruguay" },
+  { src: "/images/homeMarqueeTiles/ecuador-middle-of-the-world-monument.webp", alt: "Monumento Mitad del Mundo, Ecuador" },
+  { src: "/images/homeMarqueeTiles/floralis-generica-buenos-aires.webp", alt: "Floralis Genérica, Buenos Aires" },
+  { src: "/images/homeMarqueeTiles/garza-pacific-ocean.webp", alt: "Pacífico centroamericano" },
+  { src: "/images/homeMarqueeTiles/iguana-galapagos.webp", alt: "Iguana de las Galápagos, Ecuador" },
+  { src: "/images/homeMarqueeTiles/iguazu-falls-nadine-marfurt-6l2S5R4TUnc-unsplash.webp", alt: "Cataratas del Iguazú" },
+  { src: "/images/homeMarqueeTiles/kukulcan-e-mens-hpC8h942zhk-unsplash.webp", alt: "Pirámide de Kukulkán, Yucatán" },
+  { src: "/images/homeMarqueeTiles/mexican-food-caballero-TH6YmxEsv24-unsplash.webp", alt: "Gastronomía de México" },
+  { src: "/images/homeMarqueeTiles/mocorroy-venezuela.webp", alt: "Mocorroy, Venezuela" },
+  { src: "/images/homeMarqueeTiles/santiago-chile-caio-silva-5W8fDb8f89s-unsplash.webp", alt: "Santiago de Chile" },
+  { src: "/images/homeMarqueeTiles/sao-paulokaue-martins-bergamasco-Ztor7WQEnZI-unsplash.webp", alt: "São Paulo, Brasil" },
+  { src: "/images/homeMarqueeTiles/torre-carso-303-cdmx-alejandro-barba-dcecvVBsqTE-unsplash.webp", alt: "Torre Carso 303, Ciudad de México" },
+  { src: "/images/homeMarqueeTiles/torre-latinoamerica-cdmx.webp", alt: "Torre Latinoamericana, Ciudad de México" },
+  { src: "/images/homeMarqueeTiles/United-Nations-Business-Center-sao-paulo.webp", alt: "Corredor corporativo, São Paulo" },
+  { src: "/images/homeMarqueeTiles/valle-la-carbonera-24669322472_924863d6bf_k.webp", alt: "Valle La Carbonera, Ecuador" },
 ];
 
 export const getStripTiles = (lang: "es" | "en" | "zh" = "es"): MarqueeTile[] =>
