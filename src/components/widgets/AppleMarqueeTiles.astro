@@ -45,7 +45,7 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
             alt={tile.alt}
             loading="lazy"
             decoding="async"
-            class="h-full w-auto max-w-none object-none relative z-[1]" 
+            class="h-full w-auto max-w-none object-contain relative z-[1]" 
           />
           {(tile.tag || tile.title) && (
             <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-4 bg-gradient-to-t from-[#030620]/90 via-[#030620]/55 to-transparent px-5 sm:px-7 pb-4 sm:pb-6 pt-16 text-left text-white">
