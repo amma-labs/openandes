@@ -100,9 +100,9 @@ const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "b
             decoding="async"
             class="block h-full w-auto max-w-none"
           />
-          {tile.title && (
-            <div class={`pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2.5 text-left ${tile.tone === "light" ? "bg-gradient-to-t from-[#f5f5f7]/90 to-transparent text-[#0b1026]" : "bg-gradient-to-t from-[#030620]/80 to-transparent text-white"}`}>
-              <p class="text-xs sm:text-sm font-medium truncate">{tile.title}</p>
+          {(tile.title || tile.alt) && (
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2.5 text-left bg-gradient-to-t from-[#030620]/90 via-[#030620]/50 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <p class="text-xs sm:text-sm font-medium truncate">{tile.title ?? tile.alt}</p>
             </div>
           )}
         </div>
