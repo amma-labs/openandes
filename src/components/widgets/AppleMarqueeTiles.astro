@@ -33,7 +33,7 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
 >
   <!-- Fila superior panorámica: avanza, centra y pausa 5s -->
   <div class="relative w-full overflow-hidden" data-oa-track-viewport="hero">
-    <div class="oa-step-track flex w-max gap-4 px-4" data-oa-track>
+    <div class="oa-step-track flex w-max gap-4 px-4" data-oa-track="hero">
       {[...heroTiles, ...heroTiles, ...heroTiles].map((tile, idx) => (
         <a
           href={tile.href ?? '#'}
@@ -84,7 +84,7 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
 
   <!-- Fila inferior de tiles: ritmo escalonado un poco desfasado -->
   <div class="relative w-full overflow-hidden" data-oa-track-viewport="strip">
-    <div class="oa-step-track flex w-max gap-3.5 px-4" data-oa-track>
+    <div class="oa-step-track flex w-max gap-3.5 px-4" data-oa-track="strip">
       {[...stripTiles, ...stripTiles, ...stripTiles].map((tile, idx) => (
         <a
           href={tile.href ?? '#'}
@@ -107,6 +107,28 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
       ))}
     </div>
   </div>
+
+<style is:global>
+  @keyframes oa-strip-scroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  [data-oa-track="strip"].oa-strip-loop {
+    display: flex;
+    width: max-content;
+    animation: oa-strip-scroll 48s linear infinite;
+    will-change: transform;
+  }
+  [data-oa-track="strip"].oa-strip-loop:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-oa-track="strip"].oa-strip-loop {
+      animation: none;
+    }
+  }
+</style>
+
 </section>
 <style>
   .oa-tile-grad--1 {
@@ -225,3 +247,20 @@ const { heroTiles, stripTiles, holdMs = 5000, stepMs = 900 } = Astro.props;
     }
   }
 </style>
+
+
+<script is:inline>
+  (() => {
+    const strip = document.querySelector('[data-oa-track="strip"]');
+    if (!strip || strip.dataset.oaLoopReady === "1") return;
+    const orig = Array.from(strip.children);
+    if (!orig.length) return;
+    orig.forEach((el) => {
+      const clone = el.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      strip.appendChild(clone);
+    });
+    strip.dataset.oaLoopReady = "1";
+    strip.classList.add("oa-strip-loop");
+  })();
+</script>
