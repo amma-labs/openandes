@@ -91,14 +91,14 @@ const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "b
       {[...stripTiles, ...stripTiles, ...stripTiles].map((tile, idx) => (
         <div
           data-oa-tile
-          style={tile.bg ? { backgroundColor: tile.bg } : undefined} class="group relative shrink-0 w-[56vw] sm:w-[34vw] lg:w-[25vw] max-w-[360px] aspect-[16/10] overflow-hidden rounded-xl border border-black/10 dark:border-white/12 bg-[#0b1026]"
+          style={tile.bg ? { backgroundColor: tile.bg } : undefined} class="group relative shrink-0 w-auto h-[180px] sm:h-[210px] lg:h-[230px] overflow-hidden rounded-xl border border-black/10 dark:border-white/12 bg-[#0b1026]"
         >
           <img
             src={tile.src}
             alt={tile.alt}
             loading="lazy"
             decoding="async"
-            class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            class="block h-full w-auto max-w-none"
           />
           {tile.title && (
             <div class={`pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2.5 text-left ${tile.tone === "light" ? "bg-gradient-to-t from-[#f5f5f7]/90 to-transparent text-[#0b1026]" : "bg-gradient-to-t from-[#030620]/80 to-transparent text-white"}`}>
