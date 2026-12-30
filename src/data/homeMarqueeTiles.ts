@@ -65,15 +65,15 @@ const STRIP_I18N: Record<string, Record<"es" | "en" | "zh", { title: string; sco
   },
   "santiago-chile-caio-silva-5W8fDb8f89s-unsplash.webp": {
     "es": {
-      "title": "Santiago",
+      "title": "Santiago de Chile",
       "scope": "Cono Sur"
     },
     "en": {
-      "title": "Santiago",
+      "title": "Santiago, Chile",
       "scope": "Southern Cone"
     },
     "zh": {
-      "title": "圣地亚哥",
+      "title": "智利圣地亚哥",
       "scope": "南锥体"
     }
   },
@@ -205,15 +205,15 @@ const STRIP_I18N: Record<string, Record<"es" | "en" | "zh", { title: string; sco
   },
   "bellas-artes-cdmxsamuel-reyes-cBUNvxfMShI-unsplash.webp": {
     "es": {
-      "title": "Bellas Artes",
+      "title": "Bellas Artes, CDMX",
       "scope": "Diplomacia"
     },
     "en": {
-      "title": "Bellas Artes",
+      "title": "Bellas Artes, CDMX",
       "scope": "Diplomacy"
     },
     "zh": {
-      "title": "艺术宫",
+      "title": "墨西哥城艺术宫",
       "scope": "文化外交"
     }
   },
@@ -247,15 +247,15 @@ const STRIP_I18N: Record<string, Record<"es" | "en" | "zh", { title: string; sco
   },
   "mocorroy-venezuela.webp": {
     "es": {
-      "title": "Mocorroy",
+      "title": "Mocorroy, Venezuela",
       "scope": "Escenarios energía"
     },
     "en": {
-      "title": "Mocorroy",
+      "title": "Mocorroy, Venezuela",
       "scope": "Energy scenarios"
     },
     "zh": {
-      "title": "莫科罗伊",
+      "title": "委内瑞拉莫科罗伊",
       "scope": "能源情景"
     }
   },
