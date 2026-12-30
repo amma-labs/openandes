@@ -21,9 +21,6 @@ export const getHeroTiles = (_lang = "es"): MarqueeTile[] => [
 ];
 
 export const getStripTiles = (_lang = "es"): MarqueeTile[] => [
-  {"src":"/images/home/11.webp","alt":"Open Andes galería 1"},
-  {"src":"/images/home/12.webp","alt":"Open Andes galería 2"},
-  {"src":"/images/home/13.webp","alt":"Open Andes galería 3"},
   {"src":"/images/home/24669322472_924863d6bf_k.webp","alt":"Open Andes galería 4"},
   {"src":"/images/home/alejandro-barba-dcecvVBsqTE-unsplash.webp","alt":"Open Andes galería 5"},
   {"src":"/images/home/andres-medina-WhB714oKZ7I-unsplash.webp","alt":"Open Andes galería 6"},
