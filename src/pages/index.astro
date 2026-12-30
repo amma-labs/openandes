@@ -1,6 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import RadarWidget from '~/components/widgets/RadarWidget.astro';
+import AppleMarqueeTiles from '~/components/widgets/AppleMarqueeTiles.astro';
+import { getHeroTiles, getStripTiles } from '~/data/homeMarqueeTiles';
 import { getCollection } from 'astro:content';
 import { getLangFromUrl, useTranslations } from '~/i18n/ui';
 
@@ -412,6 +414,9 @@ const featuredTeam = targetNames
     <!-- ============================================ -->
     <!-- RADAR WIDGET                                 -->
     <!-- ============================================ -->
+    <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-10">
+      <AppleMarqueeTiles mode="hero" heroTiles={getHeroTiles(locale)} />
+    </section>
     <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl font-sans">
       <RadarWidget title={t.radarTitle} />
     </section>
@@ -500,4 +505,11 @@ const featuredTeam = targetNames
 
 
   </div>
+    <section class="bg-[#f5f5f7] dark:bg-[#050a2e] border-b border-black/10 dark:border-white/10 py-14 sm:py-16">
+      <AppleMarqueeTiles mode="strip" stripTiles={getStripTiles(locale)} />
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-[#1d1d1f]/80 dark:text-white/80">
+        <p>De la línea ecuatorial al hielo austral: Quito, Buenos Aires y Monterrey no se leen con el mismo tablero.</p>
+        <a href="/contacto" class="inline-flex items-center justify-center rounded-full border border-current px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap">Solicitar sesión privada</a>
+      </div>
+    </section>
 </Layout>
