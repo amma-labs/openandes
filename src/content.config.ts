@@ -68,13 +68,22 @@ const reports = defineCollection({
   }),
 });
 
+const instagramLoader = process.env.INSTAGRAM_TOKEN
+  ? insMediasLoader({
+      fields: 'id,permalink,caption,media_url,media_type',
+      mediaTypes: ['IMAGE', 'CAROUSEL_ALBUM'],
+      limit: 6,
+      apiVersion: 'v25.0',
+    })
+  : {
+      name: 'ins-medias-noop',
+      load: async ({ store }: { store: { clear: () => void } }) => {
+        store.clear();
+      },
+    };
+
 const instagram = defineCollection({
-  loader: insMediasLoader({
-    fields: 'id,permalink,caption,media_url,media_type',
-    mediaTypes: ['IMAGE', 'CAROUSEL_ALBUM'],
-    limit: 6,
-    apiVersion: 'v25.0',
-  }),
+  loader: instagramLoader as ReturnType<typeof insMediasLoader>,
   schema: z.object({
     id: z.string(),
     permalink: z.string(),
