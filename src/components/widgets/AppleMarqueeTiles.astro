@@ -90,14 +90,14 @@ const { heroTiles = [], stripTiles = [], holdMs = 5000, stepMs = 900 , mode = "b
               <span class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-white/75 font-medium">
                 {tile.scope ?? tile.tag ?? "Cobertura regional"}
               </span>
-              <p class="text-lg sm:text-xl lg:text-2xl font-display font-semibold leading-tight tracking-tight line-clamp-3">
+              <p class="text-xl sm:text-2xl lg:text-3xl font-display font-semibold leading-tight tracking-tight line-clamp-3">
                 {tile.title ?? tile.alt}
               </p>
             </div>
           )}
           {(tile.title || tile.alt) && (
             <div class="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2.5 text-left bg-gradient-to-t from-[#030620]/90 via-[#030620]/50 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-              <p class="text-xs sm:text-sm font-medium truncate">{tile.title ?? tile.alt}</p>
+              <p class="text-xl sm:text-2xl lg:text-3xl font-medium truncate">{tile.title ?? tile.alt}</p>
             </div>
           )}
         </div>
