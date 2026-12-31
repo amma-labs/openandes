@@ -412,8 +412,43 @@ const featuredTeam = targetNames
     <!-- ============================================ -->
     <!-- RADAR WIDGET                                 -->
     <!-- ============================================ -->
-    <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-10">
-      <AppleMarqueeTiles mode="hero" heroTiles={getHeroTiles(locale)} />
+    <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-[210px] sm:auto-rows-[230px]">
+          {getHeroTiles(locale).slice(0, 5).map((tile: any, i: number) => {
+            const spanClass =
+              i === 0
+                ? "md:col-span-6 md:row-span-2"
+                : "md:col-span-3 md:row-span-1";
+            return (
+              <a
+                href={tile.href || "#"}
+                class={`group relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl ${spanClass}`}
+              >
+                <img
+                  src={tile.src}
+                  alt={tile.alt || tile.title || ""}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
+                <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white transition-transform duration-500 group-hover:translate-y-0">
+                  {tile.title && (
+                    <p class="font-display text-base sm:text-lg font-semibold leading-snug tracking-tight">
+                      {tile.title}
+                    </p>
+                  )}
+                  {tile.cta && (
+                    <span class="mt-1 inline-block font-mono-tech text-[11px] uppercase tracking-wider text-white/85 transition-transform duration-300 group-hover:translate-x-1">
+                      {tile.cta} →
+                    </span>
+                  )}
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
     </section>
     <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl font-sans">
       <RadarWidget title={t.radarTitle} />
