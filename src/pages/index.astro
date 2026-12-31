@@ -269,7 +269,7 @@ const featuredTeam = targetNames
               const frontmatter = post.frontmatter || {};
               const dateStr = frontmatter.pubDate ? new Date(frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', { day: "numeric", month: "short", year: "numeric" }) : "";
               return (
-                <article class={`grid grid-cols-12 gap-3 ${index < arr.length - 1 ? "pb-2 border-b border-neutral-200 dark:border-white/12" : ""} items-center`}>
+                <article class={`grid grid-cols-12 gap-1.5 ${index < arr.length - 1 ? "pb-1 border-b border-neutral-200 dark:border-white/12" : ""} items-center`}>
                   <div class="col-span-8 flex flex-col gap-1">
                     <span class="inline-block bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200 font-mono-tech font-bold text-[10px] uppercase px-2 py-0.5 rounded w-max">
                       {frontmatter.category || t.categoryFallback}
