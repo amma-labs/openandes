@@ -270,19 +270,19 @@ const featuredTeam = targetNames
               const dateStr = frontmatter.pubDate ? new Date(frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', { day: "numeric", month: "short", year: "numeric" }) : "";
               return (
                 <article class={`grid grid-cols-12 gap-5 items-center ${index < arr.length - 1 ? "pb-5 border-b border-neutral-200 dark:border-white/12" : ""}`}>
-                  <div class="col-span-7 min-w-0 pr-2 flex flex-col">
+                  <div class="col-span-7 min-w-0 pr-2 flex flex-col gap-1.5">
                     <span class="inline-block bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200 font-mono-tech font-bold text-[10px] uppercase px-2 rounded w-max">
                       {frontmatter.category || t.categoryFallback}
                     </span>
-                    <a href={post.url} class="hover:underline">
+                    <a href={post.url} class="hover:underline mt-0.5">
                       <h3 class="text-xl font-display font-medium text-neutral-950 dark:text-white leading-snug">
                         {frontmatter.title || t.noTitle}
                       </h3>
                     </a>
                     {frontmatter.author && (
-                      <p class="text-xs text-neutral-600 dark:text-neutral-400 font-medium uppercase tracking-wide">{frontmatter.author.toUpperCase()}</p>
+                      <p class="text-xs text-neutral-600 dark:text-neutral-400 font-medium uppercase tracking-wide mt-0.5">{frontmatter.author.toUpperCase()}</p>
                     )}
-                    <div class="text-[10px] font-mono-tech font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-tight mt-0.5">
+                    <div class="text-[10px] font-mono-tech font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-tight mt-1">
                       {dateStr}
                     </div>
                   </div>
