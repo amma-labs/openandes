@@ -121,6 +121,16 @@ const keywordsByName: Record<string, string[]> = {
 };
 
 type FeaturedMember = Record<string, any> & { name?: string; role?: string; image?: string; keywords: string[] };
+const indexExtraTiles = [
+  { src: "/images/index/5.webp", alt: "5.webp", title: "Corredores y logística", cta: "Ver análisis", href: locale === "es" ? "/analysis" : `/${locale}/analysis` },
+  { src: "/images/index/7.webp", alt: "7.webp", title: "Territorio y activos", cta: "Explorar", href: locale === "es" ? "/analysis" : `/${locale}/analysis` },
+  { src: "/images/index/8.webp", alt: "8.webp", title: "Gobernanza regional", cta: "Briefing", href: locale === "es" ? "/research" : `/${locale}/research` },
+  { src: "/images/index/9.webp", alt: "9.webp", title: "Cadenas críticas", cta: "Ver reporte", href: locale === "es" ? "/research" : `/${locale}/research` },
+  { src: "/images/index/11.webp", alt: "11.webp", title: "Estrategia B2B", cta: "Consultar", href: locale === "es" ? "/what-we-do" : `/${locale}/what-we-do` },
+  { src: "/images/index/12.webp", alt: "12.webp", title: "Escenarios 2035+", cta: "Explorar", href: locale === "es" ? "/analysis" : `/${locale}/analysis` },
+  { src: "/images/index/13.webp", alt: "13.webp", title: "Señales andinas", cta: "Briefing", href: locale === "es" ? "/research" : `/${locale}/research` },
+];
+
 const featuredTeam = targetNames
   .map((targetName) => allExperts.find((m) => m.name === targetName))
   .filter((m): m is Record<string, any> => Boolean(m))
@@ -414,12 +424,12 @@ const featuredTeam = targetNames
     <!-- ============================================ -->
     <section class="bg-[#ffffff] dark:bg-[#030620] border-b border-black/10 dark:border-white/10 py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-[210px] sm:auto-rows-[230px]">
-          {getHeroTiles(locale).slice(0, 5).map((tile: any, i: number) => {
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 auto-rows-[190px] sm:auto-rows-[210px]">
+          {[...getHeroTiles(locale).slice(0, 5), ...indexExtraTiles].map((tile: any, i: number) => {
             const spanClass =
               i === 0
-                ? "md:col-span-6 md:row-span-2"
-                : "md:col-span-3 md:row-span-1";
+                ? "col-span-2 row-span-2"
+                : "col-span-1 row-span-1";
             return (
               <a
                 href={tile.href || "#"}
