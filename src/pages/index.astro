@@ -146,7 +146,7 @@ const featuredTeam = targetNames
     <!-- HERO / MAIN GRID                             -->
     <!-- ============================================ -->
     <section class="py-8 px-4 sm:px-6 mx-auto max-w-7xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
 
         <article class="lg:col-span-7 flex flex-col gap-4 font-sans text-center items-center lg:max-w-[700px] lg:mx-auto">
           <div class="flex items-center gap-3">
@@ -263,7 +263,7 @@ const featuredTeam = targetNames
           </div>
         </article>
 
-        <aside class="lg:col-span-5 flex flex-col justify-between lg:pl-3 font-sans h-full">
+        <aside class="lg:col-span-5 flex flex-col justify-between lg:pl-6 font-sans h-full">
           <div class="flex flex-col justify-between h-full gap-5">
             {(tsmcHeroPost ? visiblePosts.slice(0, 4) : visiblePosts.slice(1, 5)).map((post, index, arr) => {
               const frontmatter = post.frontmatter || {};
@@ -275,7 +275,7 @@ const featuredTeam = targetNames
                       {frontmatter.category || t.categoryFallback}
                     </span>
                     <a href={post.url} class="hover:underline">
-                      <h3 class="text-xl font-display font-medium text-neutral-950 dark:text-white leading-snug">
+                      <h3 class="text-base sm:text-lg font-display font-medium text-neutral-950 dark:text-white leading-snug">
                         {frontmatter.title || t.noTitle}
                       </h3>
                     </a>
