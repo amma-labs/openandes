@@ -148,7 +148,7 @@ const featuredTeam = targetNames
     <section class="py-8 px-4 sm:px-6 mx-auto max-w-7xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
 
-        <article class="lg:col-span-7 flex flex-col gap-4 font-sans text-center items-center lg:max-w-[700px] lg:mx-auto">
+        <article class="lg:col-span-8 flex flex-col gap-4 font-sans text-center items-center lg:max-w-[700px] lg:mx-auto">
           <div class="flex items-center gap-3">
             <span class="inline-block bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200 font-mono-tech font-bold text-xs uppercase px-2.5 py-1 rounded w-max tracking-wide">
               {mainPost ? mainPost.frontmatter?.category || t.categoryFallback : t.categoryFallback}
@@ -263,19 +263,19 @@ const featuredTeam = targetNames
           </div>
         </article>
 
-        <aside class="lg:col-span-5 flex flex-col justify-between lg:pl-6 font-sans h-full">
+        <aside class="lg:col-span-4 flex flex-col justify-between lg:border-l lg:border-neutral-200 lg:dark:border-white/12 lg:pl-8 font-sans h-full">
           <div class="flex flex-col justify-between h-full gap-5">
             {(tsmcHeroPost ? visiblePosts.slice(0, 4) : visiblePosts.slice(1, 5)).map((post, index, arr) => {
               const frontmatter = post.frontmatter || {};
               const dateStr = frontmatter.pubDate ? new Date(frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', { day: "numeric", month: "short", year: "numeric" }) : "";
               return (
-                <article class={`grid grid-cols-12 gap-4 ${index < arr.length - 1 ? "pb-4 border-b border-neutral-200 dark:border-white/12" : ""} items-start`}>
-                  <div class="col-span-7 flex flex-col gap-1 pr-1">
+                <article class={`grid grid-cols-12 gap-3 ${index < arr.length - 1 ? "pb-4 border-b border-neutral-200 dark:border-white/12" : ""} items-center`}>
+                  <div class="col-span-8 flex flex-col gap-1">
                     <span class="inline-block bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200 font-mono-tech font-bold text-[10px] uppercase px-2 py-0.5 rounded w-max">
                       {frontmatter.category || t.categoryFallback}
                     </span>
                     <a href={post.url} class="hover:underline">
-                      <h3 class="text-base sm:text-lg font-display font-medium text-neutral-950 dark:text-white leading-snug">
+                      <h3 class="text-xl font-display font-medium text-neutral-950 dark:text-white leading-snug">
                         {frontmatter.title || t.noTitle}
                       </h3>
                     </a>
@@ -286,9 +286,9 @@ const featuredTeam = targetNames
                       {dateStr}
                     </div>
                   </div>
-                  <div class="col-span-5 overflow-hidden">
+                  <div class="col-span-4 overflow-hidden rounded-lg">
                     <a href={post.url}>
-                      <img src={frontmatter.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa"} alt={frontmatter.title || t.articleFallback} class="w-full aspect-[4/3] min-h-[104px] sm:min-h-[120px] object-cover hover:scale-105 transition-transform duration-300" />
+                      <img src={frontmatter.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa"} alt={frontmatter.title || t.articleFallback} class="w-full h-20 object-cover hover:scale-105 transition-transform duration-300" />
                     </a>
                   </div>
                 </article>
