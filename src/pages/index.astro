@@ -269,7 +269,7 @@ const featuredTeam = targetNames
               const frontmatter = post.frontmatter || {};
               const dateStr = frontmatter.pubDate ? new Date(frontmatter.pubDate).toLocaleDateString(locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'zh-CN', { day: "numeric", month: "short", year: "numeric" }) : "";
               return (
-                <article class={`grid grid-cols-12  items-center  ${index < arr.length - 1 ?  gap-5" pb-5 border-b border-neutral-200 dark:border-white/12" : ""} items-center`}>
+                <article class={`grid grid-cols-12 gap-5 items-center ${index < arr.length - 1 ? "pb-5 border-b border-neutral-200 dark:border-white/12" : ""}`}>
                   <div class="col-span-7 min-w-0 pr-2 flex flex-col">
                     <span class="inline-block bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-neutral-200 font-mono-tech font-bold text-[10px] uppercase px-2 rounded w-max">
                       {frontmatter.category || t.categoryFallback}
@@ -286,7 +286,7 @@ const featuredTeam = targetNames
                       {dateStr}
                     </div>
                   </div>
-                  <div class="col-span-5 shrink-0 overflow-hidden overflow-hidden rounded-lg">
+                  <div class="col-span-5 shrink-0 overflow-hidden rounded-lg">
                     <a href={post.url}>
                       <img src={frontmatter.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa"} alt={frontmatter.title || t.articleFallback} class="w-full h-20 object-cover hover:scale-105 transition-transform duration-300" />
                     </a>
