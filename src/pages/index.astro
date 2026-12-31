@@ -438,15 +438,17 @@ const featuredTeam = targetNames
               "bg-[#f6ead2]",
               "bg-[#e8defa]",
             ];
+            const mosaicFiles = ["khipu.webp","puma.webp","condor.webp","tango.webp","mano-uruguay.webp","cabeza-olmeca.webp","moai.webp","globo-terraqueo.webp","san-martin.webp","angel-de-la-revolucion.webp"];
             const spanClass = spanMap[i] || "col-span-1 row-span-1";
             const toneClass = pastelTones[i % pastelTones.length];
+            const resolvedSrc = `/images/tiles-mosaic/${mosaicFiles[i % mosaicFiles.length]}`;
             return (
               <a
                 href={tile.href || "#"}
                 class={`group relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/15 ${toneClass} shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl ${spanClass}`}
               >
                 <img
-                  src={tile.src}
+                  src={resolvedSrc}
                   alt={tile.alt || tile.title || ""}
                   loading="lazy"
                   class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
