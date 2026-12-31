@@ -288,7 +288,7 @@ const featuredTeam = targetNames
                   </div>
                   <div class="col-span-5 shrink-0 overflow-hidden rounded-lg">
                     <a href={post.url}>
-                      <img src={frontmatter.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa"} alt={frontmatter.title || t.articleFallback} class="w-full h-20 object-cover hover:scale-105 transition-transform duration-300" />
+                      <img src={frontmatter.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa"} alt={frontmatter.title || t.articleFallback} class="w-full h-auto aspect-[4/3] object-cover hover:scale-105 transition-transform duration-300" />
                     </a>
                   </div>
                 </article>
