@@ -60,19 +60,20 @@ const pillars = [
     </p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div class="pillar-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     {pillars.map((item) => (
       <a
         href={item.href}
         aria-label={`${item.title} — ${item.tag}`}
-        class="group relative block h-[290px] rounded-[24px] overflow-hidden bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1344e7]"
+        data-spotlight-card
+        class="pillar-card group relative block h-[290px] rounded-[24px] overflow-hidden bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1344e7] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
       >
         {item.type === "image" ? (
           <>
             <img
               src={item.image}
               alt={item.title}
-              class="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
               loading="lazy"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
@@ -81,13 +82,19 @@ const pillars = [
           <div class={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}></div>
         )}
 
-        <div class="absolute top-4 left-4 z-10">
+        <!-- Spotlight radial que sigue el cursor -->
+        <div
+          aria-hidden="true"
+          class="pillar-spotlight pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        ></div>
+
+        <div class="absolute top-4 left-4 z-20">
           <span class="inline-block px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-[10px] uppercase tracking-[0.16em] text-white font-medium border border-white/15">
             {item.tag}
           </span>
         </div>
 
-        <div class="absolute bottom-5 left-5 right-24 z-10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+        <div class="absolute bottom-5 left-5 right-24 z-20 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
           <h3 class="font-serif text-xl md:text-2xl text-white leading-snug">
             {item.title}
           </h3>
@@ -111,3 +118,56 @@ const pillars = [
     ))}
   </div>
 </div>
+
+<style>
+  .pillar-spotlight {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.22),
+      rgba(91, 141, 239, 0.1) 38%,
+      transparent 70%
+    );
+  }
+
+  /* Sibling Dim: al enfocar o pasar el cursor por una tarjeta, las demás bajan suavemente */
+  .pillar-grid:has(.pillar-card:hover) .pillar-card:not(:hover),
+  .pillar-grid:has(.pillar-card:focus-within) .pillar-card:not(:focus-within) {
+    opacity: 0.68;
+    transform: scale(0.985);
+  }
+
+  .pillar-card:hover,
+  .pillar-card:focus-visible {
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pillar-card,
+    .pillar-spotlight,
+    .pillar-grid:has(.pillar-card:hover) .pillar-card:not(:hover) {
+      transition: none;
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const initSpotlight = () => {
+      document.querySelectorAll('[data-spotlight-card]').forEach((card) => {
+        if (card.dataset.spotBound === '1') return;
+        card.dataset.spotBound = '1';
+
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+    };
+
+    initSpotlight();
+    document.addEventListener('astro:page-load', initSpotlight);
+  })();
+</script>
