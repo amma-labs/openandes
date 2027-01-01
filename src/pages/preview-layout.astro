@@ -7,7 +7,25 @@ import PolygonalPillars from '../components/PolygonalPillars.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Preview Layout</title>
   </head>
-  <body class="m-0 p-0">
-    <PolygonalPillars />
+  <body class="m-0 p-0 bg-[#f5f5f7]">
+    <div class="relative overflow-hidden">
+      <video
+        src="/videos/13516028_3840_2160_30fps.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-35"
+      ></video>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-[1] bg-[#f5f5f7]/65"
+      ></div>
+      <div class="relative z-10">
+        <PolygonalPillars />
+      </div>
+    </div>
   </body>
 </html>
