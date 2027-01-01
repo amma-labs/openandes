@@ -61,20 +61,31 @@ const pillars = [
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {pillars.map((item) => (
+    {pillars.map((item, idx) => (
       <a
         href={item.href}
         aria-label={`${item.title} — ${item.tag}`}
+        data-pillar-card
         class="pillar-card group relative block h-[290px] focus:outline-none focus:ring-2 focus:ring-[#1344e7] rounded-[24px]"
       >
-        <!-- Capa recortada con máscara CSS (hueco fijo abajo-derecha + muesca sutil arriba-izquierda en hover) -->
-        <div class="pillar-mask relative w-full h-full overflow-hidden bg-neutral-900">
+        <svg class="absolute w-0 h-0 pointer-events-none" aria-hidden="true" width="0" height="0">
+          <defs>
+            <clipPath id={`pillar-clip-${idx}`} clipPathUnits="userSpaceOnUse">
+              <path data-pillar-path d="" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div
+          class="pillar-surface relative w-full h-full overflow-hidden bg-neutral-900"
+          style={`clip-path: url(#pillar-clip-${idx}); -webkit-clip-path: url(#pillar-clip-${idx});`}
+        >
           {item.type === "image" ? (
             <>
               <img
                 src={item.image}
                 alt={item.title}
-                class="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 loading="lazy"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
@@ -90,9 +101,8 @@ const pillars = [
           </div>
         </div>
 
-        <!-- Botón de flecha encajado en el hueco inferior-derecho -->
-        <div class="pointer-events-none absolute bottom-1 right-1 z-20">
-          <div class="w-12 h-12 rounded-[16px] bg-neutral-100 group-hover:bg-neutral-950 dark:bg-neutral-900 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+        <div class="pointer-events-none absolute bottom-1.5 right-1.5 z-20">
+          <div class="w-12 h-12 rounded-[16px] bg-neutral-100/95 group-hover:bg-neutral-950 dark:bg-neutral-900/90 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
@@ -110,69 +120,138 @@ const pillars = [
   </div>
 </div>
 
-<style>
-  .pillar-mask {
-    --r: 24px;
-    --btn-w: 60px;
-    --btn-h: 60px;
-    --top-notch-w: 0px;
-    --top-notch-h: 0px;
+<script is:inline>
+  (() => {
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, k) => a + (b - a) * k;
 
-    border-radius: var(--r);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+    const initPillars = () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cards = document.querySelectorAll('[data-pillar-card]');
 
-    /* Base redondeada + recorte inferior-derecho + muesca superior-izquierda animada */
-    -webkit-mask-image:
-      radial-gradient(circle at var(--r) var(--r), #000 var(--r), transparent calc(var(--r) + 0.5px)),
-      radial-gradient(circle at calc(100% - var(--r)) var(--r), #000 var(--r), transparent calc(var(--r) + 0.5px)),
-      radial-gradient(circle at var(--r) calc(100% - var(--r)), #000 var(--r), transparent calc(var(--r) + 0.5px)),
-      linear-gradient(#000, #000),
-      linear-gradient(to left, transparent var(--btn-w), #000 var(--btn-w)),
-      linear-gradient(to top, transparent var(--btn-h), #000 var(--btn-h));
-    mask-image:
-      linear-gradient(#000, #000),
-      linear-gradient(to left, #000 calc(100% - var(--btn-w)), transparent calc(100% - var(--btn-w))),
-      linear-gradient(to top, #000 calc(100% - var(--btn-h)), transparent calc(100% - var(--btn-h)));
+      cards.forEach((card) => {
+        if (card.dataset.clipBound === '1') return;
+        card.dataset.clipBound = '1';
 
-    transition: --top-notch-w 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
+        const pathEl = card.querySelector('[data-pillar-path]');
+        if (!pathEl) return;
 
-  /* Máscara limpia en CSS moderno: rectángulo con hueco inferior derecho y recorte superior izquierdo en hover */
-  .pillar-mask {
-    -webkit-mask:
-      conic-gradient(from 90deg at calc(100% - var(--btn-w)) calc(100% - var(--btn-h)), #0000 90deg, #000 0)
-        0 0 / 100% 100% no-repeat;
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-  }
+        let t = 0;
+        let target = 0;
+        let rafId = 0;
+        let lastNow = 0;
 
-  /* Enfoque práctico y compatible: recorte real vía SVG mask en data-URI (sin IDs ni JS) */
-  .pillar-mask {
-    -webkit-mask: none;
-    mask: none;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 290' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M24 0h352a24 24 0 0 1 24 24v192a24 24 0 0 1-24 24h-40a24 24 0 0 0-24 24v2a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24V24A24 24 0 0 1 24 0Z'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 290' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M24 0h352a24 24 0 0 1 24 24v192a24 24 0 0 1-24 24h-40a24 24 0 0 0-24 24v2a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24V24A24 24 0 0 1 24 0Z'/%3E%3C/svg%3E");
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
+        const buildPath = (w, h, p) => {
+          const r = 24;
+          const btnW = 62;
+          const btnH = 62;
 
-  .pillar-card:hover .pillar-mask,
-  .pillar-card:focus-visible .pillar-mask {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 290' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M104 0h272a24 24 0 0 1 24 24v192a24 24 0 0 1-24 24h-40a24 24 0 0 0-24 24v2a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24V52a16 16 0 0 1 16-16h72a16 16 0 0 0 16-16V0Z'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 290' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M104 0h272a24 24 0 0 1 24 24v192a24 24 0 0 1-24 24h-40a24 24 0 0 0-24 24v2a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24V52a16 16 0 0 1 16-16h72a16 16 0 0 0 16-16V0Z'/%3E%3C/svg%3E");
-  }
+          // Morph continuo de la esquina superior izquierda (0 = esquina recta/redondeada, 1 = muesca LAS)
+          const notchW = lerp(0, 108, p);
+          const notchH = lerp(0, 44, p);
+          const stepR = lerp(0, 16, p);
 
-  @media (prefers-reduced-motion: reduce) {
-    .pillar-mask,
-    .pillar-card:hover .pillar-mask,
-    .pillar-card:focus-visible .pillar-mask {
-      transition: none;
-    }
-  }
-</style>
+          const x0 = clamp(notchW, r, w - r);
+          const y0 = clamp(notchH, 0, h - btnH - r);
+
+          // Borde superior desde el escalón hasta la esquina superior derecha
+          const topStartX = p < 0.001 ? r : clamp(notchW + stepR, r, w - r);
+          const topStartY = p < 0.001 ? 0 : y0;
+
+          const parts = [
+            `M ${r} ${p < 0.001 ? 0 : y0}`,
+          ];
+
+          if (p >= 0.001) {
+            parts.push(
+              `Q 0 ${y0} 0 ${clamp(y0 + r, 0, h - r)}`,
+              `L 0 ${h - r}`,
+              `Q 0 ${h} ${r} ${h}`,
+              `L ${w - btnW - r} ${h}`,
+              `Q ${w - btnW} ${h} ${w - btnW} ${h - r}`,
+              `L ${w - btnW} ${h - btnH + r}`,
+              `Q ${w - btnW} ${h - btnH} ${w - btnW + r} ${h - btnH}`,
+              `L ${w - r} ${h - btnH}`,
+              `Q ${w} ${h - btnH} ${w} ${h - btnH - r}`,
+              `L ${w} ${r}`,
+              `Q ${w} 0 ${w - r} 0`,
+              `L ${clamp(notchW + stepR, r, w - r)} 0`,
+              `Q ${notchW} 0 ${notchW} ${clamp(stepR, 0, y0)}`,
+              `L ${notchW} ${clamp(y0 - stepR, 0, y0)}`,
+              `Q ${notchW} ${y0} ${clamp(notchW - stepR, r, w - r)} ${y0}`,
+              'Z'
+            );
+          } else {
+            parts.push(
+              `Q 0 0 ${r} 0`,
+              `L ${w - r} 0`,
+              `Q ${w} 0 ${w} ${r}`,
+              `L ${w} ${h - btnH - r}`,
+              `Q ${w} ${h - btnH} ${w - r} ${h - btnH}`,
+              `L ${w - btnW + r} ${h - btnH}`,
+              `Q ${w - btnW} ${h - btnH} ${w - btnW} ${h - btnH + r}`,
+              `L ${w - btnW} ${h - r}`,
+              `Q ${w - btnW} ${h} ${w - btnW - r} ${h}`,
+              `L ${r} ${h}`,
+              `Q 0 ${h} 0 ${h - r}`,
+              'Z'
+            );
+          }
+
+          return parts.join(' ');
+        };
+
+        const tick = (now = performance.now()) => {
+          const dt = lastNow ? clamp((now - lastNow) / 1000, 0.001, 0.05) : 0.016;
+          lastNow = now;
+
+          const rect = card.getBoundingClientRect();
+          const w = Math.max(1, Math.round(rect.width));
+          const h = Math.max(1, Math.round(rect.height));
+
+          if (reduced) {
+            t = target;
+          } else {
+            // Amortiguación simétrica para que entrada y salida duren parecido
+            const speed = target > t ? 13 : 11;
+            t = lerp(t, target, 1 - Math.exp(-speed * dt));
+            if (Math.abs(target - t) < 0.0015) t = target;
+          }
+
+          pathEl.setAttribute('d', buildPath(w, h, t));
+
+          if (t !== target) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+            lastNow = 0;
+          }
+        };
+
+        const start = (nextTarget) => {
+          target = nextTarget;
+          if (!rafId) {
+            lastNow = performance.now();
+            rafId = requestAnimationFrame(tick);
+          }
+        };
+
+        card.addEventListener('pointerenter', () => start(1));
+        card.addEventListener('pointerleave', () => start(0));
+        card.addEventListener('focusin', () => start(1));
+        card.addEventListener('focusout', () => start(0));
+
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(() => start(target)).observe(card);
+        } else {
+          window.addEventListener('resize', () => start(target), { passive: true });
+        }
+
+        tick(performance.now());
+      });
+    };
+
+    initPillars();
+    document.addEventListener('astro:page-load', initPillars);
+  })();
+</script>
