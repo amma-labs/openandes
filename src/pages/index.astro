@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import RadarWidget from '~/components/widgets/RadarWidget.astro';
+import NotchedPillars from '~/components/NotchedPillars.astro';
 import AppleMarqueeTiles from '~/components/widgets/AppleMarqueeTiles.astro';
 import { getHeroTiles, getStripTiles } from '~/data/homeMarqueeTiles';
 import { getCollection } from 'astro:content';
@@ -421,44 +422,8 @@ const featuredTeam = targetNames
     <!-- ============================================ -->
     <!-- RADAR WIDGET                                 -->
     <!-- ============================================ -->
-    <section class="hidden bg-[#f5f5f7] dark:bg-[#030620] border-y border-black/10 dark:border-white/10 py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 grid-flow-dense gap-4 auto-rows-[140px] sm:auto-rows-[160px]">
-          {[...getHeroTiles(locale).slice(0, 5), ...indexExtraTiles].slice(0, 10).map((tile: any, i: number) => {
-            const spanMap: Record<number, string> = {
-              0: "col-span-2 row-span-3",
-              1: "col-span-2 row-span-2",
-              3: "col-span-2 row-span-1",
-              6: "col-span-1 row-span-2",
-              9: "col-span-2 row-span-1",
-            };
-            const pastelTones = [
-              "bg-[#dce8f8]",
-              "bg-[#d9f0e7]",
-              "bg-[#f6ead2]",
-              "bg-[#e8defa]",
-            ];
-            const mosaicFiles = ["khipu.webp","puma.webp","condor.webp","tango.webp","mano-uruguay.webp","cabeza-olmeca.webp","moai.webp","globo-terraqueo.webp","san-martin.webp","angel-de-la-revolucion.webp"];
-            const spanClass = spanMap[i] || "col-span-1 row-span-1";
-            const toneClass = pastelTones[i % pastelTones.length];
-            const resolvedSrc = `/images/tiles-mosaic/${mosaicFiles[i % mosaicFiles.length]}`;
-            return (
-              <a
-                href={tile.href || "#"}
-                class={`group relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/15 ${toneClass} shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl ${spanClass}`}
-              >
-                <img
-                  src={resolvedSrc}
-                  alt={tile.alt || tile.title || ""}
-                  loading="lazy"
-                  class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
-              </a>
-            );
-          })}
-        </div>
-      </div>
+    <section class="bg-[#f5f5f7] dark:bg-[#030620] border-y border-black/10 dark:border-white/10 py-14">
+      <NotchedPillars />
     </section>
     <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl font-sans">
       <RadarWidget title={t.radarTitle} />
