@@ -422,8 +422,24 @@ const featuredTeam = targetNames
     <!-- ============================================ -->
     <!-- RADAR WIDGET                                 -->
     <!-- ============================================ -->
-    <section class="bg-[#f5f5f7] dark:bg-[#030620] border-y border-black/10 dark:border-white/10 py-14">
-      <NotchedPillars />
+    <section class="relative overflow-hidden border-y border-black/10 dark:border-white/10 py-14">
+      <video
+        src="/videos/pillars-bg-1080p.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-40"
+      ></video>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-[1] bg-[#f5f5f7]/65 dark:bg-[#030620]/70"
+      ></div>
+      <div class="relative z-10">
+        <NotchedPillars />
+      </div>
     </section>
     <section class="py-12 px-4 sm:px-6 mx-auto max-w-7xl font-sans">
       <RadarWidget title={t.radarTitle} />
