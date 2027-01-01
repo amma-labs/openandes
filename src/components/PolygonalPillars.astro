@@ -1,0 +1,149 @@
+---
+const pillars = [
+  {
+    id: 1,
+    title: "Cables Submarinos & Soberanía Digital",
+    tag: "Infraestructura Crítica",
+    type: "image",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
+    clipPath: "polygon(0% 0%, 96% 0%, 100% 92%, 4% 100%)",
+    span: "md:col-span-5 md:row-span-2",
+    minH: "min-h-[340px]",
+  },
+  {
+    id: 2,
+    title: "Seguridad & Crimen Transnacional",
+    tag: "Riesgo Político",
+    type: "gradient",
+    gradient: "from-[#1344e7] via-[#0e2fa3] to-[#081b5e]",
+    clipPath: "polygon(3% 0%, 100% 4%, 97% 100%, 0% 96%)",
+    span: "md:col-span-4",
+    minH: "min-h-[165px]",
+  },
+  {
+    id: 3,
+    title: "Bioeconomía & Agua Amazónica",
+    tag: "Territorio",
+    type: "image",
+    image: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80",
+    clipPath: "polygon(0% 6%, 98% 0%, 100% 94%, 2% 100%)",
+    span: "md:col-span-3",
+    minH: "min-h-[165px]",
+  },
+  {
+    id: 4,
+    title: "Cadenas de Fertilizantes & Urea",
+    tag: "Geo-economía",
+    type: "gradient",
+    gradient: "from-[#1e293b] via-[#0f172a] to-[#020617]",
+    clipPath: "polygon(2% 0%, 100% 0%, 96% 97%, 0% 100%)",
+    span: "md:col-span-3",
+    minH: "min-h-[165px]",
+  },
+  {
+    id: 5,
+    title: "Corredores Bioceánicos & Puertos",
+    tag: "Logística Marítima",
+    type: "image",
+    image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=80",
+    clipPath: "polygon(0% 3%, 97% 0%, 100% 100%, 4% 96%)",
+    span: "md:col-span-4",
+    minH: "min-h-[165px]",
+  },
+  {
+    id: 6,
+    title: "Diplomacia de Minerales Críticos",
+    tag: "Gobernanza",
+    type: "gradient",
+    gradient: "from-[#2563eb] via-[#1344e7] to-[#1e1b4b]",
+    clipPath: "polygon(1% 0%, 100% 5%, 99% 96%, 0% 100%)",
+    span: "md:col-span-12",
+    minH: "min-h-[130px]",
+  },
+];
+---
+
+<section class="relative w-full h-[85vh] min-h-[560px] max-h-[820px] overflow-hidden bg-[#0a0c10] text-white flex items-center">
+  <video
+    autoplay
+    loop
+    muted
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover opacity-40 scale-105"
+    poster="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80"
+  >
+    <source src="/videos/hero-loop.mp4" type="video/mp4" />
+  </video>
+
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-[#0a0c10]/50 to-transparent"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-10">
+    <p class="uppercase tracking-[0.25em] text-xs md:text-sm text-[#93c5fd] font-medium mb-4">
+      Inteligencia Geopolítica &amp; Geoestratégica
+    </p>
+    <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.08] max-w-4xl tracking-tight">
+      Cuando el mapa cambia más rápido que los contratos, la anticipación es capital.
+    </h1>
+    <p class="mt-6 text-base md:text-lg text-neutral-300 max-w-2xl leading-relaxed">
+      Asesoría ejecutiva en riesgo político, corredores logísticos y decisiones geofinancieras para el Cono Sur y Asia-Pacífico.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#radar" class="px-6 py-3 bg-[#1344e7] hover:bg-[#0f36ba] text-white text-sm font-medium transition-colors">
+        Explorar análisis
+      </a>
+      <a href="/what-we-do" class="px-6 py-3 border border-white/30 hover:border-white text-white text-sm font-medium transition-colors">
+        Capacidades B2B
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="w-full bg-[#f5f5f7] py-16 md:py-24 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-[0.2em] text-[#1344e7] font-semibold">
+          Arquitectura de Especialidades
+        </span>
+        <h2 class="mt-2 font-serif text-3xl md:text-4xl text-neutral-900">
+          Piezas que encajan en entornos complejos
+        </h2>
+      </div>
+      <p class="text-sm text-neutral-600 max-w-sm">
+        Nuevos frentes de investigación y consultoría territorial donde cruzamos datos, regulación y geopolítica.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+      {pillars.map((item) => (
+        <article
+          class={`group relative overflow-hidden p-6 md:p-7 flex flex-col justify-end text-white transition-transform duration-300 hover:scale-[1.015] ${item.span} ${item.minH}`}
+          style={`clip-path: ${item.clipPath};`}
+        >
+          {item.type === "image" ? (
+            <>
+              <img
+                src={item.image}
+                alt={item.title}
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
+            </>
+          ) : (
+            <div class={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}></div>
+          )}
+
+          <div class="relative z-10">
+            <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-white/80 mb-2">
+              {item.tag}
+            </span>
+            <h3 class="font-serif text-xl md:text-2xl leading-snug">
+              {item.title}
+            </h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
