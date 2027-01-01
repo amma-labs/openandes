@@ -61,14 +61,25 @@ const pillars = [
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {pillars.map((item) => (
+    {pillars.map((item, idx) => (
       <a
         href={item.href}
         aria-label={`${item.title} — ${item.tag}`}
+        data-pillar-card
         class="pillar-card group relative block h-[290px] focus:outline-none focus:ring-2 focus:ring-[#1344e7]"
       >
-        <!-- Superficie con recorte animado (sin parches de color que dejen borde) -->
-        <div class="pillar-surface relative w-full h-full overflow-hidden bg-neutral-900">
+        <svg class="sr-only" aria-hidden="true" width="0" height="0">
+          <defs>
+            <clipPath id={`pillar-clip-${idx}`} clipPathUnits="userSpaceOnUse">
+              <path data-pillar-path d="" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div
+          class="pillar-surface relative w-full h-full overflow-hidden bg-neutral-900"
+          style={`clip-path: url(#pillar-clip-${idx}); -webkit-clip-path: url(#pillar-clip-${idx});`}
+        >
           {item.type === "image" ? (
             <>
               <img
@@ -90,12 +101,11 @@ const pillars = [
           </div>
         </div>
 
-        <!-- Botón de flecha encajado en la esquina inferior derecha -->
-        <div class="pointer-events-none absolute bottom-0 right-0 z-20 p-1.5">
-          <div class="w-12 h-12 rounded-[16px] bg-neutral-100/95 group-hover:bg-neutral-950 dark:bg-neutral-900/90 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+        <div class="pointer-events-none absolute bottom-1.5 right-1.5 z-20">
+          <div class="w-12 h-12 rounded-[16px] bg-neutral-100/95 group-hover:bg-neutral-950 dark:bg-neutral-900/90 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-300">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              class="w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+              class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -110,34 +120,120 @@ const pillars = [
   </div>
 </div>
 
-<style>
-  .pillar-surface {
-    border-radius: 24px;
-    clip-path: inset(0 0 0 0 round 24px);
-    transition: clip-path 550ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
+<script is:inline>
+  (() => {
+    const initPillars = () => {
+      const cards = document.querySelectorAll('[data-pillar-card]');
+      cards.forEach((card) => {
+        if (card.dataset.clipBound === '1') return;
+        card.dataset.clipBound = '1';
 
-  /* Desplazamiento sutil tipo LAS: se abre un hueco escalonado arriba-izquierda y se recoge abajo-derecha */
-  .pillar-card:hover .pillar-surface,
-  .pillar-card:focus-visible .pillar-surface {
-    clip-path: polygon(
-      96px 0%,
-      100% 0%,
-      100% calc(100% - 64px),
-      calc(100% - 64px) calc(100% - 64px),
-      calc(100% - 64px) 100%,
-      0% 100%,
-      0% 48px,
-      96px 48px
-    );
-  }
+        const pathEl = card.querySelector('[data-pillar-path]');
+        if (!pathEl) return;
 
-  @media (prefers-reduced-motion: reduce) {
-    .pillar-surface,
-    .pillar-card:hover .pillar-surface,
-    .pillar-card:focus-visible .pillar-surface {
-      transition: none;
-      clip-path: inset(0 0 0 0 round 24px);
-    }
-  }
-</style>
+        let currentT = 0;
+        let targetT = 0;
+        let rafId = 0;
+
+        const buildPath = (w, h, t) => {
+          const r = 24;
+          const btnW = 64;
+          const btnH = 64;
+          const notchW = 96 * t;
+          const notchH = 44 * t;
+          const nr = 16;
+
+          const topLeftX = notchW > 2 ? notchW : r;
+          const topLeftY = notchH > 2 ? notchH : 0;
+
+          let d = '';
+          if (t <= 0.01) {
+            d = [
+              `M ${r} 0`,
+              `L ${w - r} 0`,
+              `Q ${w} 0 ${w} ${r}`,
+              `L ${w} ${h - btnH - r}`,
+              `Q ${w} ${h - btnH} ${w - r} ${h - btnH}`,
+              `L ${w - btnW + r} ${h - btnH}`,
+              `Q ${w - btnW} ${h - btnH} ${w - btnW} ${h - btnH + r}`,
+              `L ${w - btnW} ${h - r}`,
+              `Q ${w - btnW} ${h} ${w - btnW - r} ${h}`,
+              `L ${r} ${h}`,
+              `Q 0 ${h} 0 ${h - r}`,
+              `L 0 ${r}`,
+              `Q 0 0 ${r} 0`,
+              'Z',
+            ].join(' ');
+          } else {
+            const nw = Math.max(notchW, r + nr);
+            const nh = Math.max(notchH, nr);
+            d = [
+              `M ${nw} 0`,
+              `L ${w - r} 0`,
+              `Q ${w} 0 ${w} ${r}`,
+              `L ${w} ${h - btnH - r}`,
+              `Q ${w} ${h - btnH} ${w - r} ${h - btnH}`,
+              `L ${w - btnW + r} ${h - btnH}`,
+              `Q ${w - btnW} ${h - btnH} ${w - btnW} ${h - btnH + r}`,
+              `L ${w - btnW} ${h - r}`,
+              `Q ${w - btnW} ${h} ${w - btnW - r} ${h}`,
+              `L ${r} ${h}`,
+              `Q 0 ${h} 0 ${h - r}`,
+              `L 0 ${nh + nr}`,
+              `Q 0 ${nh} ${nr} ${nh}`,
+              `L ${nw - nr} ${nh}`,
+              `Q ${nw} ${nh} ${nw} ${nh - nr}`,
+              `L ${nw} ${nr}`,
+              `Q ${nw} 0 ${nw + nr} 0`,
+              'Z',
+            ].join(' ');
+          }
+          return d;
+        };
+
+        const render = () => {
+          const rect = card.getBoundingClientRect();
+          const w = Math.max(1, Math.round(rect.width));
+          const h = Math.max(1, Math.round(rect.height));
+          currentT += (targetT - currentT) * 0.16;
+          if (Math.abs(targetT - currentT) < 0.002) currentT = targetT;
+
+          pathEl.setAttribute('d', buildPath(w, h, currentT));
+
+          if (currentT !== targetT) {
+            rafId = requestAnimationFrame(render);
+          } else {
+            rafId = 0;
+          }
+        };
+
+        const schedule = () => {
+          if (!rafId) rafId = requestAnimationFrame(render);
+        };
+
+        card.addEventListener('pointerenter', () => {
+          targetT = 1;
+          schedule();
+        });
+        card.addEventListener('pointerleave', () => {
+          targetT = 0;
+          schedule();
+        });
+        card.addEventListener('focusin', () => {
+          targetT = 1;
+          schedule();
+        });
+        card.addEventListener('focusout', () => {
+          targetT = 0;
+          schedule();
+        });
+
+        window.addEventListener('resize', schedule, { passive: true });
+        render();
+      });
+    };
+
+    initPillars();
+    document.addEventListener('astro:page-load', initPillars);
+  })();
+</script>
