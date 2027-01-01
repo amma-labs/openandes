@@ -1,43 +1,43 @@
 ---
 const pillars = [
   {
-    title: "Cables Submarinos & Soberanía Digital",
-    tag: "Infraestructura Crítica",
+    title: "Due Diligence de Riesgo Politico y Regulatorio",
+    tag: "Riesgo Pais",
     type: "image",
     image: "/images/tiles-mosaic/globo-terraqueo.webp",
     href: "/what-we-do",
   },
   {
-    title: "Seguridad & Crimen Transnacional",
-    tag: "Riesgo Político",
+    title: "Inteligencia de Capital y Flujos Geoeconomicos",
+    tag: "Inversion",
     type: "gradient",
     gradient: "from-[#1344e7] via-[#0e2fa3] to-[#081b5e]",
     href: "/what-we-do",
   },
   {
-    title: "Bioeconomía & Agua Amazónica",
+    title: "Analisis Territorial y Vulnerabilidad de Activos",
     tag: "Territorio",
     type: "image",
     image: "/images/tiles-mosaic/condor.webp",
     href: "/what-we-do",
   },
   {
-    title: "Cadenas de Fertilizantes & Urea",
-    tag: "Geo-economía",
+    title: "Planificacion por Escenarios para Directorios",
+    tag: "Estrategia",
     type: "gradient",
     gradient: "from-[#1e293b] via-[#0f172a] to-[#020617]",
     href: "/what-we-do",
   },
   {
-    title: "Corredores Bioceánicos & Puertos",
-    tag: "Logística Marítima",
+    title: "Auditoria de Cadenas de Suministro y Logistica",
+    tag: "Operaciones",
     type: "image",
     image: "/images/index/mano-uruguay.webp",
     href: "/what-we-do",
   },
   {
-    title: "Diplomacia de Minerales Críticos",
-    tag: "Gobernanza",
+    title: "Briefings Ejecutivos y Monitoreo Continuo",
+    tag: "Decision",
     type: "gradient",
     gradient: "from-[#2563eb] via-[#1344e7] to-[#1e1b4b]",
     href: "/what-we-do",
@@ -49,62 +49,63 @@ const pillars = [
   <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
     <div>
       <span class="text-xs uppercase tracking-[0.2em] text-[#1344e7] dark:text-[#5b8def] font-semibold">
-        Áreas de Especialización
+        Servicios Corporativos
       </span>
       <h2 class="mt-2 font-serif text-3xl md:text-4xl text-neutral-950 dark:text-white">
-        Nuevos frentes de análisis estratégico
+        Inteligencia aplicada para decisiones de alto impacto
       </h2>
     </div>
     <p class="text-sm text-neutral-600 dark:text-neutral-300 max-w-sm">
-      Investigación aplicada y consultoría territorial donde cruzamos datos, regulación y geopolítica.
+      Evaluacion tecnica, lectura regulatoria y prospectiva para directorios, inversionistas y corporaciones en America Latina.
     </p>
   </div>
 
   <div class="pillar-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {pillars.map((item) => (
+    {pillars.map((item, idx) => (
       <a
         href={item.href}
-        aria-label={`${item.title} — ${item.tag}`}
-        data-spotlight-card
-        class="pillar-card group relative block h-[290px] rounded-[24px] overflow-hidden bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1344e7] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        aria-label={`${item.title} - ${item.tag}`}
+        data-las-card
+        class="las-card group relative block h-[310px] focus:outline-none focus:ring-2 focus:ring-[#1344e7]"
       >
-        {item.type === "image" ? (
-          <>
-            <img
-              src={item.image}
-              alt={item.title}
-              class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-          </>
-        ) : (
-          <div class={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}></div>
-        )}
+        <svg class="absolute w-0 h-0 pointer-events-none" aria-hidden="true" width="0" height="0">
+          <defs>
+            <clipPath id={`las-clip-${idx}`} clipPathUnits="userSpaceOnUse">
+              <path data-las-path d="" />
+            </clipPath>
+          </defs>
+        </svg>
 
-        <!-- Spotlight radial que sigue el cursor -->
         <div
-          aria-hidden="true"
-          class="pillar-spotlight pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        ></div>
+          class="las-surface relative w-full h-full overflow-hidden bg-neutral-900"
+          style={`clip-path: url(#las-clip-${idx}); -webkit-clip-path: url(#las-clip-${idx});`}
+        >
+          {item.type === "image" ? (
+            <>
+              <img
+                src={item.image}
+                alt={item.title}
+                class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+            </>
+          ) : (
+            <div class={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}></div>
+          )}
 
-        <div class="absolute top-4 left-4 z-20">
-          <span class="inline-block px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-[10px] uppercase tracking-[0.16em] text-white font-medium border border-white/15">
-            {item.tag}
-          </span>
+          <div class="absolute bottom-6 left-6 right-24 z-10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+            <h3 class="font-serif text-xl md:text-2xl text-white leading-snug">
+              {item.title}
+            </h3>
+          </div>
         </div>
 
-        <div class="absolute bottom-5 left-5 right-24 z-20 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-          <h3 class="font-serif text-xl md:text-2xl text-white leading-snug">
-            {item.title}
-          </h3>
-        </div>
-
-        <div class="pointer-events-none absolute bottom-0 right-0 z-20 bg-[#f5f5f7] dark:bg-[#030620] pt-2.5 pl-2.5 rounded-tl-[24px]">
-          <div class="w-12 h-12 rounded-[16px] bg-neutral-100 group-hover:bg-neutral-950 dark:bg-neutral-900 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-300">
+        <div class="pointer-events-none absolute bottom-0 right-0 z-20 p-1.5">
+          <div class="w-14 h-14 rounded-[18px] bg-neutral-900 group-hover:bg-neutral-950 dark:bg-neutral-900 dark:group-hover:bg-white text-white dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-300">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5"
+              class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -120,33 +121,20 @@ const pillars = [
 </div>
 
 <style>
-  .pillar-spotlight {
-    background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 255, 255, 0.22),
-      rgba(91, 141, 239, 0.1) 38%,
-      transparent 70%
-    );
+  .pillar-grid:has(.las-card:hover) .las-card:not(:hover),
+  .pillar-grid:has(.las-card:focus-within) .las-card:not(:focus-within) {
+    opacity: 0.72;
+    transition: opacity 350ms ease;
   }
 
-  /* Sibling Dim: al enfocar o pasar el cursor por una tarjeta, las demás bajan suavemente */
-  .pillar-grid:has(.pillar-card:hover) .pillar-card:not(:hover),
-  .pillar-grid:has(.pillar-card:focus-within) .pillar-card:not(:focus-within) {
-    opacity: 0.68;
-    transform: scale(0.985);
-  }
-
-  .pillar-card:hover,
-  .pillar-card:focus-visible {
-    transform: translateY(-2px) scale(1.01);
+  .las-card {
+    transition: opacity 350ms ease;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pillar-card,
-    .pillar-spotlight,
-    .pillar-grid:has(.pillar-card:hover) .pillar-card:not(:hover) {
+    .las-card,
+    .pillar-grid:has(.las-card:hover) .las-card:not(:hover) {
       transition: none;
-      transform: none;
       opacity: 1;
     }
   }
@@ -154,20 +142,129 @@ const pillars = [
 
 <script is:inline>
   (() => {
-    const initSpotlight = () => {
-      document.querySelectorAll('[data-spotlight-card]').forEach((card) => {
-        if (card.dataset.spotBound === '1') return;
-        card.dataset.spotBound = '1';
+    const lerp = (a, b, t) => a + (b - a) * t;
 
-        card.addEventListener('pointermove', (e) => {
+    const initLasCards = () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cards = document.querySelectorAll('[data-las-card]');
+
+      cards.forEach((card) => {
+        if (card.dataset.lasBound === '1') return;
+        card.dataset.lasBound = '1';
+
+        const pathEl = card.querySelector('[data-las-path]');
+        if (!pathEl) return;
+
+        let p = 0;
+        let target = 0;
+        let rafId = 0;
+        let lastNow = 0;
+
+        // Silueta tipo LAS: pestaña superior izquierda que se abre en hover + hueco inferior derecho para el botón
+        const buildLasPath = (w, h, t) => {
+          const r = 24;
+          const btnBox = 72;
+          const tabW = lerp(0, 124, t);
+          const tabH = lerp(0, 52, t);
+          const c = lerp(0, 18, t);
+
+          const xTab = Math.min(w - r * 2, tabW);
+          const yTab = Math.min(h - btnBox - r, tabH);
+
+          // Si t == 0, rectángulo redondeado limpio con hueco inferior derecho
+          if (t < 0.0005) {
+            return [
+              `M ${r} 0`,
+              `L ${w - r} 0`,
+              `Q ${w} 0 ${w} ${r}`,
+              `L ${w} ${h - btnBox - r}`,
+              `Q ${w} ${h - btnBox} ${w - r} ${h - btnBox}`,
+              `L ${w - btnBox + r} ${h - btnBox}`,
+              `Q ${w - btnBox} ${h - btnBox} ${w - btnBox} ${h - btnBox + r}`,
+              `L ${w - btnBox} ${h - r}`,
+              `Q ${w - btnBox} ${h} ${w - btnBox - r} ${h}`,
+              `L ${r} ${h}`,
+              `Q 0 ${h} 0 ${h - r}`,
+              `L 0 ${r}`,
+              `Q 0 0 ${r} 0`,
+              'Z',
+            ].join(' ');
+          }
+
+          // Pestaña superior izquierda con curvas cóncavas de enlace (sin cruzar ni inclinar)
+          const innerR = Math.min(c, xTab * 0.4, yTab * 0.4);
+          return [
+            `M ${xTab} 0`,
+            `L ${w - r} 0`,
+            `Q ${w} 0 ${w} ${r}`,
+            `L ${w} ${h - btnBox - r}`,
+            `Q ${w} ${h - btnBox} ${w - r} ${h - btnBox}`,
+            `L ${w - btnBox + r} ${h - btnBox}`,
+            `Q ${w - btnBox} ${h - btnBox} ${w - btnBox} ${h - btnBox + r}`,
+            `L ${w - btnBox} ${h - r}`,
+            `Q ${w - btnBox} ${h} ${w - btnBox - r} ${h}`,
+            `L ${r} ${h}`,
+            `Q 0 ${h} 0 ${h - r}`,
+            `L 0 ${yTab + r}`,
+            `Q 0 ${yTab} ${r} ${yTab}`,
+            `L ${Math.max(r, xTab - innerR)} ${yTab}`,
+            `Q ${xTab} ${yTab} ${xTab} ${Math.max(0, yTab - innerR)}`,
+            `L ${xTab} ${innerR}`,
+            `Q ${xTab} 0 ${xTab + innerR} 0`,
+            'Z',
+          ].join(' ');
+        };
+
+        const tick = (now = performance.now()) => {
+          const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0.016;
+          lastNow = now;
+
           const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        }, { passive: true });
+          const w = Math.max(1, Math.round(rect.width));
+          const h = Math.max(1, Math.round(rect.height));
+
+          if (reduced) {
+            p = target;
+          } else {
+            const alpha = 1 - Math.exp(-10 * dt);
+            p = lerp(p, target, alpha);
+            if (Math.abs(target - p) < 0.001) p = target;
+          }
+
+          pathEl.setAttribute('d', buildLasPath(w, h, p));
+
+          if (p !== target) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+            lastNow = 0;
+          }
+        };
+
+        const setTarget = (v) => {
+          target = v;
+          if (!rafId) {
+            lastNow = performance.now();
+            rafId = requestAnimationFrame(tick);
+          }
+        };
+
+        card.addEventListener('pointerenter', () => setTarget(1));
+        card.addEventListener('pointerleave', () => setTarget(0));
+        card.addEventListener('focusin', () => setTarget(1));
+        card.addEventListener('focusout', () => setTarget(0));
+
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(() => setTarget(target)).observe(card);
+        } else {
+          window.addEventListener('resize', () => setTarget(target), { passive: true });
+        }
+
+        tick(performance.now());
       });
     };
 
-    initSpotlight();
-    document.addEventListener('astro:page-load', initSpotlight);
+    initLasCards();
+    document.addEventListener('astro:page-load', initLasCards);
   })();
 </script>
