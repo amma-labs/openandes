@@ -66,7 +66,7 @@ const pillars = [
         href={item.href}
         aria-label={`${item.title} — ${item.tag}`}
         data-pillar-card
-        class="pillar-card group relative block h-[290px] focus:outline-none focus:ring-2 focus:ring-[#1344e7]"
+        class="pillar-card group relative block h-[290px] rounded-[24px] focus:outline-none focus:ring-2 focus:ring-[#1344e7]"
       >
         <svg class="sr-only" aria-hidden="true" width="0" height="0">
           <defs>
@@ -94,14 +94,14 @@ const pillars = [
             <div class={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}></div>
           )}
 
-          <div class="absolute bottom-5 left-5 right-24 z-10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+          <div class="absolute bottom-5 left-5 right-24 z-20 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
             <h3 class="font-serif text-xl md:text-2xl text-white leading-snug">
               {item.title}
             </h3>
           </div>
         </div>
 
-        <div class="pointer-events-none absolute bottom-1.5 right-1.5 z-20">
+        <div class="pointer-events-none absolute bottom-1.5 right-1.5 z-30">
           <div class="w-12 h-12 rounded-[16px] bg-neutral-100/95 group-hover:bg-neutral-950 dark:bg-neutral-900/90 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -144,22 +144,30 @@ const pillars = [
           const r = 24;
           const btnW = 64;
           const btnH = 64;
-          const nr = lerp(0, 14, Math.min(1, t * 2));
-          const nw = lerp(r, 96, t);
-          const nh = lerp(0, 44, t);
 
-          const notchStartX = Math.max(r, nw - nr);
-          const notchEndX = Math.min(w - r, nw + nr);
-          const stepCornerY = Math.max(0, nh - nr);
+          // Muesca superior izquierda sutil (sin combar el borde superior)
+          const nw = lerp(r, 92, t);
+          const nh = lerp(0, 38, t);
+          const rTop = Math.min(r, Math.max(0, (nw - r) * 0.5));
+          const rInner = Math.min(14, nh * 0.45);
+
+          const topSegment =
+            t < 0.005
+              ? `M ${r} 0 L ${w - r} 0`
+              : [
+                  `M ${r} 0`,
+                  `L ${Math.max(r, nw - rTop)} 0`,
+                  `Q ${nw} 0 ${nw} ${Math.min(nh, rTop)}`,
+                  `L ${nw} ${Math.max(0, nh - rInner)}`,
+                  `Q ${nw} ${nh} ${Math.min(w - r, nw + rInner)} ${nh}`,
+                  `L ${w - r} ${nh}`,
+                ].join(' ');
+
+          const rightTopY = t < 0.005 ? r : Math.min(h - btnH - r, nh + r);
 
           return [
-            `M ${r} 0`,
-            `L ${notchStartX} 0`,
-            `Q ${nw} 0 ${nw} ${stepCornerY}`,
-            `L ${nw} ${Math.max(stepCornerY, nh - nr)}`,
-            `Q ${nw} ${nh} ${Math.min(w - r, nw + nr)} ${nh}`,
-            `L ${Math.max(notchEndX, r)} ${nh}`,
-            `Q ${w} ${nh} ${w} ${Math.min(h - btnH - r, nh + r)}`,
+            topSegment,
+            `Q ${w} ${t < 0.005 ? 0 : nh} ${w} ${rightTopY}`,
             `L ${w} ${h - btnH - r}`,
             `Q ${w} ${h - btnH} ${w - r} ${h - btnH}`,
             `L ${w - btnW + r} ${h - btnH}`,
@@ -168,10 +176,8 @@ const pillars = [
             `Q ${w - btnW} ${h} ${w - btnW - r} ${h}`,
             `L ${r} ${h}`,
             `Q 0 ${h} 0 ${h - r}`,
-            `L 0 ${Math.min(h - r, nh + r)}`,
-            `Q 0 ${nh} ${Math.min(r, nr)} ${nh}`,
-            `L ${r} ${r}`,
-            `Q 0 0 ${r} 0`,
+            `L 0 ${t < 0.005 ? r : Math.min(h - r, nh + r)}`,
+            `Q 0 ${t < 0.005 ? 0 : nh} ${r} ${t < 0.005 ? 0 : nh}`,
             'Z',
           ].join(' ');
         };
@@ -187,9 +193,9 @@ const pillars = [
           if (reduced) {
             currentT = targetT;
           } else {
-            const alpha = 1 - Math.exp(-11 * dt);
+            const alpha = 1 - Math.exp(-12 * dt);
             currentT = lerp(currentT, targetT, alpha);
-            if (Math.abs(targetT - currentT) < 0.0008) {
+            if (Math.abs(targetT - currentT) < 0.001) {
               currentT = targetT;
             }
           }
