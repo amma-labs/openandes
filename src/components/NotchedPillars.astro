@@ -64,9 +64,10 @@ const pillars = [
     {pillars.map((item) => (
       <a
         href={item.href}
-        class="group relative block h-[290px] focus:outline-none focus:ring-2 focus:ring-[#1344e7] rounded-[24px]"
+        aria-label={`${item.title} — ${item.tag}`}
+        class="group relative block h-[290px] rounded-[24px] focus:outline-none focus:ring-2 focus:ring-[#1344e7]"
       >
-        <!-- Contenedor visual recortado -->
+        <!-- Contenedor visual -->
         <div class="relative w-full h-full rounded-[24px] overflow-hidden bg-neutral-900">
           {item.type === "image" ? (
             <>
@@ -82,14 +83,11 @@ const pillars = [
             <div class={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}></div>
           )}
 
-          <!-- Muesca superior izquierda limpia al hacer hover -->
-          <div class="pointer-events-none absolute top-0 left-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <div class="bg-[#f5f5f7] dark:bg-[#030620] px-4 py-2 rounded-br-[18px]">
-              <span class="text-[10px] uppercase tracking-[0.16em] text-neutral-900 dark:text-white font-semibold">
-                {item.tag}
-              </span>
-            </div>
-          </div>
+          <!-- Muesca superior izquierda sutil al hover (sin texto, solo escalón limpio) -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-0 z-20 w-24 h-12 bg-[#f5f5f7] dark:bg-[#030620] rounded-br-[20px] opacity-0 -translate-x-1 -translate-y-1 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0"
+          ></div>
 
           <!-- Título -->
           <div class="absolute bottom-5 left-5 right-24 z-10">
@@ -99,9 +97,9 @@ const pillars = [
           </div>
         </div>
 
-        <!-- Botón de flecha inferior derecha (sin sombras invasoras) -->
-        <div class="pointer-events-none absolute bottom-3 right-3 z-20">
-          <div class="w-12 h-12 rounded-[14px] bg-neutral-100/95 text-neutral-900 group-hover:bg-neutral-950 group-hover:text-white dark:bg-neutral-900/90 dark:text-white dark:group-hover:bg-white dark:group-hover:text-neutral-950 flex items-center justify-center shadow-sm transition-colors duration-300">
+        <!-- Muesca inferior derecha con botón de flecha -->
+        <div class="pointer-events-none absolute bottom-0 right-0 z-20 bg-[#f5f5f7] dark:bg-[#030620] pt-2.5 pl-2.5 rounded-tl-[24px]">
+          <div class="w-12 h-12 rounded-[16px] bg-neutral-100 group-hover:bg-neutral-950 dark:bg-neutral-900 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-300">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5"
