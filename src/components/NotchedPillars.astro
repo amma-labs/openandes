@@ -85,7 +85,7 @@ const pillars = [
               <img
                 src={item.image}
                 alt={item.title}
-                class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                class="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 loading="lazy"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
@@ -102,10 +102,10 @@ const pillars = [
         </div>
 
         <div class="pointer-events-none absolute bottom-1.5 right-1.5 z-20">
-          <div class="w-12 h-12 rounded-[16px] bg-neutral-100/95 group-hover:bg-neutral-950 dark:bg-neutral-900/90 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-300">
+          <div class="w-12 h-12 rounded-[16px] bg-neutral-100/95 group-hover:bg-neutral-950 dark:bg-neutral-900/90 dark:group-hover:bg-white text-neutral-900 dark:text-white group-hover:text-white dark:group-hover:text-neutral-950 flex items-center justify-center transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5"
+              class="w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -122,8 +122,12 @@ const pillars = [
 
 <script is:inline>
   (() => {
+    const lerp = (a, b, k) => a + (b - a) * k;
+
     const initPillars = () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const cards = document.querySelectorAll('[data-pillar-card]');
+
       cards.forEach((card) => {
         if (card.dataset.clipBound === '1') return;
         card.dataset.clipBound = '1';
@@ -133,70 +137,62 @@ const pillars = [
 
         let currentT = 0;
         let targetT = 0;
+        let lastTime = 0;
         let rafId = 0;
 
         const buildPath = (w, h, t) => {
           const r = 24;
           const btnW = 64;
           const btnH = 64;
-          const notchW = 96 * t;
-          const notchH = 44 * t;
-          const nr = 16;
+          const nr = lerp(0, 14, Math.min(1, t * 2));
+          const nw = lerp(r, 96, t);
+          const nh = lerp(0, 44, t);
 
-          const topLeftX = notchW > 2 ? notchW : r;
-          const topLeftY = notchH > 2 ? notchH : 0;
+          const notchStartX = Math.max(r, nw - nr);
+          const notchEndX = Math.min(w - r, nw + nr);
+          const stepCornerY = Math.max(0, nh - nr);
 
-          let d = '';
-          if (t <= 0.01) {
-            d = [
-              `M ${r} 0`,
-              `L ${w - r} 0`,
-              `Q ${w} 0 ${w} ${r}`,
-              `L ${w} ${h - btnH - r}`,
-              `Q ${w} ${h - btnH} ${w - r} ${h - btnH}`,
-              `L ${w - btnW + r} ${h - btnH}`,
-              `Q ${w - btnW} ${h - btnH} ${w - btnW} ${h - btnH + r}`,
-              `L ${w - btnW} ${h - r}`,
-              `Q ${w - btnW} ${h} ${w - btnW - r} ${h}`,
-              `L ${r} ${h}`,
-              `Q 0 ${h} 0 ${h - r}`,
-              `L 0 ${r}`,
-              `Q 0 0 ${r} 0`,
-              'Z',
-            ].join(' ');
-          } else {
-            const nw = Math.max(notchW, r + nr);
-            const nh = Math.max(notchH, nr);
-            d = [
-              `M ${nw} 0`,
-              `L ${w - r} 0`,
-              `Q ${w} 0 ${w} ${r}`,
-              `L ${w} ${h - btnH - r}`,
-              `Q ${w} ${h - btnH} ${w - r} ${h - btnH}`,
-              `L ${w - btnW + r} ${h - btnH}`,
-              `Q ${w - btnW} ${h - btnH} ${w - btnW} ${h - btnH + r}`,
-              `L ${w - btnW} ${h - r}`,
-              `Q ${w - btnW} ${h} ${w - btnW - r} ${h}`,
-              `L ${r} ${h}`,
-              `Q 0 ${h} 0 ${h - r}`,
-              `L 0 ${nh + nr}`,
-              `Q 0 ${nh} ${nr} ${nh}`,
-              `L ${nw - nr} ${nh}`,
-              `Q ${nw} ${nh} ${nw} ${nh - nr}`,
-              `L ${nw} ${nr}`,
-              `Q ${nw} 0 ${nw + nr} 0`,
-              'Z',
-            ].join(' ');
-          }
-          return d;
+          return [
+            `M ${r} 0`,
+            `L ${notchStartX} 0`,
+            `Q ${nw} 0 ${nw} ${stepCornerY}`,
+            `L ${nw} ${Math.max(stepCornerY, nh - nr)}`,
+            `Q ${nw} ${nh} ${Math.min(w - r, nw + nr)} ${nh}`,
+            `L ${Math.max(notchEndX, r)} ${nh}`,
+            `Q ${w} ${nh} ${w} ${Math.min(h - btnH - r, nh + r)}`,
+            `L ${w} ${h - btnH - r}`,
+            `Q ${w} ${h - btnH} ${w - r} ${h - btnH}`,
+            `L ${w - btnW + r} ${h - btnH}`,
+            `Q ${w - btnW} ${h - btnH} ${w - btnW} ${h - btnH + r}`,
+            `L ${w - btnW} ${h - r}`,
+            `Q ${w - btnW} ${h} ${w - btnW - r} ${h}`,
+            `L ${r} ${h}`,
+            `Q 0 ${h} 0 ${h - r}`,
+            `L 0 ${Math.min(h - r, nh + r)}`,
+            `Q 0 ${nh} ${Math.min(r, nr)} ${nh}`,
+            `L ${r} ${r}`,
+            `Q 0 0 ${r} 0`,
+            'Z',
+          ].join(' ');
         };
 
-        const render = () => {
+        const render = (now = performance.now()) => {
+          const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+          lastTime = now;
+
           const rect = card.getBoundingClientRect();
           const w = Math.max(1, Math.round(rect.width));
           const h = Math.max(1, Math.round(rect.height));
-          currentT += (targetT - currentT) * 0.16;
-          if (Math.abs(targetT - currentT) < 0.002) currentT = targetT;
+
+          if (reduced) {
+            currentT = targetT;
+          } else {
+            const alpha = 1 - Math.exp(-11 * dt);
+            currentT = lerp(currentT, targetT, alpha);
+            if (Math.abs(targetT - currentT) < 0.0008) {
+              currentT = targetT;
+            }
+          }
 
           pathEl.setAttribute('d', buildPath(w, h, currentT));
 
@@ -204,32 +200,35 @@ const pillars = [
             rafId = requestAnimationFrame(render);
           } else {
             rafId = 0;
+            lastTime = 0;
           }
         };
 
         const schedule = () => {
-          if (!rafId) rafId = requestAnimationFrame(render);
+          if (!rafId) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(render);
+          }
         };
 
-        card.addEventListener('pointerenter', () => {
-          targetT = 1;
+        const setTarget = (v) => {
+          targetT = v;
           schedule();
-        });
-        card.addEventListener('pointerleave', () => {
-          targetT = 0;
-          schedule();
-        });
-        card.addEventListener('focusin', () => {
-          targetT = 1;
-          schedule();
-        });
-        card.addEventListener('focusout', () => {
-          targetT = 0;
-          schedule();
-        });
+        };
 
-        window.addEventListener('resize', schedule, { passive: true });
-        render();
+        card.addEventListener('pointerenter', () => setTarget(1));
+        card.addEventListener('pointerleave', () => setTarget(0));
+        card.addEventListener('focusin', () => setTarget(1));
+        card.addEventListener('focusout', () => setTarget(0));
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(() => schedule());
+          ro.observe(card);
+        } else {
+          window.addEventListener('resize', schedule, { passive: true });
+        }
+
+        render(performance.now());
       });
     };
 
